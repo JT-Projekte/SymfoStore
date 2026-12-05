@@ -13,7 +13,7 @@
         "doctrine/doctrine-bundle": "^2.19",
         "doctrine/doctrine-migrations-bundle": "^3.7",
         "doctrine/orm": "^3.8",
-        "easycorp/easyadmin-bundle": "^4.24",
+        "easycorp/easyadmin-bundle": "^5.10",
         "endroid/qr-code": "^6.0",
         "league/flysystem-bundle": "^3.7",
         "liip/imagine-bundle": "^2.19",
