@@ -1,0 +1,3 @@
+{% if entity.instance.image %}
+    <img src="{{ entity.instance.path|imagine_filter('thumb') }}" alt="{{ entity.instance.alt }}" class="symfostore-thumb" loading="lazy">
+{% endif %}

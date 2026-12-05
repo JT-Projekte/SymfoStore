@@ -1,0 +1,15 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block page_title %}{{ 'admin.menu.dashboard'|trans }}{% endblock %}
+{% block main %}
+    <div class="row g-3">
+        {% for key, value in stats %}
+            <div class="col-6 col-lg">
+                <div class="card h-100"><div class="card-body">
+                    <div class="text-muted small">{{ ('admin.stats.' ~ key)|trans }}</div>
+                    <div class="symfostore-stat">{{ value }}</div>
+                </div></div>
+            </div>
+        {% endfor %}
+    </div>
+    {% block dashboard_extra %}{% endblock %}
+{% endblock %}
