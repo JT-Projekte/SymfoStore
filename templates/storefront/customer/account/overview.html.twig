@@ -1,0 +1,16 @@
+{% extends 'storefront/customer/account/_layout.html.twig' %}
+{% block title %}{{ 'account.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block content %}
+    <div class="card p-6">
+        <p class="text-lg">{{ 'account.welcome'|trans({name: customer.firstName}) }}</p>
+        <dl class="mt-4 grid gap-2 text-sm sm:grid-cols-[10rem_1fr]">
+            <dt class="text-muted">{{ 'customer.field.name'|trans }}</dt><dd>{{ customer.fullName }}</dd>
+            <dt class="text-muted">{{ 'customer.field.email'|trans }}</dt><dd>{{ customer.email }}</dd>
+        </dl>
+        <div class="mt-4 flex gap-2">
+            <a href="{{ path('customer_profile') }}" class="btn-secondary no-underline">{{ 'account.edit_profile'|trans }}</a>
+            <a href="{{ path('customer_password') }}" class="btn-secondary no-underline">{{ 'account.change_password'|trans }}</a>
+        </div>
+    </div>
+    {% block account_overview_extra %}{% endblock %}
+{% endblock %}
