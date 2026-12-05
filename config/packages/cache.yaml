@@ -1,0 +1,9 @@
+framework:
+    cache:
+        prefix_seed: symfostore/app
+        # Filesystem by default. For Redis set "app: cache.adapter.redis" and
+        # "default_redis_provider: '%env(REDIS_URL)%'" in custom/config/packages/cache.yaml.
+        pools:
+            symfostore.settings_cache:
+                adapter: cache.app
+                default_lifetime: 3600

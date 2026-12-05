@@ -1,0 +1,92 @@
+security:
+    password_hashers:
+        App\Customer\Domain\Customer:
+            algorithm: argon2id
+        App\Admin\Domain\AdminUser:
+            algorithm: argon2id
+
+    providers:
+        customers:
+            entity:
+                class: App\Customer\Domain\Customer
+                property: email
+        admins:
+            entity:
+                class: App\Admin\Domain\AdminUser
+                property: email
+
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_SHOP_MANAGER, ROLE_SUPPORT, ROLE_WAREHOUSE, ROLE_BACKOFFICE]
+        ROLE_SHOP_MANAGER: [ROLE_SUPPORT, ROLE_WAREHOUSE, ROLE_BACKOFFICE]
+        ROLE_SUPPORT: [ROLE_BACKOFFICE]
+        ROLE_WAREHOUSE: [ROLE_BACKOFFICE]
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build|media/cache)/)
+            security: false
+
+        admin:
+            pattern: ^/%symfostore.admin_path%(/|$)
+            provider: admins
+            user_checker: App\Admin\Infrastructure\Security\AdminUserChecker
+            form_login:
+                login_path: admin_login
+                check_path: admin_login
+                default_target_path: admin
+                enable_csrf: true
+                csrf_token_id: admin_authenticate
+                username_parameter: _username
+                password_parameter: _password
+            logout:
+                path: admin_logout
+                target: admin_login
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            two_factor:
+                auth_form_path: admin_2fa_login
+                check_path: admin_2fa_login_check
+                default_target_path: admin
+                enable_csrf: true
+                csrf_token_id: admin_two_factor
+
+        main:
+            lazy: true
+            provider: customers
+            user_checker: App\Customer\Infrastructure\Security\CustomerUserChecker
+            form_login:
+                login_path: customer_login
+                check_path: customer_login_check
+                default_target_path: customer_account
+                enable_csrf: true
+                csrf_token_id: authenticate
+                username_parameter: email
+                password_parameter: password
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 1209600
+                signature_properties: ['password']
+            logout:
+                path: customer_logout
+                target: home
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+
+    access_control:
+        - { path: ^/%symfostore.admin_path%/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/%symfostore.admin_path%/2fa(_check)?$, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+        - { path: ^/%symfostore.admin_path%(/|$), roles: ROLE_BACKOFFICE }
+
+when@test:
+    security:
+        password_hashers:
+            App\Customer\Domain\Customer:
+                algorithm: argon2id
+                time_cost: 3
+                memory_cost: 10
+            App\Admin\Domain\AdminUser:
+                algorithm: argon2id
+                time_cost: 3
+                memory_cost: 10

@@ -1,0 +1,44 @@
+liip_imagine:
+    driver: 'gd'
+    twig:
+        mode: lazy
+    loaders:
+        media:
+            flysystem:
+                filesystem_service: 'media.storage'
+    data_loader: media
+    resolvers:
+        default:
+            web_path:
+                web_root: '%kernel.project_dir%/public'
+                cache_prefix: 'media/cache'
+    default_filter_set_settings:
+        format: webp
+        quality: 80
+    # Responsive variants (generated asynchronously after upload, or lazily on first request).
+    filter_sets:
+        thumb:
+            filters:
+                thumbnail: { size: [160, 160], mode: inset, allow_upscale: false }
+                background: { size: [160, 160], position: center, color: '#ffffff' }
+        card:
+            filters:
+                thumbnail: { size: [480, 480], mode: inset, allow_upscale: false }
+                background: { size: [480, 480], position: center, color: '#ffffff' }
+        card_2x:
+            filters:
+                thumbnail: { size: [960, 960], mode: inset, allow_upscale: false }
+                background: { size: [960, 960], position: center, color: '#ffffff' }
+        detail:
+            filters:
+                thumbnail: { size: [800, 800], mode: inset, allow_upscale: false }
+                background: { size: [800, 800], position: center, color: '#ffffff' }
+        detail_2x:
+            filters:
+                thumbnail: { size: [1600, 1600], mode: inset, allow_upscale: false }
+                background: { size: [1600, 1600], position: center, color: '#ffffff' }
+        og:
+            format: jpeg
+            filters:
+                thumbnail: { size: [1200, 630], mode: inset, allow_upscale: false }
+                background: { size: [1200, 630], position: center, color: '#ffffff' }

@@ -1,0 +1,13 @@
+twig:
+    file_name_pattern: '*.twig'
+    # Merchant overrides win over core templates (see docs/extending.md).
+    # Core templates are also reachable as @core/… so an override can extend the original.
+    paths:
+        '%kernel.project_dir%/templates/overrides': ~
+        '%kernel.project_dir%/templates': 'core'
+    globals:
+        admin_path: '%symfostore.admin_path%'
+
+when@test:
+    twig:
+        strict_variables: true
