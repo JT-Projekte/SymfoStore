@@ -8,6 +8,8 @@ use App\Admin\Domain\AdminRole;
 use App\Admin\Domain\AdminUser;
 use App\Catalog\Application\CategoryTree;
 use App\Catalog\Application\MediaUploader;
+use App\Catalog\Application\ProductFiles;
+use App\Catalog\Domain\BaseUnit;
 use App\Catalog\Domain\Category;
 use App\Catalog\Domain\CategoryTranslation;
 use App\Catalog\Domain\Manufacturer;
@@ -25,9 +27,12 @@ use App\Customer\Domain\Address;
 use App\Customer\Domain\Customer;
 use App\Inventory\Application\StockManager;
 use App\Pricing\Application\PriceManager;
+use App\Pricing\Domain\Coupon;
+use App\Pricing\Domain\CouponType;
 use App\Pricing\Domain\TaxClass;
 use App\Settings\Application\ShopDefaults;
 use App\Settings\Application\ShopSettingsProvider;
+use App\Shared\Application\Pdf\PdfRendererInterface;
 use App\Shared\Domain\Money;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
@@ -59,6 +64,8 @@ final class DemoDataLoader
         private readonly CategoryTree $tree,
         private readonly UserPasswordHasherInterface $hasher,
         private readonly ClockInterface $clock,
+        private readonly ProductFiles $files,
+        private readonly PdfRendererInterface $pdf,
     ) {
     }
 
@@ -97,6 +104,7 @@ final class DemoDataLoader
                 $this->em->flush();
             }
         }
+        $this->createCoupons();
         $this->em->flush();
         $this->tree->rebuild();
 
@@ -124,6 +132,24 @@ final class DemoDataLoader
         $settings->mailSenderAddress = 'noreply@example.com';
         $settings->mailSenderName = 'SymfoStore Demo';
         $settings->lucidNumber = 'DE1234567890123';
+        $settings->taxNumber = '22/123/45678';
+        $settings->bankAccountHolder = 'SymfoStore Demo GmbH';
+        $settings->iban = 'DE89370400440532013000';
+        $settings->bic = 'COBADEFFXXX';
+        $settings->bankName = 'Demo Bank';
+    }
+
+    private function createCoupons(): void
+    {
+        foreach ([['WILLKOMMEN10', CouponType::Percent, 1000, null, 'Willkommensrabatt 10 %'], ['VERSANDFREI', CouponType::FreeShipping, 0, 2000, 'Versandkostenfrei ab 20 €'], ['FUENF', CouponType::Fixed, 500, 3000, '5 € ab 30 €']] as [$code, $type, $value, $min, $description]) {
+            if (null !== $this->em->getRepository(Coupon::class)->findOneBy(['code' => $code])) {
+                continue;
+            }
+            $coupon = new Coupon($code, $type, $value);
+            $coupon->setMinOrderValue($min);
+            $coupon->setDescription($description);
+            $this->em->persist($coupon);
+        }
     }
 
     private function createProperties(): void
@@ -269,6 +295,7 @@ final class DemoDataLoader
                     '250g' => 260, '500g' => 520, '1kg' => 1030, default => 300,
                 });
                 $variant->setPosition($position++);
+                $this->applyBasePrice($variant, (string) $pack);
                 $product->addVariant($variant);
                 $this->prices->setDefaultPrice($variant, Money::ofMinor((int) $packPrice, $currency));
                 $this->stock->setStock($variant, $variantStock, true);
@@ -280,9 +307,61 @@ final class DemoDataLoader
         $variant = new ProductVariant($product, (string) $data['sku']);
         $variant->setWeightGrams(null !== $data['weight'] ? (int) $data['weight'] : null);
         $variant->setEan('physical' === $data['type'] ? $this->ean((string) $data['sku']) : null);
+        if (isset($data['packs'])) {
+            $this->applyBasePrice($variant, (string) array_key_first($data['packs']));
+        }
         $product->addVariant($variant);
         $this->prices->setDefaultPrice($variant, Money::ofMinor($price, $currency), null !== $compare ? Money::ofMinor($compare, $currency) : null);
         $this->stock->setStock($variant, $variantStock, ProductType::Physical === $type);
+
+        if (ProductType::Digital === $type) {
+            $this->attachDownload($product, (string) $data['de'], (string) ($data['format'] ?? 'pdf'));
+        }
+    }
+
+    /**
+     * Base price data (PAngV) from pack sizes like "250g" or "500ml".
+     */
+    private function applyBasePrice(ProductVariant $variant, string $pack): void
+    {
+        if (1 === preg_match('/^(\d+)(g|kg|ml|l)$/', $pack, $m)) {
+            [$unit, $milli] = match ($m[2]) {
+                'g' => [BaseUnit::Kilogram, (int) $m[1]],
+                'kg' => [BaseUnit::Kilogram, (int) $m[1] * 1000],
+                'ml' => [BaseUnit::Litre, (int) $m[1]],
+                default => [BaseUnit::Litre, (int) $m[1] * 1000],
+            };
+            $variant->setBaseUnit($unit);
+            $variant->setContentMilli($milli);
+        }
+    }
+
+    /**
+     * Demo download: a small PDF (e-books) or a ZIP with an image (wallpapers, software).
+     */
+    private function attachDownload(Product $product, string $name, string $format): void
+    {
+        if ('zip' === $format && class_exists(\ZipArchive::class)) {
+            $tmp = tempnam(sys_get_temp_dir(), 'demo');
+            $zip = new \ZipArchive();
+            if (false !== $tmp && true === $zip->open($tmp, \ZipArchive::OVERWRITE)) {
+                $zip->addFromString('README.txt', $name."\n\nSymfoStore demo download.\n");
+                $zip->addFromString('preview.png', $this->images->create('screen', '#2563eb'));
+                $zip->close();
+                $this->files->attachContents($product, (string) file_get_contents($tmp), $name.'.zip', 'application/zip');
+                @unlink($tmp);
+
+                return;
+            }
+        }
+
+        $pdf = $this->pdf->render('pdf/legal_text.html.twig', [
+            'title' => $name,
+            'content' => '<p>SymfoStore Demo – Leseprobe / sample chapter.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>',
+            'locale' => 'de',
+            'shop' => $this->settings->get(),
+        ]);
+        $this->files->attachContents($product, $pdf, $name.'.pdf', 'application/pdf');
     }
 
     private function image(string $shape, string $hex, string $alt): Media

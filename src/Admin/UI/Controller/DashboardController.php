@@ -10,6 +10,13 @@ use App\Catalog\UI\Admin\CategoryCrudController;
 use App\Catalog\UI\Admin\ManufacturerCrudController;
 use App\Catalog\UI\Admin\MediaCrudController;
 use App\Catalog\UI\Admin\ProductCrudController;
+use App\Catalog\UI\Admin\ProductFileCrudController;
+use App\Content\UI\Admin\LegalTextCrudController;
+use App\Order\UI\Admin\OrderCrudController;
+use App\Payment\UI\Admin\PaymentMethodCrudController;
+use App\Pricing\UI\Admin\CouponCrudController;
+use App\Shipping\UI\Admin\ShippingMethodCrudController;
+use App\Shipping\UI\Admin\ShippingZoneCrudController;
 use App\Catalog\UI\Admin\PropertyCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
@@ -42,6 +49,8 @@ final class DashboardController extends AbstractDashboardController
                 'active_products' => $count('SELECT COUNT(*) FROM product WHERE deleted_at IS NULL AND active = 1'),
                 'categories' => $count('SELECT COUNT(*) FROM category'),
                 'customers' => $count('SELECT COUNT(*) FROM customer WHERE deleted_at IS NULL'),
+                'open_orders' => $count("SELECT COUNT(*) FROM shop_order WHERE state IN ('new', 'paid', 'processing')"),
+                'revenue_30_days' => $count("SELECT COALESCE(SUM(total - refunded_total), 0) FROM shop_order WHERE payment_state IN ('paid', 'partially_refunded') AND placed_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)"),
                 'low_stock' => $count('SELECT COUNT(*) FROM stock_item WHERE tracked = 1 AND on_hand - reserved <= low_stock_threshold'),
             ],
         ]);
@@ -84,18 +93,27 @@ final class DashboardController extends AbstractDashboardController
     {
         yield MenuItem::linkToDashboard('admin.menu.dashboard', 'fa fa-gauge');
 
+        yield MenuItem::section('admin.menu.sales')->setPermission('ROLE_BACKOFFICE');
+        yield MenuItem::linkTo(OrderCrudController::class, 'admin.menu.orders', 'fa fa-receipt')->setPermission('ROLE_BACKOFFICE');
+        yield MenuItem::linkTo(CouponCrudController::class, 'admin.menu.coupons', 'fa fa-ticket')->setPermission('ROLE_SHOP_MANAGER');
+
         yield MenuItem::section('admin.menu.catalog')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ProductCrudController::class, 'admin.menu.products', 'fa fa-shirt')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(CategoryCrudController::class, 'admin.menu.categories', 'fa fa-sitemap')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(PropertyCrudController::class, 'admin.menu.properties', 'fa fa-tags')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ManufacturerCrudController::class, 'admin.menu.manufacturers', 'fa fa-industry')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(MediaCrudController::class, 'admin.menu.media', 'fa fa-images')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(ProductFileCrudController::class, 'admin.menu.product_files', 'fa fa-file-arrow-down')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.customers')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerCrudController::class, 'admin.menu.customers', 'fa fa-users')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerGroupCrudController::class, 'admin.menu.customer_groups', 'fa fa-user-group')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.system')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(ShippingMethodCrudController::class, 'admin.menu.shipping_methods', 'fa fa-truck')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(ShippingZoneCrudController::class, 'admin.menu.shipping_zones', 'fa fa-globe')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(PaymentMethodCrudController::class, 'admin.menu.payment_methods', 'fa fa-credit-card')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(LegalTextCrudController::class, 'admin.menu.legal_texts', 'fa fa-scale-balanced')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(TaxClassCrudController::class, 'admin.menu.tax_classes', 'fa fa-percent')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToRoute('admin.menu.settings', 'fa fa-gear', 'admin_settings')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AdminUserCrudController::class, 'admin.menu.admin_users', 'fa fa-user-shield')->setPermission('ROLE_ADMIN');

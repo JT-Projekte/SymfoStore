@@ -1,0 +1,9 @@
+<turbo-stream action="replace" target="mini-cart">
+    <template>{{ include('storefront/cart/_mini.html.twig') }}</template>
+</turbo-stream>
+<turbo-stream action="update" target="add-to-cart-status">
+    <template>
+        <span class="text-success">{{ message }}</span>
+        <a href="{{ path('cart_show') }}" class="ml-2 font-semibold">{{ 'cart.go_to_cart'|trans }}</a>
+    </template>
+</turbo-stream>

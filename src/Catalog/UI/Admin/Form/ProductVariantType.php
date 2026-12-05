@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Catalog\UI\Admin\Form;
 
+use App\Catalog\Domain\BaseUnit;
 use App\Catalog\Domain\Media;
 use App\Catalog\Domain\Product;
 use App\Catalog\Domain\ProductVariant;
@@ -20,6 +21,7 @@ use Doctrine\ORM\QueryBuilder;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -81,6 +83,16 @@ final class ProductVariantType extends AbstractType
             ->add('stock', IntegerType::class, ['label' => 'admin.field.stock', 'mapped' => false, 'required' => false, 'empty_data' => '0'])
             ->add('ean', TextType::class, ['label' => 'admin.field.ean', 'required' => false])
             ->add('weightGrams', IntegerType::class, ['label' => 'admin.field.weight_grams', 'required' => false])
+            ->add('baseUnit', EnumType::class, [
+                'label' => 'admin.field.base_unit',
+                'class' => BaseUnit::class,
+                'required' => false,
+                'placeholder' => '–',
+                'choice_label' => static fn (BaseUnit $u): string => $u->symbol(),
+                'choice_translation_domain' => false,
+                'help' => 'admin.help.base_price',
+            ])
+            ->add('contentMilli', IntegerType::class, ['label' => 'admin.field.content_milli', 'required' => false])
             ->add('image', EntityType::class, [
                 'label' => 'admin.field.variant_image',
                 'class' => Media::class,

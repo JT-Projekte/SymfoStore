@@ -1,0 +1,25 @@
+{% extends 'storefront/customer/account/_layout.html.twig' %}
+{% block title %}{{ 'account.privacy'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ 'account.privacy'|trans }}{% endblock %}
+{% block content %}
+    <section class="card p-6">
+        <h2 class="font-semibold">{{ 'account.export_title'|trans }}</h2>
+        <p class="mt-2 text-sm text-muted">{{ 'account.export_text'|trans }}</p>
+        <form method="post" action="{{ path('customer_data_export') }}" class="mt-4">
+            <input type="hidden" name="_token" value="{{ csrf_token('data_export') }}">
+            <button type="submit" class="btn-secondary">{{ 'account.export_button'|trans }}</button>
+        </form>
+    </section>
+    <section class="card mt-6 p-6">
+        <h2 class="font-semibold">{{ 'account.delete_title'|trans }}</h2>
+        {% if customer.deletionRequestedAt %}
+            <p class="mt-2 text-sm" role="status">{{ 'account.deletion_pending'|trans({date: customer.deletionRequestedAt|format_date('medium')}) }}</p>
+        {% else %}
+            <p class="mt-2 text-sm text-muted">{{ 'account.delete_text'|trans }}</p>
+            <form method="post" action="{{ path('customer_delete_request') }}" class="mt-4">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete_account') }}">
+                <button type="submit" class="btn bg-sale text-white hover:opacity-90">{{ 'account.delete_button'|trans }}</button>
+            </form>
+        {% endif %}
+    </section>
+{% endblock %}

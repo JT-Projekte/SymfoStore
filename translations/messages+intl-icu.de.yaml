@@ -1,379 +1,754 @@
 a11y:
     skip_to_content: 'Zum Inhalt springen'
-
-action:
-    save: 'Speichern'
-    cancel: 'Abbrechen'
-    back: 'Zurück'
-
-flash:
-    too_many_requests: 'Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.'
-
-nav:
-    home: 'Startseite'
-    account: 'Mein Konto'
-    login: 'Anmelden'
-    logout: 'Abmelden'
-    service: 'Service-Navigation'
-    categories: 'Kategorien'
-    language: 'Sprache'
-    breadcrumb: 'Brotkrumen-Navigation'
-    cart: 'Warenkorb'
-
-footer:
-    legal: 'Rechtliches'
-    service: 'Service'
-    prices: 'Preise'
-    lucid: 'Verpackungsregister LUCID: {number}'
-
-search:
-    label: 'Suche'
-    placeholder: 'Produkte suchen …'
-    submit: 'Suchen'
-    title_term: 'Suchergebnisse für „{term}“'
-    no_results: 'Für „{term}“ wurden keine Produkte gefunden.'
-
-home:
-    title: 'Online-Shop'
-    meta_description: 'Willkommen bei {shop} – entdecken Sie unser Sortiment.'
-    hero_title: 'Gute Dinge, fair erklärt.'
-    hero_text: 'Kleidung, Zubehör und digitale Produkte – direkt vom Händler, sicher bezahlt und schnell geliefert.'
-    hero_cta: 'Jetzt stöbern'
-    categories: 'Kategorien'
-    featured: 'Unsere Empfehlungen'
-    newest: 'Neu im Shop'
-
-category:
-    subcategories: 'Unterkategorien'
-
-listing:
-    count: '{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}'
-    empty: 'In dieser Auswahl gibt es leider keine Produkte.'
-    sort:
-        label: 'Sortieren nach'
-        default: 'Empfehlung'
-        price_asc: 'Preis aufsteigend'
-        price_desc: 'Preis absteigend'
-        name: 'Name A–Z'
-        newest: 'Neueste zuerst'
-    filter:
-        title: 'Filter'
-        manufacturer: 'Hersteller'
-        all: 'Alle'
-        price: 'Preis (€)'
-        price_min: 'Mindestpreis'
-        price_max: 'Höchstpreis'
-        apply: 'Anwenden'
-        reset: 'Zurücksetzen'
-
-pagination:
-    label: 'Seitennavigation'
-    previous: 'Zurück'
-    next: 'Weiter'
-    page: 'Seite {page}'
-
-price:
-    from: 'ab'
-    current: 'Aktueller Preis'
-    compare_at_label: 'Statt'
-    sale_badge: 'Sale'
-    incl_vat: 'inkl. MwSt.'
-    plus_shipping: 'zzgl. Versandkosten'
-    small_business_note: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'
-    vat_note_footer: 'Alle Preise inkl. gesetzlicher MwSt. zzgl. Versandkosten.'
-    on_request: 'Preis auf Anfrage'
-
-stock:
-    available: 'Sofort lieferbar'
-    unavailable: 'Derzeit nicht verfügbar'
-    instant_download: 'Sofort als Download verfügbar'
-    only_n_left: '{count, plural, one {Nur noch # Stück verfügbar} other {Nur noch # Stück verfügbar}}'
-
-product:
-    gallery: 'Produktbilder'
-    image_n: 'Bild {n} anzeigen'
-    description: 'Beschreibung'
-    properties: 'Eigenschaften'
-    sku: 'Artikelnummer'
-    combination_unavailable: 'Diese Kombination ist leider nicht verfügbar.'
-    type:
-        physical: 'Physisch'
-        digital: 'Digital'
-        service: 'Dienstleistung'
-
-slug:
-    invalid: 'Nur Kleinbuchstaben, Ziffern und Bindestriche sind erlaubt.'
-ean:
-    invalid: 'Bitte eine gültige EAN (8, 12, 13 oder 14 Ziffern) eingeben.'
-money:
-    invalid: 'Bitte einen gültigen Betrag eingeben, z. B. 19,99.'
-
 account:
-    title: 'Mein Konto'
-    navigation: 'Kontonavigation'
-    overview: 'Übersicht'
-    profile: 'Persönliche Daten'
+    addresses: Adressbuch
     change_password: 'Passwort ändern'
+    delete_button: 'Löschung beantragen'
+    delete_text: 'Wir löschen Ihr Konto und Ihre personenbezogenen Daten. Bestellungen und Rechnungen bewahren wir aufgrund gesetzlicher Pflichten bis zum Ablauf der Aufbewahrungsfristen auf.'
+    delete_title: 'Konto löschen'
+    deletion_pending: 'Sie haben die Löschung Ihres Kontos am {date} beantragt. Wir bearbeiten Ihren Antrag in Kürze.'
+    deletion_requested: 'Ihr Löschantrag ist eingegangen.'
+    documents: 'Rechnungen und Gutschriften'
+    download: 'Download: {file}'
     edit_profile: 'Daten bearbeiten'
+    export_button: 'Daten exportieren'
+    export_text: 'Sie erhalten alle über Sie gespeicherten Daten als JSON-Datei (Art. 15 und 20 DSGVO).'
+    export_title: 'Meine Daten herunterladen'
+    navigation: Kontonavigation
+    no_orders: 'Sie haben noch keine Bestellungen.'
+    orders: Bestellungen
+    overview: Übersicht
+    privacy: Datenschutz
+    profile: 'Persönliche Daten'
+    title: 'Mein Konto'
     welcome: 'Hallo {name}, schön, dass Sie da sind.'
-
+action:
+    back: Zurück
+    cancel: Abbrechen
+    delete: Löschen
+    edit: Bearbeiten
+    save: Speichern
+address:
+    add: 'Adresse hinzufügen'
+    addition: Adresszusatz
+    city: Ort
+    company: Firma
+    country: Land
+    default_billing: Standard-Rechnungsadresse
+    default_shipping: Standard-Lieferadresse
+    deleted: 'Die Adresse wurde gelöscht.'
+    edit: 'Adresse bearbeiten'
+    first_name: Vorname
+    last_name: Nachname
+    none: 'Sie haben noch keine Adressen gespeichert.'
+    packstation_help: 'Packstation: „Packstation 123“ eintragen und die Postnummer als Adresszusatz.'
+    phone: Telefon
+    phone_help: 'Optional, nur für Rückfragen zur Lieferung.'
+    postal_code: PLZ
+    saved: 'Die Adresse wurde gespeichert.'
+    street: 'Straße und Hausnummer'
+admin:
+    action:
+        archive: Archivieren
+        new_version: 'Neue Version'
+        publish: Veröffentlichen
+        reset_2fa: '2FA zurücksetzen'
+        upload: Hochladen
+    confirm:
+        reset_2fa: 'Soll die Zwei-Faktor-Authentifizierung dieses Benutzers zurückgesetzt werden? Er muss sie beim nächsten Login neu einrichten.'
+    coupon_type:
+        fixed: 'Festbetrag (Cent)'
+        free_shipping: Versandkostenfrei
+        percent: 'Prozent (Basispunkte, 1000 = 10 %)'
+    entity:
+        admin_user: Admin-Benutzer
+        admin_users: Admin-Benutzer
+        categories: Kategorien
+        category: Kategorie
+        coupon: Gutschein
+        coupons: Gutscheine
+        customer: Kunde
+        customer_group: Kundengruppe
+        customer_groups: Kundengruppen
+        customers: Kunden
+        legal_text: Rechtstext
+        legal_texts: Rechtstexte
+        manufacturer: Hersteller
+        manufacturers: Hersteller
+        media: Medium
+        media_plural: Medien
+        order: Bestellung
+        orders: Bestellungen
+        payment_method: Zahlungsart
+        payment_methods: Zahlungsarten
+        product: Produkt
+        product_file: Download-Datei
+        product_files: Download-Dateien
+        products: Produkte
+        properties: Eigenschaften
+        property: Eigenschaft
+        shipping_method: Versandart
+        shipping_methods: Versandarten
+        shipping_zone: Versandzone
+        shipping_zones: Versandzonen
+        tax_class: Steuerklasse
+        tax_classes: Steuerklassen
+    field:
+        active: Aktiv
+        alt: Alternativtext
+        base_unit: Grundpreis-Einheit
+        carrier: Versanddienstleister
+        categories: Kategorien
+        code: Code
+        color: 'Farbe (Hex)'
+        compare_at_price: 'Statt-Preis (brutto)'
+        content: Inhalt
+        content_milli: 'Inhalt in 1/1000 Einheit'
+        countries: Länder
+        country: Land
+        created_at: Erstellt
+        created_by: 'Erstellt von'
+        customer: Kunde
+        customer_group: Kundengruppe
+        default: Standard
+        deletion_requested_at: 'Löschung beantragt am'
+        delivery_time: 'Lieferzeit / Hinweis'
+        description: Beschreibung
+        display_net_prices: 'Nettopreise anzeigen (B2B)'
+        ean: EAN
+        email: E-Mail
+        featured: 'Auf Startseite empfehlen'
+        filename: Dateiname
+        files: Dateien
+        filterable: Filterbar
+        first_name: Vorname
+        free_shipping_threshold: 'Versandkostenfrei ab (Cent)'
+        gateway: Zahlungsanbieter
+        gateway_configured: Konfiguriert
+        height: Höhe
+        image: Bild
+        last_login: 'Letzter Login'
+        last_name: Nachname
+        locale: Sprache
+        logo: Logo
+        main_category: Hauptkategorie
+        manufacturer: Hersteller
+        media: Bilder
+        meta_description: Meta-Beschreibung
+        meta_title: Meta-Titel
+        mime_type: Dateityp
+        min_order_value: 'Mindestbestellwert (Cent)'
+        name: Name
+        newsletter: Newsletter
+        newsletter_opt_in_at: 'Newsletter-Einwilligung am'
+        newsletter_opt_in_ip: 'Newsletter-Einwilligung IP'
+        option_values: Variantenoptionen
+        order_number: Nummer
+        order_state: Status
+        packstation: 'Packstation möglich'
+        parent: 'Übergeordnete Kategorie'
+        password: Passwort
+        password_repeat: 'Passwort wiederholen'
+        payment_method: Zahlungsart
+        payment_state: Zahlung
+        per_customer_limit: 'Max. pro Kunde'
+        placed_at: 'Bestellt am'
+        position: Position
+        preview: Vorschau
+        price_gross: 'Preis (brutto)'
+        product: Produkt
+        properties: Eigenschaften
+        published_at: Veröffentlicht
+        quantity: Menge
+        rate_basis: 'Staffel nach'
+        rate_percent: 'Steuersatz (%)'
+        roles: Rollen
+        shipped: Versendet
+        shipping_rates: Preisstaffeln
+        shipping_state: Versand
+        short_description: Kurzbeschreibung
+        show_in_navigation: 'In Navigation anzeigen'
+        size: 'Größe (Bytes)'
+        sku: 'Artikelnummer (SKU)'
+        slug: URL-Slug
+        stock: Bestand
+        tax_class: Steuerklasse
+        tax_rates: Steuersätze
+        title: Titel
+        total: Summe
+        tracking_number: Sendungsnummer
+        tracking_url_template: Tracking-URL
+        translations: Übersetzungen
+        two_factor: 2FA
+        type: Typ
+        up_to: 'bis (g bzw. Cent)'
+        updated_at: Geändert
+        upload_images: 'Bilder hochladen'
+        usage_limit: 'Max. Einlösungen'
+        used_count: Eingelöst
+        valid_from: 'Gültig ab'
+        valid_until: 'Gültig bis'
+        value: Wert
+        values: Werte
+        variant_image: Variantenbild
+        variant_option: Variantenoption
+        variants: Varianten
+        verified: Bestätigt
+        version: Version
+        website: Website
+        weight_grams: 'Gewicht (g)'
+        width: Breite
+        zone: Zone
+    flash:
+        cancelled: 'Die Bestellung wurde storniert.'
+        completed: 'Die Bestellung wurde abgeschlossen.'
+        invoice_issued: 'Die Rechnung wurde erstellt.'
+        legal_text_published: 'Die neue Version wurde veröffentlicht.'
+        media_uploaded: 'Die Dateien wurden hochgeladen.'
+        note_added: 'Die Notiz wurde gespeichert.'
+        payment_confirmed: 'Der Zahlungseingang wurde bestätigt.'
+        refunded: 'Die Erstattung wurde durchgeführt.'
+        returned: 'Die Retoure wurde erfasst.'
+        settings_saved: 'Die Einstellungen wurden gespeichert.'
+        shipped: 'Der Versand wurde erfasst.'
+        totp_reset: 'Die Zwei-Faktor-Authentifizierung wurde zurückgesetzt.'
+    help:
+        alt: 'Beschreibt das Bild für Screenreader und Suchmaschinen.'
+        base_price: 'Für Waren nach Gewicht/Volumen (PAngV), z. B. 500 g → Einheit kg, Inhalt 500.'
+        code: 'Technischer Name, z. B. farbe oder groesse.'
+        compare_at_price: 'Optional. Wird nur angezeigt, wenn er höher als der Preis ist (inkl. Hinweis auf den niedrigsten Preis der letzten 30 Tage).'
+        coupon_code: 'Großbuchstaben, Ziffern, - und _.'
+        coupon_value: 'Prozent in Basispunkten (1000 = 10 %) oder Festbetrag in Cent.'
+        html_allowed: 'Einfaches HTML ist erlaubt.'
+        legal_text_versions: 'Rechtstexte werden nie überschrieben: Jede Änderung erzeugt eine neue Version. Bestellungen speichern, welche Version akzeptiert wurde.'
+        main_category: 'Bestimmt die URL und die Brotkrumen-Navigation.'
+        media_remove: 'Reihenfolge über die Position (0 = Titelbild). Entfernen löst nur die Zuordnung.'
+        minor_units: 'Betrag in Cent, z. B. 5000 = 50,00 €.'
+        payment_methods: 'Zahlungsarten ohne Zugangsdaten (siehe .env.local) werden an der Kasse ausgeblendet.'
+        slug: 'Wird automatisch aus dem Namen erzeugt, wenn leer.'
+        tracking_url: 'Mit Platzhalter {tracking}. Leer = Standard des Versanddienstleisters.'
+        up_to: 'Leer = ohne Obergrenze. Die kleinste passende Staffel gilt.'
+        variant_option: 'Werte dieser Eigenschaft können Varianten unterscheiden (z. B. Größe, Farbe).'
+        variants: 'Jedes Produkt hat mindestens eine Variante. Einfache Produkte haben genau eine Variante ohne Optionen.'
+    login:
+        email: E-Mail
+        inactive: 'Dieses Konto ist deaktiviert.'
+        password: Passwort
+        submit: Anmelden
+    menu:
+        admin_users: Admin-Benutzer
+        catalog: Katalog
+        categories: Kategorien
+        coupons: Gutscheine
+        customer_groups: Kundengruppen
+        customers: Kunden
+        dashboard: Dashboard
+        legal_texts: Rechtstexte
+        manufacturers: Hersteller
+        media: Medien
+        orders: Bestellungen
+        payment_methods: Zahlungsarten
+        product_files: Download-Dateien
+        products: Produkte
+        properties: Eigenschaften
+        sales: Verkauf
+        settings: Einstellungen
+        shipping_methods: Versandarten
+        shipping_zones: Versandzonen
+        storefront: 'Zum Shop'
+        system: System
+        tax_classes: Steuerklassen
+    order:
+        add_note: 'Interne Notiz'
+        cancel: Stornieren
+        cancel_confirm: 'Bestellung wirklich stornieren? Bezahlte Beträge werden erstattet.'
+        complete: 'Als zugestellt abschließen'
+        confirm_payment: 'Zahlungseingang bestätigen'
+        confirm_payment_confirm: 'Zahlungseingang wirklich bestätigen?'
+        digital_consent: 'Zustimmung digitale Inhalte: {date}'
+        documents: Dokumente
+        internal: intern
+        issue_invoice: 'Rechnung erstellen'
+        legal: 'Akzeptierte Rechtstexte'
+        mark_returned: 'Retoure erfassen'
+        payment: Zahlung
+        reason: Grund
+        refund: Erstatten
+        refund_amount: 'Betrag erstatten (max. {max})'
+        registered: Kundenkonto
+        save_note: 'Notiz speichern'
+        ship: 'Versand erfassen'
+        ship_button: Versenden
+        timeline: Verlauf
+    property_type:
+        color: Farbe
+        text: Text
+    rate_basis:
+        order_value: 'Warenwert (Cent)'
+        weight: 'Gewicht (g)'
+    role:
+        admin: Administrator
+        shopmanager: Shop-Manager
+        support: Support
+        warehouse: Lager
+    settings:
+        bank_account_holder: Kontoinhaber
+        bank_name: Bank
+        bic: BIC
+        city: Ort
+        company_name: Firmenname
+        contact_email: Kontakt-E-Mail
+        country: Land
+        currency: Währung
+        default_locale: Standardsprache
+        display_gross_prices: 'Bruttopreise anzeigen (B2C)'
+        enabled_locales: 'Aktive Sprachen'
+        iban: IBAN
+        lucid_number: LUCID-Registrierungsnummer
+        lucid_number_help: 'Verpackungsgesetz – wird im Footer angezeigt.'
+        mail_sender_address: 'Absenderadresse für E-Mails'
+        mail_sender_name: 'Absendername für E-Mails'
+        managing_director: Geschäftsführung
+        minimum_order_value: 'Mindestbestellwert (Cent)'
+        phone: Telefon
+        postal_code: PLZ
+        products_per_page: 'Produkte pro Seite'
+        register_court: Registergericht
+        register_number: Registernummer
+        section_bank: 'Bankverbindung (Vorkasse, Rechnungen)'
+        section_company: Unternehmen
+        section_mail: 'E-Mail & Sonstiges'
+        section_shop: Shop
+        section_tax: 'Steuern & Preise'
+        shop_name: Shop-Name
+        small_business: 'Kleinunternehmerregelung (§ 19 UStG)'
+        small_business_help: 'Es wird keine Umsatzsteuer berechnet und auf Rechnungen ein entsprechender Hinweis gedruckt.'
+        street: 'Straße und Hausnummer'
+        tax_number: Steuernummer
+        unpaid_order_cancel_days: 'Unbezahlte Bestellungen stornieren nach (Tagen)'
+        vat_id: USt-IdNr.
+    stats:
+        active_products: 'Aktive Produkte'
+        categories: Kategorien
+        customers: Kunden
+        low_stock: 'Niedriger Bestand'
+        open_orders: 'Offene Bestellungen'
+        products: Produkte
+        revenue_30_days: 'Umsatz 30 Tage'
+    tab:
+        general: Allgemein
+        media: Bilder
+        properties: Eigenschaften
+        texts: 'Texte & SEO'
+        variants: 'Varianten, Preise & Bestand'
+    totp:
+        activate: Aktivieren
+        cancel: 'Abbrechen und abmelden'
+        code: Code
+        enabled: 'Die Zwei-Faktor-Authentifizierung ist aktiv.'
+        invalid_code: 'Der Code ist ungültig. Bitte versuchen Sie es erneut.'
+        invalid_csrf: 'Das Formular ist abgelaufen. Bitte erneut versuchen.'
+        login_text: 'Bitte geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.'
+        login_title: Zwei-Faktor-Authentifizierung
+        manual_key: 'Manueller Schlüssel:'
+        qr_alt: 'QR-Code für die Authenticator-App'
+        setup_text: 'Für den Admin-Bereich ist 2FA Pflicht. Scannen Sie den QR-Code mit einer Authenticator-App (z. B. Aegis, 1Password, Google Authenticator) und geben Sie den angezeigten Code ein.'
+        setup_title: 'Zwei-Faktor-Authentifizierung einrichten'
+        verify: Bestätigen
+    validation:
+        price_required: 'Bitte einen Preis angeben.'
+cart:
+    add: 'In den Warenkorb'
+    added: 'Der Artikel wurde in den Warenkorb gelegt.'
+    continue_shopping: 'Weiter einkaufen'
+    discount: Rabatt
+    empty: 'Ihr Warenkorb ist leer.'
+    error:
+        insufficient_stock: 'Für mindestens einen Artikel ist nicht mehr genug Bestand vorhanden. Bitte passen Sie die Menge an.'
+        invalid: 'Die Anfrage ist ungültig.'
+        item_unavailable: 'Ein Artikel in Ihrem Warenkorb ist nicht mehr verfügbar. Bitte entfernen Sie ihn.'
+        max_quantity: 'Maximal {max} Stück pro Artikel.'
+        minimum_order_value: 'Der Mindestbestellwert beträgt {amount}.'
+        only_n_available: '{count, plural, =0 {Dieser Artikel ist ausverkauft.} one {Nur noch # Stück verfügbar.} other {Nur noch # Stück verfügbar.}}'
+        out_of_stock: 'Dieser Artikel ist leider ausverkauft.'
+        unavailable: 'Dieser Artikel ist nicht verfügbar.'
+    go_to_cart: 'Zum Warenkorb'
+    included_vat: 'enthaltene MwSt. {rate} %'
+    items: 'Artikel im Warenkorb'
+    mini_label: '{count, plural, =0 {Warenkorb (leer)} one {Warenkorb (# Artikel)} other {Warenkorb (# Artikel)}}'
+    quantity: Menge
+    remove: Entfernen
+    shipping: Versand
+    subtotal: Zwischensumme
+    summary: Zusammenfassung
+    title: Warenkorb
+    to_checkout: 'Zur Kasse'
+    total: Gesamtsumme
+    unit_price: Stückpreis
+    update: Aktualisieren
+category:
+    subcategories: Unterkategorien
+checkout:
+    accept_terms: 'Ich habe die <a href="{terms}" target="_blank">AGB</a> gelesen und akzeptiere sie. Die <a href="{withdrawal}" target="_blank">Widerrufsbelehrung</a> und die <a href="{privacy}" target="_blank">Datenschutzerklärung</a> habe ich zur Kenntnis genommen.'
+    change_hint: 'Artikel oder Mengen ändern:'
+    different_shipping_address: 'Abweichende Lieferadresse (auch Packstation)'
+    digital_consent: 'Ich stimme ausdrücklich zu, dass mit der Bereitstellung der digitalen Inhalte vor Ablauf der Widerrufsfrist begonnen wird. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.'
+    email: E-Mail-Adresse
+    email_help: 'An diese Adresse senden wir die Bestellbestätigung.'
+    error:
+        accept_terms: 'Bitte akzeptieren Sie die AGB.'
+        digital_consent: 'Für digitale Inhalte ist Ihre Zustimmung zum vorzeitigen Beginn der Ausführung erforderlich.'
+        email: 'Bitte geben Sie Ihre E-Mail-Adresse an.'
+        no_shipping_method: 'Für diese Lieferadresse ist keine Versandart verfügbar.'
+        payment_method: 'Bitte wählen Sie eine gültige Zahlungsart.'
+        payment_start: 'Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.'
+        shipping_method: 'Bitte wählen Sie eine gültige Versandart.'
+    logged_in_as: 'Sie bestellen als {email}.'
+    note: 'Anmerkung zur Bestellung (optional)'
+    payment_method: Zahlungsart
+    place_order: 'Zahlungspflichtig bestellen'
+    shipping_method: Versandart
+    step:
+        address: Adresse
+        payment: Zahlung
+        review: 'Prüfen und bestellen'
+        shipping: Versand
+    steps: 'Schritte der Bestellung'
+    title: Kasse
+    update: Aktualisieren
+coupon:
+    active: 'Gutschein {code} ist aktiv.'
+    already_used: 'Sie haben diesen Gutschein bereits eingelöst.'
+    applied: 'Der Gutschein wurde eingelöst.'
+    apply: Einlösen
+    code_format: 'Nur Großbuchstaben, Ziffern, - und _ (3–40 Zeichen).'
+    exhausted: 'Dieser Gutschein wurde bereits vollständig eingelöst.'
+    expired: 'Dieser Gutschein ist abgelaufen.'
+    invalid: 'Dieser Gutscheincode ist ungültig.'
+    label: Gutscheincode
+    min_order_value: 'Der Mindestbestellwert für diesen Gutschein ist nicht erreicht.'
+    not_yet_valid: 'Dieser Gutschein ist noch nicht gültig.'
 customer:
     field:
-        salutation: 'Anrede'
-        first_name: 'Vorname'
-        last_name: 'Nachname'
-        name: 'Name'
-        email: 'E-Mail-Adresse'
-        password: 'Passwort'
-        password_repeat: 'Passwort wiederholen'
         current_password: 'Aktuelles Passwort'
+        email: E-Mail-Adresse
+        first_name: Vorname
+        last_name: Nachname
+        name: Name
         new_password: 'Neues Passwort'
-    salutation:
-        none: 'Keine Angabe'
-        mrs: 'Frau'
-        mr: 'Herr'
-        diverse: 'Divers'
-    password:
-        help: 'Mindestens 10 Zeichen.'
-        mismatch: 'Die Passwörter stimmen nicht überein.'
-        wrong_current: 'Das aktuelle Passwort ist falsch.'
-        changed: 'Ihr Passwort wurde geändert.'
+        password: Passwort
+        password_repeat: 'Passwort wiederholen'
+        salutation: Anrede
     login:
-        title: 'Anmelden'
-        submit: 'Anmelden'
-        remember_me: 'Angemeldet bleiben'
         forgot: 'Passwort vergessen?'
         no_account: 'Noch kein Kundenkonto?'
         not_verified: 'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse über den Link in unserer E-Mail.'
-    register:
-        title: 'Konto erstellen'
-        submit: 'Konto erstellen'
-        has_account: 'Sie haben bereits ein Konto?'
-        accept_privacy: 'Ich habe die Datenschutzerklärung zur Kenntnis genommen.'
-        privacy_required: 'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung zur Kenntnis genommen haben.'
-        email_taken: 'Mit dieser E-Mail-Adresse ist bereits ein Konto registriert.'
-        done_title: 'Fast geschafft!'
-        done_text: 'Wir haben Ihnen eine E-Mail an {email} gesendet. Bitte klicken Sie auf den Link darin, um Ihr Konto zu aktivieren.'
-    verify:
-        success: 'Vielen Dank! Ihre E-Mail-Adresse ist bestätigt. Sie können sich jetzt anmelden.'
-        invalid: 'Der Bestätigungslink ist ungültig.'
-    reset:
-        title: 'Passwort vergessen'
-        intro: 'Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.'
-        submit: 'Link anfordern'
-        check_email_title: 'E-Mail gesendet'
-        check_email_text: 'Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir Ihnen einen Link zum Zurücksetzen des Passworts gesendet. Der Link ist eine Stunde gültig.'
-        new_title: 'Neues Passwort festlegen'
-        save: 'Passwort speichern'
-        success: 'Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.'
+        remember_me: 'Angemeldet bleiben'
+        submit: Anmelden
+        title: Anmelden
+    password:
+        changed: 'Ihr Passwort wurde geändert.'
+        help: 'Mindestens 10 Zeichen.'
+        mismatch: 'Die Passwörter stimmen nicht überein.'
+        wrong_current: 'Das aktuelle Passwort ist falsch.'
     profile:
         saved: 'Ihre Daten wurden gespeichert.'
-
+    register:
+        accept_privacy: 'Ich habe die Datenschutzerklärung zur Kenntnis genommen.'
+        done_text: 'Wir haben Ihnen eine E-Mail an {email} gesendet. Bitte klicken Sie auf den Link darin, um Ihr Konto zu aktivieren.'
+        done_title: 'Fast geschafft!'
+        email_taken: 'Mit dieser E-Mail-Adresse ist bereits ein Konto registriert.'
+        has_account: 'Sie haben bereits ein Konto?'
+        privacy_required: 'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung zur Kenntnis genommen haben.'
+        submit: 'Konto erstellen'
+        title: 'Konto erstellen'
+    reset:
+        check_email_text: 'Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir Ihnen einen Link zum Zurücksetzen des Passworts gesendet. Der Link ist eine Stunde gültig.'
+        check_email_title: 'E-Mail gesendet'
+        intro: 'Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.'
+        new_title: 'Neues Passwort festlegen'
+        save: 'Passwort speichern'
+        submit: 'Link anfordern'
+        success: 'Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.'
+        title: 'Passwort vergessen'
+    salutation:
+        diverse: Divers
+        mr: Herr
+        mrs: Frau
+        none: 'Keine Angabe'
+    verify:
+        invalid: 'Der Bestätigungslink ist ungültig.'
+        success: 'Vielen Dank! Ihre E-Mail-Adresse ist bestätigt. Sie können sich jetzt anmelden.'
+ean:
+    invalid: 'Bitte eine gültige EAN (8, 12, 13 oder 14 Ziffern) eingeben.'
 email:
     footer:
         managing_director: 'Geschäftsführung: {name}'
         vat_id: 'USt-IdNr.: {id}'
-    verify:
-        subject: 'Bitte bestätigen Sie Ihre E-Mail-Adresse – {shop}'
-        greeting: 'Hallo,'
-        text: 'vielen Dank für Ihre Registrierung bei {shop}. Bitte bestätigen Sie Ihre E-Mail-Adresse, um Ihr Kundenkonto zu aktivieren.'
-        button: 'E-Mail-Adresse bestätigen'
-        ignore: 'Falls Sie sich nicht registriert haben, können Sie diese E-Mail ignorieren.'
+    order:
+        cancelled:
+            subject: 'Ihre Bestellung {number} wurde storniert'
+            text: 'Ihre Bestellung {number} wurde storniert. Bereits gezahlte Beträge erstatten wir Ihnen.'
+        confirmation:
+            subject: 'Ihre Bestellung {number} bei {shop}'
+            text: 'vielen Dank für Ihre Bestellung {number} vom {date}. Hiermit bestätigen wir den Eingang.'
+        digital_consent: 'Sie haben am {date} ausdrücklich zugestimmt, dass wir vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Inhalte beginnen, und bestätigt, dass Sie dadurch Ihr Widerrufsrecht verlieren.'
+        greeting: 'Hallo {name},'
+        legal_attached: 'Im Anhang finden Sie die Widerrufsbelehrung, das Muster-Widerrufsformular und unsere AGB.'
+        payment_received:
+            subject: 'Zahlung erhalten – Bestellung {number}'
+            text: 'wir haben Ihre Zahlung für die Bestellung {number} erhalten. Ihre Rechnung finden Sie im Anhang.'
+        refunded:
+            amount: 'Erstattungsbetrag: {amount} (Gutschrift {credit_note}, im Anhang).'
+            subject: 'Erstattung zu Ihrer Bestellung {number}'
+            text: 'wir haben Ihnen zu Ihrer Bestellung {number} einen Betrag erstattet.'
+        shipped:
+            subject: 'Ihre Bestellung {number} ist unterwegs'
+            text: 'gute Nachrichten: Ihre Bestellung {number} wurde versendet.'
+            track: 'Sendung verfolgen'
+            tracking: 'Sendungsnummer ({carrier}): {number}'
+        terms_version: '(AGB-Version {version})'
+        view: 'Bestellung ansehen'
     reset_password:
-        subject: 'Passwort zurücksetzen – {shop}'
-        text: 'Sie haben angefordert, Ihr Passwort zurückzusetzen. Klicken Sie auf den folgenden Button, um ein neues Passwort festzulegen.'
         button: 'Neues Passwort festlegen'
         ignore: 'Falls Sie das nicht waren, können Sie diese E-Mail ignorieren. Ihr Passwort bleibt unverändert.'
-
-admin:
-    login:
-        email: 'E-Mail'
-        password: 'Passwort'
-        submit: 'Anmelden'
-        inactive: 'Dieses Konto ist deaktiviert.'
-    totp:
-        login_title: 'Zwei-Faktor-Authentifizierung'
-        login_text: 'Bitte geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.'
-        code: 'Code'
-        verify: 'Bestätigen'
-        cancel: 'Abbrechen und abmelden'
-        setup_title: 'Zwei-Faktor-Authentifizierung einrichten'
-        setup_text: 'Für den Admin-Bereich ist 2FA Pflicht. Scannen Sie den QR-Code mit einer Authenticator-App (z. B. Aegis, 1Password, Google Authenticator) und geben Sie den angezeigten Code ein.'
-        qr_alt: 'QR-Code für die Authenticator-App'
-        manual_key: 'Manueller Schlüssel:'
-        activate: 'Aktivieren'
-        invalid_code: 'Der Code ist ungültig. Bitte versuchen Sie es erneut.'
-        invalid_csrf: 'Das Formular ist abgelaufen. Bitte erneut versuchen.'
-        enabled: 'Die Zwei-Faktor-Authentifizierung ist aktiv.'
-    role:
-        admin: 'Administrator'
-        shopmanager: 'Shop-Manager'
-        support: 'Support'
-        warehouse: 'Lager'
-    menu:
-        dashboard: 'Dashboard'
-        catalog: 'Katalog'
-        products: 'Produkte'
-        categories: 'Kategorien'
-        properties: 'Eigenschaften'
-        manufacturers: 'Hersteller'
-        media: 'Medien'
-        customers: 'Kunden'
-        customer_groups: 'Kundengruppen'
-        system: 'System'
-        tax_classes: 'Steuerklassen'
-        settings: 'Einstellungen'
-        admin_users: 'Admin-Benutzer'
-        storefront: 'Zum Shop'
-    stats:
-        products: 'Produkte'
-        active_products: 'Aktive Produkte'
-        categories: 'Kategorien'
-        customers: 'Kunden'
-        low_stock: 'Niedriger Bestand'
-    entity:
-        product: 'Produkt'
-        products: 'Produkte'
-        category: 'Kategorie'
-        categories: 'Kategorien'
-        property: 'Eigenschaft'
-        properties: 'Eigenschaften'
-        manufacturer: 'Hersteller'
-        manufacturers: 'Hersteller'
-        media: 'Medium'
-        media_plural: 'Medien'
-        tax_class: 'Steuerklasse'
-        tax_classes: 'Steuerklassen'
-        customer: 'Kunde'
-        customers: 'Kunden'
-        customer_group: 'Kundengruppe'
-        customer_groups: 'Kundengruppen'
-        admin_user: 'Admin-Benutzer'
-        admin_users: 'Admin-Benutzer'
-    tab:
-        general: 'Allgemein'
-        texts: 'Texte & SEO'
-        variants: 'Varianten, Preise & Bestand'
-        properties: 'Eigenschaften'
-        media: 'Bilder'
-    action:
-        archive: 'Archivieren'
-        upload: 'Hochladen'
-        reset_2fa: '2FA zurücksetzen'
-    confirm:
-        reset_2fa: 'Soll die Zwei-Faktor-Authentifizierung dieses Benutzers zurückgesetzt werden? Er muss sie beim nächsten Login neu einrichten.'
-    flash:
-        settings_saved: 'Die Einstellungen wurden gespeichert.'
-        media_uploaded: 'Die Dateien wurden hochgeladen.'
-        totp_reset: 'Die Zwei-Faktor-Authentifizierung wurde zurückgesetzt.'
-    property_type:
-        text: 'Text'
-        color: 'Farbe'
-    validation:
-        price_required: 'Bitte einen Preis angeben.'
-    field:
-        name: 'Name'
-        slug: 'URL-Slug'
-        locale: 'Sprache'
-        short_description: 'Kurzbeschreibung'
-        description: 'Beschreibung'
-        meta_title: 'Meta-Titel'
-        meta_description: 'Meta-Beschreibung'
-        translations: 'Übersetzungen'
-        type: 'Typ'
-        active: 'Aktiv'
-        featured: 'Auf Startseite empfehlen'
-        tax_class: 'Steuerklasse'
-        manufacturer: 'Hersteller'
-        main_category: 'Hauptkategorie'
-        categories: 'Kategorien'
-        variants: 'Varianten'
-        properties: 'Eigenschaften'
-        media: 'Bilder'
-        upload_images: 'Bilder hochladen'
-        updated_at: 'Geändert'
-        created_at: 'Erstellt'
-        sku: 'Artikelnummer (SKU)'
-        ean: 'EAN'
-        option_values: 'Variantenoptionen'
-        price_gross: 'Preis (brutto)'
-        compare_at_price: 'Statt-Preis (brutto)'
-        stock: 'Bestand'
-        weight_grams: 'Gewicht (g)'
-        variant_image: 'Variantenbild'
-        position: 'Position'
-        image: 'Bild'
-        parent: 'Übergeordnete Kategorie'
-        show_in_navigation: 'In Navigation anzeigen'
-        code: 'Code'
-        filterable: 'Filterbar'
-        variant_option: 'Variantenoption'
-        values: 'Werte'
-        value: 'Wert'
-        color: 'Farbe (Hex)'
-        website: 'Website'
-        logo: 'Logo'
-        preview: 'Vorschau'
-        filename: 'Dateiname'
-        alt: 'Alternativtext'
-        mime_type: 'Dateityp'
-        width: 'Breite'
-        height: 'Höhe'
-        files: 'Dateien'
-        default: 'Standard'
-        tax_rates: 'Steuersätze'
-        country: 'Land'
-        rate_percent: 'Steuersatz (%)'
-        email: 'E-Mail'
-        first_name: 'Vorname'
-        last_name: 'Nachname'
-        customer_group: 'Kundengruppe'
-        verified: 'Bestätigt'
-        newsletter: 'Newsletter'
-        newsletter_opt_in_at: 'Newsletter-Einwilligung am'
-        newsletter_opt_in_ip: 'Newsletter-Einwilligung IP'
-        last_login: 'Letzter Login'
-        deletion_requested_at: 'Löschung beantragt am'
-        display_net_prices: 'Nettopreise anzeigen (B2B)'
-        roles: 'Rollen'
-        two_factor: '2FA'
-        password: 'Passwort'
-        password_repeat: 'Passwort wiederholen'
-    help:
-        slug: 'Wird automatisch aus dem Namen erzeugt, wenn leer.'
-        html_allowed: 'Einfaches HTML ist erlaubt.'
-        main_category: 'Bestimmt die URL und die Brotkrumen-Navigation.'
-        variants: 'Jedes Produkt hat mindestens eine Variante. Einfache Produkte haben genau eine Variante ohne Optionen.'
-        media_remove: 'Reihenfolge über die Position (0 = Titelbild). Entfernen löst nur die Zuordnung.'
-        compare_at_price: 'Optional. Wird nur angezeigt, wenn er höher als der Preis ist (inkl. Hinweis auf den niedrigsten Preis der letzten 30 Tage).'
-        code: 'Technischer Name, z. B. farbe oder groesse.'
-        variant_option: 'Werte dieser Eigenschaft können Varianten unterscheiden (z. B. Größe, Farbe).'
-        alt: 'Beschreibt das Bild für Screenreader und Suchmaschinen.'
-    settings:
-        section_company: 'Unternehmen'
-        section_tax: 'Steuern & Preise'
-        section_shop: 'Shop'
-        shop_name: 'Shop-Name'
-        company_name: 'Firmenname'
-        street: 'Straße und Hausnummer'
-        postal_code: 'PLZ'
-        city: 'Ort'
-        country: 'Land'
-        contact_email: 'Kontakt-E-Mail'
-        phone: 'Telefon'
-        vat_id: 'USt-IdNr.'
-        tax_number: 'Steuernummer'
-        managing_director: 'Geschäftsführung'
-        register_court: 'Registergericht'
-        register_number: 'Registernummer'
-        small_business: 'Kleinunternehmerregelung (§ 19 UStG)'
-        small_business_help: 'Es wird keine Umsatzsteuer berechnet und auf Rechnungen ein entsprechender Hinweis gedruckt.'
-        display_gross_prices: 'Bruttopreise anzeigen (B2C)'
-        currency: 'Währung'
-        default_locale: 'Standardsprache'
-        enabled_locales: 'Aktive Sprachen'
-        mail_sender_name: 'Absendername für E-Mails'
-        mail_sender_address: 'Absenderadresse für E-Mails'
-        lucid_number: 'LUCID-Registrierungsnummer'
-        lucid_number_help: 'Verpackungsgesetz – wird im Footer angezeigt.'
-        products_per_page: 'Produkte pro Seite'
+        subject: 'Passwort zurücksetzen – {shop}'
+        text: 'Sie haben angefordert, Ihr Passwort zurückzusetzen. Klicken Sie auf den folgenden Button, um ein neues Passwort festzulegen.'
+    verify:
+        button: 'E-Mail-Adresse bestätigen'
+        greeting: 'Hallo,'
+        ignore: 'Falls Sie sich nicht registriert haben, können Sie diese E-Mail ignorieren.'
+        subject: 'Bitte bestätigen Sie Ihre E-Mail-Adresse – {shop}'
+        text: 'vielen Dank für Ihre Registrierung bei {shop}. Bitte bestätigen Sie Ihre E-Mail-Adresse, um Ihr Kundenkonto zu aktivieren.'
+flash:
+    invalid_csrf: 'Das Formular ist abgelaufen. Bitte versuchen Sie es erneut.'
+    too_many_requests: 'Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.'
+footer:
+    legal: Rechtliches
+    lucid: 'Verpackungsregister LUCID: {number}'
+    prices: Preise
+    service: Service
+history:
+    cancelled: 'Storniert ({reason})'
+    completed: Abgeschlossen
+    credit_note_issued: 'Gutschrift {number} über {amount} erstellt'
+    digital_delivery: 'Digitale Artikel bereitgestellt'
+    invoice_issued: 'Rechnung {number} erstellt'
+    mail_sent: 'E-Mail gesendet: {type}'
+    note: 'Notiz: {note}'
+    paid: 'Bestellung bezahlt'
+    partially_shipped: 'Teilweise versendet {tracking}'
+    payment_after_cancel: 'Zahlung über {amount} nach Stornierung eingegangen – bitte erstatten'
+    payment_captured: 'Zahlung über {amount} eingegangen ({method})'
+    payment_failed: 'Zahlung fehlgeschlagen ({reason})'
+    placed: 'Bestellung aufgegeben ({total})'
+    processing: 'In Bearbeitung'
+    refunded: '{amount} erstattet ({reason}, Referenz {reference})'
+    returned: 'Retoure erhalten'
+    shipped: 'Versendet {tracking}'
+home:
+    categories: Kategorien
+    featured: 'Unsere Empfehlungen'
+    hero_cta: 'Jetzt stöbern'
+    hero_text: 'Kleidung, Zubehör und digitale Produkte – direkt vom Händler, sicher bezahlt und schnell geliefert.'
+    hero_title: 'Gute Dinge, fair erklärt.'
+    meta_description: 'Willkommen bei {shop} – entdecken Sie unser Sortiment.'
+    newest: 'Neu im Shop'
+    title: Online-Shop
+legal:
+    email: E-Mail
+    free_shipping_from: '{method}: versandkostenfrei ab {amount}'
+    managing_director: Geschäftsführung
+    method: Versandart
+    phone: Telefon
+    price: Preis
+    shipping_costs: Versandkosten
+    type:
+        imprint: Impressum
+        privacy: Datenschutz
+        shipping_payment: 'Versand und Zahlung'
+        terms: AGB
+        withdrawal: Widerrufsbelehrung
+        withdrawal_form: Muster-Widerrufsformular
+    up_to: bis
+    vat_id: USt-IdNr.
+    version: 'Version {version} vom {date}'
+    zone: Zone
+listing:
+    count: '{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}'
+    empty: 'In dieser Auswahl gibt es leider keine Produkte.'
+    filter:
+        all: Alle
+        apply: Anwenden
+        manufacturer: Hersteller
+        price: 'Preis (€)'
+        price_max: Höchstpreis
+        price_min: Mindestpreis
+        reset: Zurücksetzen
+        title: Filter
+    sort:
+        default: Empfehlung
+        label: 'Sortieren nach'
+        name: 'Name A–Z'
+        newest: 'Neueste zuerst'
+        price_asc: 'Preis aufsteigend'
+        price_desc: 'Preis absteigend'
+money:
+    invalid: 'Bitte einen gültigen Betrag eingeben, z. B. 19,99.'
+nav:
+    account: 'Mein Konto'
+    breadcrumb: Brotkrumen-Navigation
+    cart: Warenkorb
+    categories: Kategorien
+    home: Startseite
+    language: Sprache
+    login: Anmelden
+    logout: Abmelden
+    service: Service-Navigation
+order:
+    account_holder: Kontoinhaber
+    amount: Betrag
+    awaiting_payment_confirmation: 'Wir warten auf die Bestätigung Ihrer Zahlung durch den Zahlungsanbieter. Diese Seite aktualisiert sich automatisch.'
+    bank_details: 'Bitte überweisen Sie den Betrag auf folgendes Konto:'
+    bank_details_by_mail: 'Die Bankverbindung erhalten Sie mit der Bestellbestätigung per E-Mail.'
+    billing_address: Rechnungsadresse
+    cancelled_title: 'Bestellung {number} wurde storniert'
+    confirmation_text: 'Ihre Bestellnummer lautet {number}. Eine Bestätigung haben wir an {email} gesendet.'
+    confirmation_title: 'Bestellung {number}'
+    date: Datum
+    error:
+        cannot_ship: 'Die Bestellung kann im aktuellen Status nicht versendet werden.'
+        empty_note: 'Die Notiz ist leer.'
+        no_payment: 'Zu dieser Bestellung gibt es keine Zahlung.'
+        not_paid: 'Die Bestellung ist noch nicht bezahlt.'
+        not_refundable: 'Für diese Bestellung ist keine erstattbare Zahlung vorhanden.'
+        nothing_to_ship: 'Es wurden keine Mengen zum Versand ausgewählt.'
+        payment_not_open: 'Die Zahlung ist nicht mehr offen.'
+        refund_amount: 'Der Erstattungsbetrag ist ungültig.'
+    number: Bestellnummer
+    payment_method: Zahlungsart
+    prepayment_deadline: 'Bitte überweisen Sie innerhalb von {days} Tagen, sonst wird die Bestellung automatisch storniert.'
+    reference: Verwendungszweck
+    refunded: Erstattet
+    shipments: Sendungen
+    shipping_address: Lieferadresse
+    state:
+        cancelled: Storniert
+        completed: Abgeschlossen
+        new: Neu
+        paid: Bezahlt
+        processing: 'In Bearbeitung'
+        returned: Retourniert
+        shipped: Versendet
+    status: Status
+    summary: 'Ihre Bestellung'
+    thank_you: 'Vielen Dank für Ihre Bestellung!'
+pagination:
+    label: Seitennavigation
+    next: Weiter
+    page: 'Seite {page}'
+    previous: Zurück
+payment:
+    cancelled_by_customer: 'Die Zahlung wurde abgebrochen. Sie können es erneut versuchen.'
+    retry: 'Jetzt bezahlen'
+    state:
+        authorized: 'Zahlung autorisiert'
+        failed: 'Zahlung fehlgeschlagen'
+        open: 'Zahlung offen'
+        paid: Bezahlt
+        partially_refunded: 'Teilweise erstattet'
+        refunded: Erstattet
+    test_failure: 'Zahlung fehlgeschlagen'
+    test_gateway_notice: 'Testmodus: Es wird kein echtes Geld bewegt.'
+    test_gateway_title: Test-Zahlungsseite
+    test_success: 'Zahlung erfolgreich'
+payment_method:
+    paypal:
+        description: 'Sie werden zu PayPal weitergeleitet.'
+        name: PayPal
+    prepayment:
+        description: 'Sie erhalten unsere Bankverbindung nach der Bestellung.'
+        name: 'Vorkasse (Überweisung)'
+    stripe:
+        description: 'Sicher bezahlen über die Zahlungsseite von Stripe.'
+        name: 'Kreditkarte, SEPA & mehr (Stripe)'
+    test:
+        description: 'Nur für Entwicklung und Tests.'
+        name: Testzahlung
+pdf:
+    credit_note: Gutschrift
+    credit_note_number: Gutschriftsnummer
+    credit_note_text: 'Rechnungskorrektur zur Rechnung {invoice} (Bestellung {order}).'
+    credit_total: Gutschriftsbetrag
+    date: Datum
+    delivery_date: Liefer-/Leistungsdatum
+    discount: Rabatt
+    grand_total: Rechnungsbetrag
+    invoice: Rechnung
+    invoice_number: Rechnungsnummer
+    item: Artikel
+    managing_director: Geschäftsführung
+    net_total: 'Summe netto'
+    order_date: Bestelldatum
+    order_number: Bestellnummer
+    paid: 'Der Betrag wurde bereits bezahlt.'
+    payment_method: 'Zahlungsart: {method}.'
+    pos: Pos.
+    quantity: Menge
+    reason: Grund
+    shipping: Versand
+    sku: Art.-Nr.
+    small_business_note: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'
+    tax_number: Steuernummer
+    thank_you: 'Vielen Dank für Ihren Einkauf!'
+    total: Gesamt
+    unit_price: Einzelpreis
+    vat: USt.
+    vat_amount: 'USt. {rate} % auf {net}'
+    vat_id: USt-IdNr.
+price:
+    base_price: '{price} / 1 {unit}'
+    base_price_content: 'Inhalt: {content} {unit} ({price} / 1 {unit})'
+    compare_at_label: Statt
+    current: 'Aktueller Preis'
+    from: ab
+    incl_vat: 'inkl. MwSt.'
+    lowest_30_days: 'Niedrigster Preis der letzten 30 Tage: {price}'
+    on_request: 'Preis auf Anfrage'
+    plus_shipping: 'zzgl. Versandkosten'
+    sale_badge: Sale
+    shipping_info_link: 'Versandkosten und Zahlungsarten'
+    small_business_note: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'
+    vat_note_footer: 'Alle Preise inkl. gesetzlicher MwSt. zzgl. Versandkosten.'
+product:
+    combination_unavailable: 'Diese Kombination ist leider nicht verfügbar.'
+    description: Beschreibung
+    gallery: Produktbilder
+    image_n: 'Bild {n} anzeigen'
+    properties: Eigenschaften
+    sku: Artikelnummer
+    type:
+        digital: Digital
+        physical: Physisch
+        service: Dienstleistung
+search:
+    label: Suche
+    no_results: 'Für „{term}“ wurden keine Produkte gefunden.'
+    placeholder: 'Produkte suchen …'
+    submit: Suchen
+    title_term: 'Suchergebnisse für „{term}“'
+shipping:
+    digital_delivery: 'Digitale Lieferung (Download)'
+    free: kostenlos
+    state:
+        delivered: Zugestellt
+        partially_shipped: 'Teilweise versendet'
+        pending: 'Versand offen'
+        shipped: Versendet
+slug:
+    invalid: 'Nur Kleinbuchstaben, Ziffern und Bindestriche sind erlaubt.'
+stock:
+    available: 'Sofort lieferbar'
+    instant_download: 'Sofort als Download verfügbar'
+    only_n_left: '{count, plural, one {Nur noch # Stück verfügbar} other {Nur noch # Stück verfügbar}}'
+    unavailable: 'Derzeit nicht verfügbar'

@@ -64,6 +64,15 @@ class ProductVariant implements Timestampable, \Stringable
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Media $image = null;
 
+    /** Unit of the base price (PAngV); null = no base price required. */
+    #[ORM\Column(length: 5, nullable: true, enumType: BaseUnit::class)]
+    private ?BaseUnit $baseUnit = null;
+
+    /** Content in thousandths of the base unit, e.g. 500 g = 500 (of 1 kg), 0.75 l = 750. */
+    #[ORM\Column(type: 'integer', nullable: true)]
+    #[Assert\Positive]
+    private ?int $contentMilli = null;
+
     public function __construct(
         #[ORM\ManyToOne(targetEntity: Product::class, inversedBy: 'variants')]
         #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
@@ -222,6 +231,31 @@ class ProductVariant implements Timestampable, \Stringable
     public function setImage(?Media $image): void
     {
         $this->image = $image;
+    }
+
+    public function getBaseUnit(): ?BaseUnit
+    {
+        return $this->baseUnit;
+    }
+
+    public function setBaseUnit(?BaseUnit $baseUnit): void
+    {
+        $this->baseUnit = $baseUnit;
+    }
+
+    public function getContentMilli(): ?int
+    {
+        return $this->contentMilli;
+    }
+
+    public function setContentMilli(?int $contentMilli): void
+    {
+        $this->contentMilli = $contentMilli;
+    }
+
+    public function hasBasePrice(): bool
+    {
+        return null !== $this->baseUnit && null !== $this->contentMilli && $this->contentMilli > 0;
     }
 
     public function getDisplayImage(): ?Media

@@ -1,0 +1,12 @@
+{% if available is null or available > 0 %}
+    <form action="{{ path('cart_add') }}" method="post" class="flex flex-wrap items-end gap-3" data-turbo="true">
+        <input type="hidden" name="variant" value="{{ variant.id }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('cart') }}" data-controller="csrf-protection">
+        <div>
+            <label for="quantity-{{ variant.id }}" class="form-label">{{ 'cart.quantity'|trans }}</label>
+            <input id="quantity-{{ variant.id }}" type="number" name="quantity" value="1" min="1" max="{{ available is null ? 99 : min(99, available) }}" class="form-input w-24">
+        </div>
+        <button type="submit" class="btn-primary btn-lg">{{ 'cart.add'|trans }}</button>
+    </form>
+{% endif %}
+<p id="add-to-cart-status" class="text-sm" role="status" aria-live="polite"></p>

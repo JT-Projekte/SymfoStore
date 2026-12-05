@@ -37,3 +37,20 @@ level 8 clean, PHP-CS-Fixer and Rector clean, schema validated against migration
 **Known issues:**
 - Local development uses MariaDB 10.4 (below the supported minimum); CI covers MySQL 8.0 and MariaDB 10.11.
 - The Docker stack is verified by CI only (Docker is not used on the maintainer's machine).
+
+## Phase 2 – Selling
+
+### Plan
+- [ ] Shipping: zones, methods (translations), weight/price tiers, free-shipping threshold, calculator, admin CRUD, shipping info page
+- [ ] Pricing: base price (€/kg, €/l), lowest price of the last 30 days, gross/net display, coupons, minimum order value
+- [ ] Cart: guest + customer carts, merge on login, mini-cart via Turbo, quantity changes without reload, stock check
+- [ ] Content (minimal): versioned legal texts + legal pages (needed by checkout and mails; completed in phase 3)
+- [ ] Order: orders with snapshots, gapless numbers, order/payment/shipping workflows + domain events, history/notes
+- [ ] Payment: payment methods, `PaymentGatewayInterface`, prepayment, Stripe Checkout, PayPal, test gateway; webhooks with signature check + idempotency
+- [ ] Checkout: one-page checkout (addresses incl. Packstation, shipping, payment, review, „Zahlungspflichtig bestellen“), server-side revalidation, stock reservation
+- [ ] Invoices and credit notes (gapless, § 14 UStG, small-business switch, immutable, PDF via dompdf)
+- [ ] Transactional mails: order confirmation (+ withdrawal policy/form PDF, T&C version), payment received, shipped, cancelled, refund
+- [ ] Customer account: orders, invoices, addresses, downloads, data export (JSON), deletion request
+- [ ] Admin: order list with filters, order detail with timeline, notes, transitions, cancel, partial shipment, refunds
+- [ ] Auto-cancel unpaid prepayment orders (default 7 days) and release stock (Scheduler + cron)
+- [ ] Tests, docs, phase summary

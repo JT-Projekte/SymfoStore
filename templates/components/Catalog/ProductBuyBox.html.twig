@@ -12,12 +12,18 @@
             {% if price.compareAt %}
                 <p class="mt-1 text-sm text-muted">
                     {{ 'price.compare_at_label'|trans }}: <span class="line-through">{{ price.compareAt|money }}</span>
+                    {% set lowest = this.lowestPrice %}
+                    {% if lowest %}<br>{{ 'price.lowest_30_days'|trans({price: lowest|money}) }}{% endif %}
                 </p>
+            {% endif %}
+            {% set basePrice = this.basePrice %}
+            {% if basePrice %}
+                <p class="mt-1 text-sm text-muted">{{ 'price.base_price_content'|trans({content: basePrice.contentLabel, unit: basePrice.unit.symbol, price: basePrice.price|money}) }}</p>
             {% endif %}
             {% block price_notes %}
                 <p class="mt-1 text-xs text-muted">
                     {{ (shop_settings().smallBusiness ? 'price.small_business_note' : 'price.incl_vat')|trans }}
-                    {% if this.product.type.requiresShipping %}{{ 'price.plus_shipping'|trans }}{% endif %}
+                    {% if this.product.type.requiresShipping %}<a href="{{ path('legal_shipping_payment') }}" class="text-muted underline" data-turbo-frame="_top">{{ 'price.plus_shipping'|trans }}</a>{% endif %}
                 </p>
             {% endblock %}
         {% else %}

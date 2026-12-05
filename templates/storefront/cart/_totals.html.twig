@@ -1,0 +1,18 @@
+<dl class="mt-4 space-y-2 text-sm">
+    <div class="flex justify-between"><dt>{{ 'cart.subtotal'|trans }}</dt><dd>{{ totals.subtotal|money }}</dd></div>
+    {% if totals.discount.positive %}
+        <div class="flex justify-between text-success"><dt>{{ 'cart.discount'|trans }} ({{ totals.couponCode }})</dt><dd>−{{ totals.discount|money }}</dd></div>
+    {% endif %}
+    <div class="flex justify-between">
+        <dt>{{ 'cart.shipping'|trans }}{% if totals.shipping and totals.shipping.code != 'digital' %} <span class="text-muted">({{ totals.shipping.name }})</span>{% endif %}</dt>
+        <dd>{{ totals.shipping is null ? '–' : (totals.shipping.free ? 'shipping.free'|trans : totals.shipping.price|money) }}</dd>
+    </div>
+    <div class="flex justify-between border-t border-line pt-2 text-base font-bold"><dt>{{ 'cart.total'|trans }}</dt><dd>{{ totals.total|money }}</dd></div>
+    {% if shop_settings().smallBusiness %}
+        <p class="text-xs text-muted">{{ 'price.small_business_note'|trans }}</p>
+    {% else %}
+        {% for rate, tax in totals.taxes %}
+            <div class="flex justify-between text-xs text-muted"><dt>{{ 'cart.included_vat'|trans({rate: (rate / 100)|format_number({max_fraction_digit: 2})}) }}</dt><dd>{{ tax|money }}</dd></div>
+        {% endfor %}
+    {% endif %}
+</dl>

@@ -35,7 +35,7 @@ Set `LOAD_DEMO_DATA=1` once to start with the demo shop.
 4. Without a permanent worker, add a cron job that processes async messages every minute:
 
 ```cron
-* * * * * cd /path/to/shop && php bin/console messenger:consume async --time-limit=55 --quiet
+* * * * * cd /path/to/shop && php bin/console messenger:consume async scheduler_shop --time-limit=55 --quiet
 ```
 
 Mails, image variants and other background work are delayed by at most one minute.

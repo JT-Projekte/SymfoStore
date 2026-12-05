@@ -1,0 +1,9 @@
+{% extends 'email/layout.html.twig' %}
+{% block content %}
+    <p>{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}</p>
+    <p>{{ 'email.order.refunded.text'|trans({number: order.number}, 'messages', locale) }}</p>
+    {% if creditNote is defined %}
+        <p>{{ 'email.order.refunded.amount'|trans({amount: creditNote.total.format(locale == 'en' ? 'en_IE' : 'de_DE'), credit_note: creditNote.number}, 'messages', locale) }}</p>
+    {% endif %}
+    {{ include('email/_button.html.twig', {url: orderUrl, label: 'email.order.view'|trans({}, 'messages', locale)}) }}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block page_title %}{{ 'admin.action.new_version'|trans }}{% endblock %}
+{% block main %}
+    <div class="alert alert-info">{{ 'admin.help.legal_text_versions'|trans }}</div>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn btn-primary">{{ 'admin.action.publish'|trans }}</button>
+    {{ form_end(form) }}
+{% endblock %}

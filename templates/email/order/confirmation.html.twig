@@ -1,0 +1,26 @@
+{% extends 'email/layout.html.twig' %}
+{% block content %}
+    <p>{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}</p>
+    <p>{{ 'email.order.confirmation.text'|trans({number: order.number, date: order.placedAt|format_datetime('medium', 'short', locale: locale)}, 'messages', locale) }}</p>
+    {{ include('email/order/_summary.html.twig') }}
+    {{ include('email/order/_bank.html.twig') }}
+    <p style="font-size:13px;">
+        <strong>{{ 'order.billing_address'|trans({}, 'messages', locale) }}:</strong> {{ order.billingAddress.lines|join(', ') }}<br>
+        {% if order.requiresShipping %}<strong>{{ 'order.shipping_address'|trans({}, 'messages', locale) }}:</strong> {{ order.shippingAddress.lines|join(', ') }}<br>{% endif %}
+        <strong>{{ 'order.payment_method'|trans({}, 'messages', locale) }}:</strong> {{ order.paymentMethodName }}
+    </p>
+    {% if order.digitalContentConsentAt %}
+        <p style="font-size:13px;">{{ 'email.order.digital_consent'|trans({date: order.digitalContentConsentAt|format_datetime('medium', 'short', locale: locale)}, 'messages', locale) }}</p>
+    {% endif %}
+    {{ include('email/_button.html.twig', {url: orderUrl, label: 'email.order.view'|trans({}, 'messages', locale)}) }}
+    <p style="font-size:13px;color:#6b7280;">
+        {{ 'email.order.legal_attached'|trans({}, 'messages', locale) }}
+        {% if legal is defined and legal.terms is defined %}{{ 'email.order.terms_version'|trans({version: legal.terms.version}, 'messages', locale) }}{% endif %}
+    </p>
+    {% if legal is defined and legal.withdrawal is defined %}
+        <div style="font-size:12px;color:#374151;border-top:1px solid #e6e8ec;margin-top:16px;padding-top:12px;">
+            <strong>{{ legal.withdrawal.title }}</strong>
+            {{ legal.withdrawal.content|raw }}
+        </div>
+    {% endif %}
+{% endblock %}

@@ -6,7 +6,7 @@
             <div class="col-6 col-lg">
                 <div class="card h-100"><div class="card-body">
                     <div class="text-muted small">{{ ('admin.stats.' ~ key)|trans }}</div>
-                    <div class="symfostore-stat">{{ value }}</div>
+                    <div class="symfostore-stat">{{ key == 'revenue_30_days' ? (value / 100)|format_currency('EUR', locale: 'de') : value }}</div>
                 </div></div>
             </div>
         {% endfor %}

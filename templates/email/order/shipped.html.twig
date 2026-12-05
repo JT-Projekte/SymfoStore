@@ -1,0 +1,15 @@
+{% extends 'email/layout.html.twig' %}
+{% block content %}
+    <p>{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}</p>
+    <p>{{ 'email.order.shipped.text'|trans({number: order.number}, 'messages', locale) }}</p>
+    {% if shipment %}
+        <ul style="padding-left:18px;font-size:14px;">
+            {% for item in shipment.items %}<li>{{ item.quantity }} × {{ item.name }}</li>{% endfor %}
+        </ul>
+        {% if shipment.trackingNumber %}
+            <p>{{ 'email.order.shipped.tracking'|trans({carrier: shipment.carrier.label, number: shipment.trackingNumber}, 'messages', locale) }}</p>
+            {% if shipment.trackingUrl %}{{ include('email/_button.html.twig', {url: shipment.trackingUrl, label: 'email.order.shipped.track'|trans({}, 'messages', locale)}) }}{% endif %}
+        {% endif %}
+    {% endif %}
+    <p style="font-size:13px;"><a href="{{ orderUrl }}">{{ 'email.order.view'|trans({}, 'messages', locale) }}</a></p>
+{% endblock %}

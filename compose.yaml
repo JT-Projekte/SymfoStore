@@ -12,6 +12,13 @@ x-app-env: &app-env
     ADMIN_PATH: ${ADMIN_PATH:-admin}
     TRUSTED_PROXIES: 127.0.0.1,REMOTE_ADDR
     LOAD_DEMO_DATA: ${LOAD_DEMO_DATA:-0}
+    STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+    STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-}
+    PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-}
+    PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID:-}
+    PAYPAL_SANDBOX: ${PAYPAL_SANDBOX:-1}
+    PAYMENT_TEST_GATEWAY: ${PAYMENT_TEST_GATEWAY:-0}
 
 services:
     php:
@@ -34,7 +41,7 @@ services:
     worker:
         image: ${IMAGES_PREFIX:-ghcr.io/jt-projekte/}symfostore-php:${IMAGE_TAG:-latest}
         restart: unless-stopped
-        command: ['php', 'bin/console', 'messenger:consume', 'async', '--time-limit=3600', '--memory-limit=256M', '-vv']
+        command: ['php', 'bin/console', 'messenger:consume', 'async', 'scheduler_shop', '--time-limit=3600', '--memory-limit=256M', '-vv']
         environment:
             <<: *app-env
             RUN_MIGRATIONS: '0'

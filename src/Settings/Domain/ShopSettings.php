@@ -109,6 +109,30 @@ class ShopSettings implements Timestampable
     #[Assert\Range(min: 1, max: 100)]
     public int $productsPerPage = 24;
 
+    /** Minimum order value (gross, minor units); null = none. */
+    #[ORM\Column(type: 'integer', nullable: true)]
+    #[Assert\PositiveOrZero]
+    public ?int $minimumOrderValue = null;
+
+    /** Unpaid prepayment orders are cancelled after this many days. */
+    #[ORM\Column(type: 'smallint', options: ['default' => 7])]
+    #[Assert\Range(min: 1, max: 60)]
+    public int $unpaidOrderCancelDays = 7;
+
+    #[ORM\Column(length: 120, nullable: true)]
+    public ?string $bankAccountHolder = null;
+
+    #[ORM\Column(length: 34, nullable: true)]
+    #[Assert\Iban]
+    public ?string $iban = null;
+
+    #[ORM\Column(length: 11, nullable: true)]
+    #[Assert\Bic]
+    public ?string $bic = null;
+
+    #[ORM\Column(length: 120, nullable: true)]
+    public ?string $bankName = null;
+
     public function getId(): int
     {
         return $this->id;

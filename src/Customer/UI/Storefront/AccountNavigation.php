@@ -25,7 +25,9 @@ final readonly class AccountNavigation
     {
         $event = new AccountNavigationEvent([
             ['route' => 'customer_account', 'label' => 'account.overview', 'position' => 0],
+            ['route' => 'customer_addresses', 'label' => 'account.addresses', 'position' => 70],
             ['route' => 'customer_profile', 'label' => 'account.profile', 'position' => 80],
+            ['route' => 'customer_privacy', 'label' => 'account.privacy', 'position' => 95],
             ['route' => 'customer_password', 'label' => 'account.change_password', 'position' => 90],
         ]);
         $this->dispatcher->dispatch($event);
