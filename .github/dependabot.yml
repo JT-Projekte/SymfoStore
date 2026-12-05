@@ -1,0 +1,20 @@
+version: 2
+updates:
+    - package-ecosystem: composer
+      directory: /
+      schedule:
+          interval: weekly
+      open-pull-requests-limit: 10
+      groups:
+          symfony:
+              patterns: ['symfony/*']
+          dev-tools:
+              dependency-type: development
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: monthly
+    - package-ecosystem: docker
+      directory: /
+      schedule:
+          interval: monthly

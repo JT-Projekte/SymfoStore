@@ -1,0 +1,44 @@
+# Development overrides (loaded automatically): bind-mounted sources, Mailpit, demo data.
+services:
+    php:
+        build:
+            target: php_dev
+        image: symfostore-php-dev
+        environment:
+            APP_ENV: dev
+            APP_SECRET: dev-secret-not-for-production
+            MAILER_DSN: smtp://mailer:1025
+            DEFAULT_URI: https://localhost
+            LOAD_DEMO_DATA: '1'
+        volumes:
+            - ./:/app
+            - ./public/media:/app/public/media
+
+    worker:
+        image: symfostore-php-dev
+        environment:
+            APP_ENV: dev
+            APP_SECRET: dev-secret-not-for-production
+            MAILER_DSN: smtp://mailer:1025
+        volumes:
+            - ./:/app
+            - ./public/media:/app/public/media
+
+    caddy:
+        build:
+            target: caddy_dev
+        image: symfostore-caddy-dev
+        volumes:
+            - ./public:/app/public:ro
+
+    database:
+        ports:
+            - "3306:3306"
+
+    mailer:
+        image: axllent/mailpit
+        ports:
+            - "8025:8025"
+        environment:
+            MP_SMTP_AUTH_ACCEPT_ANY: 1
+            MP_SMTP_AUTH_ALLOW_INSECURE: 1

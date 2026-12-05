@@ -1,0 +1,12 @@
+# Production overrides: use the published images, no source mounts.
+# Set SERVER_NAME=shop.example.com for automatic Let's Encrypt certificates.
+services:
+    php:
+        build: !reset null
+        environment:
+            APP_ENV: prod
+    worker:
+        environment:
+            APP_ENV: prod
+    caddy:
+        build: !reset null
