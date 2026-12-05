@@ -93,6 +93,7 @@ jobs:
               run: |
                   bin/console doctrine:database:create --env=test
                   bin/console doctrine:migrations:migrate --env=test --no-interaction
+                  bin/console doctrine:schema:update --env=test --dump-sql
                   bin/console doctrine:schema:validate --env=test
             - name: PHPUnit
               env:
