@@ -1,0 +1,3 @@
+/* Small EasyAdmin tweaks. */
+.symfostore-thumb { width: 64px; height: 64px; object-fit: contain; border-radius: 6px; background: #fff; border: 1px solid #e5e7eb; }
+.symfostore-stat { font-size: 2rem; font-weight: 700; }

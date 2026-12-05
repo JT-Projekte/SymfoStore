@@ -1,0 +1,35 @@
+{% set settings = shop_settings() %}
+<footer class="mt-16 border-t border-line bg-surface text-sm">
+    <div class="container-shop grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+            <p class="font-semibold">{{ settings.shopName }}</p>
+            <address class="mt-2 not-italic text-muted">
+                {{ settings.companyName }}<br>
+                {{ settings.street }}<br>
+                {{ settings.postalCode }} {{ settings.city }}<br>
+                <a href="mailto:{{ settings.contactEmail }}" class="text-muted">{{ settings.contactEmail }}</a>
+            </address>
+        </div>
+        <nav aria-label="{{ 'footer.legal'|trans }}">
+            <p class="font-semibold">{{ 'footer.legal'|trans }}</p>
+            <ul class="mt-2 space-y-1 text-muted">
+                {% block footer_legal_links %}
+                    {{ include('storefront/_footer_legal_links.html.twig', ignore_missing = true) }}
+                {% endblock %}
+            </ul>
+        </nav>
+        <nav aria-label="{{ 'footer.service'|trans }}">
+            <p class="font-semibold">{{ 'footer.service'|trans }}</p>
+            <ul class="mt-2 space-y-1 text-muted">
+                <li><a href="{{ path('customer_account') }}" class="text-muted">{{ 'nav.account'|trans }}</a></li>
+                <li><a href="{{ path('search') }}" class="text-muted">{{ 'search.label'|trans }}</a></li>
+            </ul>
+        </nav>
+        <div class="text-muted">
+            <p class="font-semibold text-ink">{{ 'footer.prices'|trans }}</p>
+            <p class="mt-2">{{ (settings.smallBusiness ? 'price.small_business_note' : 'price.vat_note_footer')|trans }}</p>
+            {% if settings.lucidNumber %}<p class="mt-2">{{ 'footer.lucid'|trans({number: settings.lucidNumber}) }}</p>{% endif %}
+        </div>
+    </div>
+    <div class="border-t border-line py-4 text-center text-xs text-muted">© {{ 'now'|date('Y') }} {{ settings.companyName }}</div>
+</footer>

@@ -1,0 +1,81 @@
+{% import 'storefront/_macros.html.twig' as m %}
+{% set variant = this.selectedVariant %}
+{% set price = this.price %}
+{% set available = this.available %}
+{% set locale = app.request.locale %}
+<div {{ attributes }} class="space-y-5" aria-busy="false" data-loading="attr(aria-busy)">
+    <div>
+        {% if price %}
+            <p class="text-3xl font-bold {{ price.compareAt ? 'text-sale' : 'text-ink' }}">
+                <span class="sr-only">{{ 'price.current'|trans }}: </span>{{ price.amount|money }}
+            </p>
+            {% if price.compareAt %}
+                <p class="mt-1 text-sm text-muted">
+                    {{ 'price.compare_at_label'|trans }}: <span class="line-through">{{ price.compareAt|money }}</span>
+                </p>
+            {% endif %}
+            {% block price_notes %}
+                <p class="mt-1 text-xs text-muted">
+                    {{ (shop_settings().smallBusiness ? 'price.small_business_note' : 'price.incl_vat')|trans }}
+                    {% if this.product.type.requiresShipping %}{{ 'price.plus_shipping'|trans }}{% endif %}
+                </p>
+            {% endblock %}
+        {% else %}
+            <p class="text-muted">{{ 'price.on_request'|trans }}</p>
+        {% endif %}
+    </div>
+
+    {% for group in this.optionGroups %}
+        <fieldset>
+            <legend class="text-sm font-semibold">
+                {{ group.name }}{% for v in group.values|filter(v => v.selected) %}: <span class="font-normal">{{ v.label }}</span>{% endfor %}
+            </legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+                {% for value in group.values %}
+                    {% set inputId = 'opt-' ~ group.id ~ '-' ~ value.id %}
+                    <input id="{{ inputId }}" type="radio" class="peer/opt sr-only" name="selection[{{ group.id }}]" value="{{ value.id }}"
+                           data-model="selection[{{ group.id }}]" {{ value.selected ? 'checked' }}>
+                    {% if group.type == 'color' %}
+                        <label for="{{ inputId }}" title="{{ value.label }}"
+                               class="relative block h-10 w-10 cursor-pointer rounded-full border-2 {{ value.selected ? 'border-accent-600 ring-2 ring-accent-200' : 'border-line' }} {{ value.available ? '' : 'opacity-40' }}"
+                               style="background-color: {{ value.color|default('#ccc') }}">
+                            <span class="sr-only">{{ value.label }}{% if not value.available %} ({{ 'stock.unavailable'|trans }}){% endif %}</span>
+                        </label>
+                    {% else %}
+                        <label for="{{ inputId }}"
+                               class="cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium {{ value.selected ? 'border-accent-600 bg-accent-50 text-accent-800' : 'border-line text-ink hover:border-gray-400' }} {{ value.available ? '' : 'text-muted line-through decoration-1' }}">
+                            {{ value.label }}{% if not value.available %}<span class="sr-only"> ({{ 'stock.unavailable'|trans }})</span>{% endif %}
+                        </label>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <noscript>
+                <p class="mt-2 text-xs">
+                    {% for value in group.values|filter(v => v.variantId) %}
+                        <a href="?variant={{ value.variantId }}" class="mr-2">{{ value.label }}</a>
+                    {% endfor %}
+                </p>
+            </noscript>
+        </fieldset>
+    {% endfor %}
+
+    {% if variant %}
+        <p class="text-sm {{ available is null or available > 0 ? 'text-success' : 'text-sale' }}" role="status">
+            {% if available is null %}
+                {{ (this.product.type.value == 'digital' ? 'stock.instant_download' : 'stock.available')|trans }}
+            {% elseif available > 0 %}
+                {{ available <= 5 ? 'stock.only_n_left'|trans({count: available}) : 'stock.available'|trans }}
+            {% else %}
+                {{ 'stock.unavailable'|trans }}
+            {% endif %}
+        </p>
+
+        {% block add_to_cart %}
+            {{ include('components/Catalog/_add_to_cart.html.twig', {variant: variant, available: available}, ignore_missing = true) }}
+        {% endblock %}
+
+        <p class="text-xs text-muted">{{ 'product.sku'|trans }}: {{ variant.sku }}{% if variant.ean %} · EAN {{ variant.ean }}{% endif %}</p>
+    {% else %}
+        <p class="text-sm text-sale" role="status">{{ 'product.combination_unavailable'|trans }}</p>
+    {% endif %}
+</div>

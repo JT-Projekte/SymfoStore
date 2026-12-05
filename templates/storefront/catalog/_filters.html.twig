@@ -1,0 +1,73 @@
+{% set query = app.request.query %}
+{% set selected = query.all('f') %}
+<aside aria-labelledby="filter-heading">
+    <form method="get" data-controller="auto-submit" data-action="change->auto-submit#submit" class="space-y-6">
+        {% if term is defined and term %}<input type="hidden" name="q" value="{{ term }}">{% endif %}
+        <div>
+            <label for="sort" class="form-label">{{ 'listing.sort.label'|trans }}</label>
+            <select id="sort" name="sort" class="form-input">
+                {% for sort in ['default', 'price_asc', 'price_desc', 'name', 'newest'] %}
+                    <option value="{{ sort }}" {{ criteria.sort == sort ? 'selected' }}>{{ ('listing.sort.' ~ sort)|trans }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <h2 id="filter-heading" class="text-base font-semibold">{{ 'listing.filter.title'|trans }}</h2>
+
+        {% for property in facets.properties %}
+            <fieldset>
+                <legend class="text-sm font-semibold">{{ property.name }}</legend>
+                <div class="mt-2 {{ property.type == 'color' ? 'flex flex-wrap gap-2' : 'space-y-1.5' }}">
+                    {% for value in property.values %}
+                        {% set checked = value.id in (selected[property.code] ?? []) %}
+                        {% set inputId = 'f-' ~ property.code ~ '-' ~ loop.index %}
+                        {% if property.type == 'color' %}
+                            <label for="{{ inputId }}" class="relative cursor-pointer">
+                                <input id="{{ inputId }}" type="checkbox" name="f[{{ property.code }}][]" value="{{ value.id }}" {{ checked ? 'checked' }} class="peer sr-only">
+                                <span class="block h-8 w-8 rounded-full border-2 border-white ring-1 ring-line peer-checked:ring-2 peer-checked:ring-accent-600 peer-focus-visible:outline-2 peer-focus-visible:outline-accent-600" style="background-color: {{ value.color|default('#ccc') }}"></span>
+                                <span class="sr-only">{{ value.value }} ({{ value.count }})</span>
+                            </label>
+                        {% else %}
+                            <div class="flex items-center gap-2 text-sm">
+                                <input id="{{ inputId }}" type="checkbox" name="f[{{ property.code }}][]" value="{{ value.id }}" {{ checked ? 'checked' }} class="h-4 w-4 rounded border-gray-400 text-accent-600">
+                                <label for="{{ inputId }}">{{ value.value }} <span class="text-muted">({{ value.count }})</span></label>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </fieldset>
+        {% endfor %}
+
+        {% if facets.manufacturers|length > 1 %}
+            <div>
+                <label for="manufacturer" class="form-label">{{ 'listing.filter.manufacturer'|trans }}</label>
+                <select id="manufacturer" name="manufacturer" class="form-input">
+                    <option value="">{{ 'listing.filter.all'|trans }}</option>
+                    {% for manufacturer in facets.manufacturers %}
+                        <option value="{{ manufacturer.id }}" {{ query.get('manufacturer') == manufacturer.id ? 'selected' }}>{{ manufacturer.name }} ({{ manufacturer.count }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+
+        {% if facets.price %}
+            <fieldset>
+                <legend class="text-sm font-semibold">{{ 'listing.filter.price'|trans }}</legend>
+                <div class="mt-2 flex items-center gap-2">
+                    <label for="price-min" class="sr-only">{{ 'listing.filter.price_min'|trans }}</label>
+                    <input id="price-min" type="text" inputmode="decimal" name="min" value="{{ query.get('min') }}" placeholder="{{ (facets.price.min / 100)|round(0, 'floor') }}" class="form-input">
+                    <span aria-hidden="true">–</span>
+                    <label for="price-max" class="sr-only">{{ 'listing.filter.price_max'|trans }}</label>
+                    <input id="price-max" type="text" inputmode="decimal" name="max" value="{{ query.get('max') }}" placeholder="{{ (facets.price.max / 100)|round(0, 'ceil') }}" class="form-input">
+                </div>
+            </fieldset>
+        {% endif %}
+
+        <div class="flex gap-2">
+            <button type="submit" class="btn-primary">{{ 'listing.filter.apply'|trans }}</button>
+            {% if criteria.hasFilters %}
+                <a href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge(term is defined and term ? {q: term} : {})) }}" class="btn-secondary no-underline">{{ 'listing.filter.reset'|trans }}</a>
+            {% endif %}
+        </div>
+    </form>
+</aside>

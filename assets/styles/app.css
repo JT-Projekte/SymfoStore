@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@source "../../templates";
+@source "../../src";
+
+/*
+ * SymfoStore default theme.
+ * Re-brand by overriding these tokens in templates/overrides or a custom CSS file:
+ * one accent colour scale + the font family.
+ */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/InterVariable.woff2") format("woff2");
+}
+
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --color-accent-50: oklch(0.97 0.02 255);
+    --color-accent-100: oklch(0.93 0.04 255);
+    --color-accent-200: oklch(0.87 0.08 255);
+    --color-accent-500: oklch(0.58 0.17 255);
+    --color-accent-600: oklch(0.50 0.18 255);
+    --color-accent-700: oklch(0.43 0.16 255);
+    --color-accent-800: oklch(0.37 0.13 255);
+
+    --color-ink: oklch(0.21 0.01 260);
+    --color-muted: oklch(0.45 0.01 260);
+    --color-line: oklch(0.91 0.005 260);
+    --color-surface: oklch(0.985 0.002 260);
+    --color-sale: oklch(0.53 0.2 27);
+    --color-success: oklch(0.52 0.13 150);
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+}
+    body {
+    @apply bg-white font-sans text-ink antialiased;
+}
+    :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-600;
+}
+    a {
+    @apply underline-offset-2;
+}
+}
+
+@utility container-shop {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+    @apply btn bg-accent-600 text-white hover:bg-accent-700;
+}
+@utility btn-secondary {
+    @apply btn border border-line bg-white text-ink hover:bg-surface;
+}
+@utility btn-lg {
+    @apply px-6 py-3 text-base;
+}
+@utility form-input {
+    @apply block w-full rounded-lg border border-gray-400 bg-white px-3 py-2 text-ink placeholder:text-muted focus:border-accent-600 focus:ring-2 focus:ring-accent-200 focus:outline-none;
+}
+@utility form-label {
+    @apply mb-1 block text-sm font-medium text-ink;
+}
+@utility form-help {
+    @apply mt-1 text-xs text-muted;
+}
+@utility form-error {
+    @apply mt-1 text-sm text-sale;
+}
+@utility card {
+    @apply rounded-xl border border-line bg-white;
+}
+@utility prose-shop {
+    @apply max-w-none text-ink [&_a]:text-accent-700 [&_a]:underline [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:font-semibold [&_li]:ml-5 [&_ol]:list-decimal [&_p]:my-3 [&_ul]:list-disc;
+}
+@utility sr-only-focusable {
+    &:not(:focus) {
+        @apply sr-only;
+    }
+}

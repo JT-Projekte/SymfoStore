@@ -1,0 +1,60 @@
+{% set locale = app.request.locale %}
+{% set navigation = catalog_navigation(locale) %}
+<header class="border-b border-line bg-white">
+    <div class="container-shop flex h-16 items-center gap-4">
+        <a href="{{ path('home') }}" class="shrink-0 text-xl font-bold tracking-tight text-ink no-underline" aria-label="{{ shop_settings().shopName }} – {{ 'nav.home'|trans }}">
+            {{ shop_settings().shopName }}
+        </a>
+
+        <form action="{{ path('search') }}" method="get" role="search" class="ml-auto hidden max-w-md flex-1 md:block">
+            <label for="header-search" class="sr-only">{{ 'search.label'|trans }}</label>
+            <div class="relative">
+                <input id="header-search" type="search" name="q" value="{{ app.request.query.get('q') }}" placeholder="{{ 'search.placeholder'|trans }}" class="form-input pr-10" autocomplete="off">
+                <button type="submit" class="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-ink" aria-label="{{ 'search.submit'|trans }}">
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd"/></svg>
+                </button>
+            </div>
+        </form>
+
+        <nav aria-label="{{ 'nav.service'|trans }}" class="ml-auto flex items-center gap-1 md:ml-0">
+            <a href="{{ path('search') }}" class="rounded-lg p-2 text-ink hover:bg-surface md:hidden" aria-label="{{ 'search.label'|trans }}">
+                <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd"/></svg>
+            </a>
+            {% if is_granted('ROLE_CUSTOMER') %}
+                <a href="{{ path('customer_account') }}" class="rounded-lg p-2 text-sm font-medium text-ink no-underline hover:bg-surface">{{ 'nav.account'|trans }}</a>
+            {% else %}
+                <a href="{{ path('customer_login') }}" class="rounded-lg p-2 text-sm font-medium text-ink no-underline hover:bg-surface">{{ 'nav.login'|trans }}</a>
+            {% endif %}
+            {% block header_cart %}{{ include('storefront/_header_cart.html.twig', ignore_missing = true) }}{% endblock %}
+            <div class="ml-2 flex items-center gap-1 text-xs font-semibold uppercase" aria-label="{{ 'nav.language'|trans }}">
+                {% for l in ['de', 'en'] %}
+                    {% if l == locale %}
+                        <span class="rounded px-1.5 py-1 text-ink" aria-current="true">{{ l }}</span>
+                    {% else %}
+                        <a href="{{ alternate_url(l) }}" hreflang="{{ l }}" lang="{{ l }}" class="rounded px-1.5 py-1 text-muted no-underline hover:text-ink">{{ l }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </nav>
+    </div>
+
+    {% if navigation is not empty %}
+        <nav aria-label="{{ 'nav.categories'|trans }}" class="border-t border-line">
+            <ul class="container-shop flex gap-1 overflow-x-auto py-1 text-sm">
+                {% for item in navigation %}
+                    <li class="group relative">
+                        <a href="{{ category_url(item.slug, locale) }}" class="block whitespace-nowrap rounded-md px-3 py-2 font-medium text-ink no-underline hover:bg-surface"
+                           {% if app.request.attributes.get('categorySlug') == item.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
+                        {% if item.children is not empty %}
+                            <ul class="invisible absolute left-0 top-full z-30 min-w-48 rounded-lg border border-line bg-white p-1 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                                {% for child in item.children %}
+                                    <li><a href="{{ category_url(child.slug, locale) }}" class="block rounded-md px-3 py-2 text-ink no-underline hover:bg-surface">{{ child.name }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
+</header>

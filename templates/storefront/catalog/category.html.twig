@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+{% set locale = app.request.locale %}
+{% set translation = category.translation(locale) %}
+
+{% block title %}{{ translation.metaTitle ?: (translation.name ~ ' | ' ~ shop_settings().shopName) }}{% if listing.page > 1 %} – {{ 'pagination.page'|trans({page: listing.page}) }}{% endif %}{% endblock %}
+{% block meta_description %}{{ translation.metaDescription ?: translation.description|striptags|u.truncate(155, '…') }}{% endblock %}
+{% block canonical %}
+    <link rel="canonical" href="{{ category_url(category, locale, true) }}{% if listing.page > 1 and not noindex %}?page={{ listing.page }}{% endif %}">
+{% endblock %}
+
+{% block body %}
+    {{ include('storefront/_breadcrumbs.html.twig', {items: category.path|map(c => {name: c.name(locale), url: category_url(c, locale)})}) }}
+
+    <div class="container-shop mt-4">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ translation.name }}</h1>
+        {% if translation.description and listing.page == 1 %}
+            <div class="prose-shop mt-2 max-w-3xl text-muted">{{ translation.description|raw }}</div>
+        {% endif %}
+
+        {% if category.children is not empty %}
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="{{ 'category.subcategories'|trans }}">
+                {% for child in category.children|filter(c => c.active) %}
+                    <li><a href="{{ category_url(child, locale) }}" class="btn-secondary no-underline">{{ child.name(locale) }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="mt-6 grid gap-8 lg:grid-cols-[16rem_1fr]">
+            {{ include('storefront/catalog/_filters.html.twig') }}
+
+            <section aria-labelledby="results-heading">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 id="results-heading" class="text-sm text-muted" aria-live="polite">{{ 'listing.count'|trans({count: listing.total}) }}</h2>
+                </div>
+
+                {% if listing.items is empty %}
+                    <p class="mt-8 rounded-lg bg-surface p-6 text-center text-muted">{{ 'listing.empty'|trans }}</p>
+                {% else %}
+                    <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+                        {% for card in listing.items %}
+                            {{ include('storefront/_product_card.html.twig', {card: card, eager: loop.index <= 4}) }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {{ include('storefront/_pagination.html.twig') }}
+            </section>
+        </div>
+    </div>
+{% endblock %}
