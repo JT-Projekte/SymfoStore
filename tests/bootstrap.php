@@ -29,7 +29,9 @@ if ($_SERVER['APP_DEBUG']) {
     $reset = (bool) ($_SERVER['SYMFOSTORE_TEST_DB_RESET'] ?? false);
     if (!$reset) {
         $check = $console('dbal:run-sql', 'SELECT COUNT(*) AS c FROM product');
-        if ($check->isSuccessful() && 1 === preg_match('/^\s*[1-9]\d*\s*$/m', $check->getOutput())) {
+        // Rebuild when the demo data is missing or a new migration exists.
+        if ($check->isSuccessful() && 1 === preg_match('/^\s*[1-9]\d*\s*$/m', $check->getOutput())
+            && $console('doctrine:migrations:up-to-date')->isSuccessful()) {
             return;
         }
     }

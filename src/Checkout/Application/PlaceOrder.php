@@ -148,6 +148,9 @@ final readonly class PlaceOrder
                         $line->taxRate,
                         $variant->getWeightGrams(),
                     );
+                    if ($variant->getProduct()->isWithdrawalExcluded()) {
+                        $item->markWithdrawalExcluded();
+                    }
                     $order->addItem($item);
                     $items[] = $item;
                     $quantities[$variant->getId()->toRfc4122()] = ($quantities[$variant->getId()->toRfc4122()] ?? 0) + $line->quantity;

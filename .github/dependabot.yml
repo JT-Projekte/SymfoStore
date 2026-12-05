@@ -5,6 +5,10 @@ updates:
       schedule:
           interval: weekly
       open-pull-requests-limit: 10
+      ignore:
+          # EasyAdmin is pinned to 4.x by design (ADR 0007).
+          - dependency-name: easycorp/easyadmin-bundle
+            update-types: ["version-update:semver-major"]
       groups:
           symfony:
               patterns: ['symfony/*']

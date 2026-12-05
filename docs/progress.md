@@ -78,3 +78,15 @@ GDPR export), PHPStan level 8, PHP-CS-Fixer and Rector clean, schema in sync wit
 - Real Stripe/PayPal calls are implemented against the official APIs but could only be exercised with
   the test gateway (no credentials available); see docs/configuration.md for the webhook setup.
 - The admin order page uses inline `confirm()` handlers – to be replaced when the CSP is introduced in phase 3.
+
+## Phase 3 – Go-live readiness
+
+### Plan
+- [ ] Legal: electronic withdrawal (account + guests via order number/email, EU 2023/2673), per-product withdrawal exclusion, cookie consent (essential only before consent), legal text admin
+- [ ] SEO: meta title/description templates + snippet preview, JSON-LD (Product, Offer, BreadcrumbList, Organization, WebSite/SearchAction), Open Graph/Twitter, XML sitemaps (async), editable robots.txt, redirect manager + 404 log, automatic 301 on slug change
+- [ ] Accessibility: WCAG 2.1 AA review of the default theme, keyboard-operable checkout
+- [ ] Security: nelmio/security-bundle (CSP with nonces, headers), HTML sanitizing, audit log of admin changes, IP anonymisation in logs, Dependabot policy
+- [ ] Self-hosting: web installer `/install`, CLI installer, updater with maintenance mode, backup command (DB dump + media, optional S3 upload), release ZIP + Docker image workflow
+- [ ] Load test script (k6, 50 concurrent checkouts)
+- [ ] Go-live gate: end-to-end test (Panther) + manual checklist
+- [ ] Tests, docs, phase summary

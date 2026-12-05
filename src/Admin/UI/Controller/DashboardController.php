@@ -16,9 +16,12 @@ use App\Content\UI\Admin\LegalTextCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
 use App\Order\UI\Admin\OrderCrudController;
+use App\Order\UI\Admin\OrderReturnCrudController;
 use App\Payment\UI\Admin\PaymentMethodCrudController;
 use App\Pricing\UI\Admin\CouponCrudController;
 use App\Pricing\UI\Admin\TaxClassCrudController;
+use App\Seo\UI\Admin\NotFoundLogCrudController;
+use App\Seo\UI\Admin\RedirectCrudController;
 use App\Shipping\UI\Admin\ShippingMethodCrudController;
 use App\Shipping\UI\Admin\ShippingZoneCrudController;
 use Doctrine\DBAL\Connection;
@@ -95,6 +98,7 @@ final class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('admin.menu.sales')->setPermission('ROLE_BACKOFFICE');
         yield MenuItem::linkTo(OrderCrudController::class, 'admin.menu.orders', 'fa fa-receipt')->setPermission('ROLE_BACKOFFICE');
+        yield MenuItem::linkTo(OrderReturnCrudController::class, 'admin.menu.returns', 'fa fa-rotate-left')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CouponCrudController::class, 'admin.menu.coupons', 'fa fa-ticket')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.catalog')->setPermission('ROLE_SHOP_MANAGER');
@@ -108,6 +112,10 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::section('admin.menu.customers')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerCrudController::class, 'admin.menu.customers', 'fa fa-users')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerGroupCrudController::class, 'admin.menu.customer_groups', 'fa fa-user-group')->setPermission('ROLE_SHOP_MANAGER');
+
+        yield MenuItem::section('admin.menu.seo')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(RedirectCrudController::class, 'admin.menu.redirects', 'fa fa-share')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(NotFoundLogCrudController::class, 'admin.menu.not_found_log', 'fa fa-link-slash')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.system')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ShippingMethodCrudController::class, 'admin.menu.shipping_methods', 'fa fa-truck')->setPermission('ROLE_SHOP_MANAGER');

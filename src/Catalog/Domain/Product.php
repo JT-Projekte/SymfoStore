@@ -41,6 +41,10 @@ class Product implements Translatable, Timestampable, SoftDeletable, \Stringable
     #[ORM\Column]
     private bool $featured = false;
 
+    /** Excluded from the right of withdrawal (§ 312g (2) BGB, e.g. sealed hygiene goods). */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $withdrawalExcluded = false;
+
     #[ORM\ManyToOne(targetEntity: Manufacturer::class)]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Manufacturer $manufacturer = null;
@@ -113,6 +117,16 @@ class Product implements Translatable, Timestampable, SoftDeletable, \Stringable
     public function setActive(bool $active): void
     {
         $this->active = $active;
+    }
+
+    public function isWithdrawalExcluded(): bool
+    {
+        return $this->withdrawalExcluded;
+    }
+
+    public function setWithdrawalExcluded(bool $withdrawalExcluded): void
+    {
+        $this->withdrawalExcluded = $withdrawalExcluded;
     }
 
     public function isFeatured(): bool

@@ -133,6 +133,24 @@ class ShopSettings implements Timestampable
     #[ORM\Column(length: 120, nullable: true)]
     public ?string $bankName = null;
 
+    /** Meta title template for products; placeholders {name}, {shop}, {manufacturer}, {category}. */
+    #[ORM\Column(length: 160, options: ['default' => '{name} kaufen | {shop}'])]
+    #[Assert\NotBlank]
+    public string $productTitleTemplate = '{name} kaufen | {shop}';
+
+    /** Meta description template for products; placeholders as above plus {short}. */
+    #[ORM\Column(length: 320, options: ['default' => '{name} jetzt bei {shop} bestellen. {short}'])]
+    #[Assert\NotBlank]
+    public string $productDescriptionTemplate = '{name} jetzt bei {shop} bestellen. {short}';
+
+    #[ORM\Column(length: 160, options: ['default' => '{name} | {shop}'])]
+    #[Assert\NotBlank]
+    public string $categoryTitleTemplate = '{name} | {shop}';
+
+    /** Content of /robots.txt; empty = built-in default. */
+    #[ORM\Column(type: 'text', nullable: true)]
+    public ?string $robotsTxt = null;
+
     public function getId(): int
     {
         return $this->id;

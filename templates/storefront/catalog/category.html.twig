@@ -2,7 +2,7 @@
 {% set locale = app.request.locale %}
 {% set translation = category.translation(locale) %}
 
-{% block title %}{{ translation.metaTitle ?: (translation.name ~ ' | ' ~ shop_settings().shopName) }}{% if listing.page > 1 %} – {{ 'pagination.page'|trans({page: listing.page}) }}{% endif %}{% endblock %}
+{% block title %}{{ seo_category_title(category, locale) }}{% if listing.page > 1 %} – {{ 'pagination.page'|trans({page: listing.page}) }}{% endif %}{% endblock %}
 {% block meta_description %}{{ translation.metaDescription ?: translation.description|striptags|u.truncate(155, '…') }}{% endblock %}
 {% block canonical %}
     <link rel="canonical" href="{{ category_url(category, locale, true) }}{% if listing.page > 1 and not noindex %}?page={{ listing.page }}{% endif %}">

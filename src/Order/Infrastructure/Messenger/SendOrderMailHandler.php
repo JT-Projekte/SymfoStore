@@ -13,6 +13,7 @@ use App\Order\Domain\CreditNote;
 use App\Order\Domain\Invoice;
 use App\Order\Domain\Order;
 use App\Order\Domain\OrderHistoryEntry;
+use App\Order\Domain\OrderReturn;
 use App\Payment\Application\PaymentProcessor;
 use App\Settings\Application\ShopSettingsProvider;
 use App\Shared\Application\Mail\ShopMailer;
@@ -81,6 +82,15 @@ final readonly class SendOrderMailHandler
                     $attachments[] = [$this->invoices->readPdf($creditNote), $creditNote->getNumber().'.pdf'];
                     $context['creditNote'] = $creditNote;
                 }
+                break;
+            case SendOrderMail::WITHDRAWAL:
+                $return = null === $message->documentId ? null : $this->em->find(OrderReturn::class, Uuid::fromString($message->documentId));
+                if (!$return instanceof OrderReturn) {
+                    return;
+                }
+                $context['return'] = $return;
+                // The merchant is notified as well (receipt of the declaration must be handled promptly).
+                $this->mailer->send($this->settings->get()->contactEmail, 'email.order.withdrawal_merchant.subject', 'order/withdrawal_merchant', $context, $this->settings->get()->defaultLocale, ['number' => $order->getNumber()]);
                 break;
         }
 

@@ -6,10 +6,13 @@ namespace App\Catalog\UI\Storefront;
 
 use App\Catalog\Domain\Product;
 use App\Catalog\Infrastructure\Doctrine\CatalogRepository;
+use App\Seo\Application\SlugHistoryResolver;
+use App\Seo\Domain\SlugHistory;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Uid\Uuid;
 
 final class ProductController extends AbstractController
 {
@@ -20,10 +23,18 @@ final class ProductController extends AbstractController
         methods: ['GET'],
         priority: -100,
     )]
-    public function __invoke(Request $request, string $categorySlug, string $productSlug, CatalogRepository $catalog, CatalogUrlGenerator $urls): Response
+    public function __invoke(Request $request, string $categorySlug, string $productSlug, CatalogRepository $catalog, CatalogUrlGenerator $urls, SlugHistoryResolver $slugHistory): Response
     {
         $locale = $request->getLocale();
         $product = $catalog->findActiveProductBySlug($productSlug, $locale);
+        if (!$product instanceof Product) {
+            // Renamed product: 301 from the old slug to the current URL.
+            $formerId = $slugHistory->resolve(SlugHistory::PRODUCT, $locale, $productSlug);
+            $former = $formerId instanceof Uuid ? $catalog->findActiveProduct($formerId) : null;
+            if ($former instanceof Product) {
+                return $this->redirect($urls->productUrl($former, $locale), 301);
+            }
+        }
         if (!$product instanceof Product || $product->getActiveVariants()->isEmpty()) {
             throw $this->createNotFoundException();
         }

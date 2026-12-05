@@ -12,7 +12,16 @@
         <link rel="alternate" hreflang="de" href="{{ alternate_url('de') }}">
         <link rel="alternate" hreflang="en" href="{{ alternate_url('en') }}">
         <link rel="alternate" hreflang="x-default" href="{{ alternate_url('de') }}">
+        <meta property="og:site_name" content="{{ settings.shopName }}">
+        <meta property="og:locale" content="{{ app.request.locale == 'en' ? 'en_GB' : 'de_DE' }}">
+        <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+        <meta property="og:title" content="{{ block('title')|trim }}">
+        <meta property="og:description" content="{{ block('meta_description')|trim }}">
+        <meta property="og:url" content="{{ app.request.uri|split('?')|first }}">
+        {% block og_image %}{% endblock %}
+        <meta name="twitter:card" content="summary_large_image">
     {% endblock %}
+    {% block structured_data %}{% endblock %}
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="preload" href="{{ asset('fonts/InterVariable.woff2') }}" as="font" type="font/woff2" crossorigin>
     {% block preload %}{% endblock %}
@@ -24,7 +33,7 @@
     {% endblock %}
     {% block head_extra %}{% endblock %}
 </head>
-<body class="flex min-h-full flex-col">
+<body class="flex min-h-full flex-col" data-controller="cookie-consent">
     <a href="#main" class="sr-only-focusable absolute left-2 top-2 z-50 rounded bg-white px-3 py-2 text-sm font-semibold text-accent-700 shadow">{{ 'a11y.skip_to_content'|trans }}</a>
     {% block header %}{{ include('storefront/_header.html.twig') }}{% endblock %}
     <main id="main" class="flex-1" tabindex="-1">
@@ -32,5 +41,6 @@
         {% block body %}{% endblock %}
     </main>
     {% block footer %}{{ include('storefront/_footer.html.twig') }}{% endblock %}
+    {% block cookie_consent %}{{ include('storefront/_cookie_consent.html.twig') }}{% endblock %}
 </body>
 </html>

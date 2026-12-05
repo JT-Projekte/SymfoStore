@@ -1,0 +1,12 @@
+{# Google search result preview, rendered with the same templates as the storefront. #}
+{% set product = entity.instance %}
+{% for locale in shop_settings().enabledLocales %}
+    {% set title = seo_product_title(product, locale) %}
+    {% set description = seo_product_description(product, locale) %}
+    <div class="mb-3" style="max-width: 600px; font-family: arial, sans-serif;">
+        <div class="text-muted small">{{ locale|upper }} · {{ product_url(product, locale, true) }}</div>
+        <div style="color: #1a0dab; font-size: 20px; line-height: 1.3;">{{ title|u.truncate(60, '…') }}</div>
+        <div style="color: #4d5156; font-size: 14px; line-height: 1.58;">{{ description }}</div>
+        {% if title|length > 60 %}<div class="text-warning small">{{ 'admin.seo.title_too_long'|trans({length: title|length}) }}</div>{% endif %}
+    </div>
+{% endfor %}

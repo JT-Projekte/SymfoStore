@@ -50,6 +50,7 @@ address:
 admin:
     action:
         archive: Archivieren
+        create_redirect: 'Weiterleitung anlegen'
         new_version: 'Neue Version'
         publish: Veröffentlichen
         reset_2fa: '2FA zurücksetzen'
@@ -77,6 +78,8 @@ admin:
         manufacturers: Hersteller
         media: Medium
         media_plural: Medien
+        not_found: 404-Eintrag
+        not_founds: 404-Protokoll
         order: Bestellung
         orders: Bestellungen
         payment_method: Zahlungsart
@@ -87,6 +90,10 @@ admin:
         products: Produkte
         properties: Eigenschaften
         property: Eigenschaft
+        redirect: Weiterleitung
+        redirects: Weiterleitungen
+        return: Widerruf/Retoure
+        returns: 'Widerrufe & Retouren'
         shipping_method: Versandart
         shipping_methods: Versandarten
         shipping_zone: Versandzone
@@ -99,6 +106,7 @@ admin:
         base_unit: Grundpreis-Einheit
         carrier: Versanddienstleister
         categories: Kategorien
+        channel: Kanal
         code: Code
         color: 'Farbe (Hex)'
         compare_at_price: 'Statt-Preis (brutto)'
@@ -122,13 +130,19 @@ admin:
         files: Dateien
         filterable: Filterbar
         first_name: Vorname
+        first_seen_at: Erstmals
         free_shipping_threshold: 'Versandkostenfrei ab (Cent)'
+        from_path: 'Von (Pfad)'
         gateway: Zahlungsanbieter
         gateway_configured: Konfiguriert
         height: Höhe
+        hits: Aufrufe
         image: Bild
+        items: Artikel
+        last_hit_at: 'Letzter Aufruf'
         last_login: 'Letzter Login'
         last_name: Nachname
+        last_seen_at: Zuletzt
         locale: Sprache
         logo: Logo
         main_category: Hauptkategorie
@@ -149,6 +163,7 @@ admin:
         parent: 'Übergeordnete Kategorie'
         password: Passwort
         password_repeat: 'Passwort wiederholen'
+        path: Pfad
         payment_method: Zahlungsart
         payment_state: Zahlung
         per_customer_limit: 'Max. pro Kunde'
@@ -162,7 +177,10 @@ admin:
         quantity: Menge
         rate_basis: 'Staffel nach'
         rate_percent: 'Steuersatz (%)'
+        referer: Herkunft
+        requested_at: 'Eingegangen am'
         roles: Rollen
+        seo_snippet: 'Vorschau Suchergebnis'
         shipped: Versendet
         shipping_rates: Preisstaffeln
         shipping_state: Versand
@@ -171,10 +189,13 @@ admin:
         size: 'Größe (Bytes)'
         sku: 'Artikelnummer (SKU)'
         slug: URL-Slug
+        state: Status
+        status_code: Statuscode
         stock: Bestand
         tax_class: Steuerklasse
         tax_rates: Steuersätze
         title: Titel
+        to_path: Nach
         total: Summe
         tracking_number: Sendungsnummer
         tracking_url_template: Tracking-URL
@@ -198,6 +219,7 @@ admin:
         website: Website
         weight_grams: 'Gewicht (g)'
         width: Breite
+        withdrawal_excluded: 'Vom Widerruf ausgeschlossen'
         zone: Zone
     flash:
         cancelled: 'Die Bestellung wurde storniert.'
@@ -208,6 +230,7 @@ admin:
         note_added: 'Die Notiz wurde gespeichert.'
         payment_confirmed: 'Der Zahlungseingang wurde bestätigt.'
         refunded: 'Die Erstattung wurde durchgeführt.'
+        return_updated: 'Der Vorgang wurde aktualisiert.'
         returned: 'Die Retoure wurde erfasst.'
         settings_saved: 'Die Einstellungen wurden gespeichert.'
         shipped: 'Der Versand wurde erfasst.'
@@ -219,17 +242,22 @@ admin:
         compare_at_price: 'Optional. Wird nur angezeigt, wenn er höher als der Preis ist (inkl. Hinweis auf den niedrigsten Preis der letzten 30 Tage).'
         coupon_code: 'Großbuchstaben, Ziffern, - und _.'
         coupon_value: 'Prozent in Basispunkten (1000 = 10 %) oder Festbetrag in Cent.'
+        from_path: 'Alter Pfad ohne Domain, z. B. /alte-seite.html'
         html_allowed: 'Einfaches HTML ist erlaubt.'
         legal_text_versions: 'Rechtstexte werden nie überschrieben: Jede Änderung erzeugt eine neue Version. Bestellungen speichern, welche Version akzeptiert wurde.'
         main_category: 'Bestimmt die URL und die Brotkrumen-Navigation.'
         media_remove: 'Reihenfolge über die Position (0 = Titelbild). Entfernen löst nur die Zuordnung.'
         minor_units: 'Betrag in Cent, z. B. 5000 = 50,00 €.'
+        not_found_log: 'Aufgerufene Seiten, die nicht gefunden wurden – ohne IP-Adressen. Häufige Einträge sollten Sie weiterleiten.'
         payment_methods: 'Zahlungsarten ohne Zugangsdaten (siehe .env.local) werden an der Kasse ausgeblendet.'
+        redirects: 'Umbenannte Produkte und Kategorien werden automatisch weitergeleitet. Hier pflegen Sie zusätzliche Weiterleitungen, z. B. URLs aus einem früheren Shopsystem.'
         slug: 'Wird automatisch aus dem Namen erzeugt, wenn leer.'
+        to_path: 'Neuer Pfad (z. B. /kleidung) oder vollständige URL.'
         tracking_url: 'Mit Platzhalter {tracking}. Leer = Standard des Versanddienstleisters.'
         up_to: 'Leer = ohne Obergrenze. Die kleinste passende Staffel gilt.'
         variant_option: 'Werte dieser Eigenschaft können Varianten unterscheiden (z. B. Größe, Farbe).'
         variants: 'Jedes Produkt hat mindestens eine Variante. Einfache Produkte haben genau eine Variante ohne Optionen.'
+        withdrawal_excluded: 'Nur für gesetzliche Ausnahmen (§ 312g Abs. 2 BGB), z. B. nach Kundenspezifikation angefertigte Waren oder versiegelte Hygieneartikel nach Entsiegelung.'
     login:
         email: E-Mail
         inactive: 'Dieses Konto ist deaktiviert.'
@@ -246,12 +274,16 @@ admin:
         legal_texts: Rechtstexte
         manufacturers: Hersteller
         media: Medien
+        not_found_log: 404-Protokoll
         orders: Bestellungen
         payment_methods: Zahlungsarten
         product_files: Download-Dateien
         products: Produkte
         properties: Eigenschaften
+        redirects: Weiterleitungen
+        returns: 'Widerrufe & Retouren'
         sales: Verkauf
+        seo: SEO
         settings: Einstellungen
         shipping_methods: Versandarten
         shipping_zones: Versandzonen
@@ -286,15 +318,25 @@ admin:
     rate_basis:
         order_value: 'Warenwert (Cent)'
         weight: 'Gewicht (g)'
+    redirect:
+        permanent: '301 – dauerhaft'
+        temporary: '302 – vorübergehend'
+    return:
+        help: 'Status und interne Notiz. Die Erstattung lösen Sie in der Bestellung über „Erstatten“ aus.'
+        process: 'Vorgang bearbeiten'
+        refund_hint: 'Erstattung spätestens 14 Tage nach Eingang des Widerrufs (Zurückbehaltungsrecht bis zum Erhalt der Ware).'
     role:
         admin: Administrator
         shopmanager: Shop-Manager
         support: Support
         warehouse: Lager
+    seo:
+        title_too_long: 'Der Titel ist {length} Zeichen lang und wird in Suchergebnissen voraussichtlich gekürzt (empfohlen: bis 60).'
     settings:
         bank_account_holder: Kontoinhaber
         bank_name: Bank
         bic: BIC
+        category_title_template: 'Titel-Vorlage Kategorien'
         city: Ort
         company_name: Firmenname
         contact_email: Kontakt-E-Mail
@@ -312,12 +354,17 @@ admin:
         minimum_order_value: 'Mindestbestellwert (Cent)'
         phone: Telefon
         postal_code: PLZ
+        product_description_template: 'Beschreibungs-Vorlage Produkte'
+        product_title_template: 'Titel-Vorlage Produkte'
         products_per_page: 'Produkte pro Seite'
         register_court: Registergericht
         register_number: Registernummer
+        robots_txt: robots.txt
+        robots_txt_help: 'Leer lassen für die Standardregeln. Der Sitemap-Verweis wird automatisch ergänzt.'
         section_bank: 'Bankverbindung (Vorkasse, Rechnungen)'
         section_company: Unternehmen
         section_mail: 'E-Mail & Sonstiges'
+        section_seo: 'Suchmaschinen (SEO)'
         section_shop: Shop
         section_tax: 'Steuern & Preise'
         shop_name: Shop-Name
@@ -325,6 +372,7 @@ admin:
         small_business_help: 'Es wird keine Umsatzsteuer berechnet und auf Rechnungen ein entsprechender Hinweis gedruckt.'
         street: 'Straße und Hausnummer'
         tax_number: Steuernummer
+        template_help: 'Platzhalter: ''{name}'', ''{shop}'', ''{manufacturer}'', ''{category}'', ''{short}''. Ein am Produkt gepflegter Meta-Titel hat Vorrang.'
         unpaid_order_cancel_days: 'Unbezahlte Bestellungen stornieren nach (Tagen)'
         vat_id: USt-IdNr.
     stats:
@@ -416,6 +464,17 @@ checkout:
     steps: 'Schritte der Bestellung'
     title: Kasse
     update: Aktualisieren
+consent:
+    accept_all: 'Alle akzeptieren'
+    categories: Kategorien
+    marketing: Marketing
+    necessary: 'Notwendig (immer aktiv)'
+    necessary_only: 'Nur notwendige'
+    save_selection: 'Auswahl speichern'
+    settings_link: Cookie-Einstellungen
+    statistics: Statistik
+    text: 'Wir verwenden technisch notwendige Cookies, damit der Shop funktioniert (z. B. Warenkorb, Anmeldung). Weitere Dienste nutzen wir nur mit Ihrer Einwilligung, die Sie jederzeit über „Cookie-Einstellungen“ im Fußbereich widerrufen können.'
+    title: Cookie-Einstellungen
 coupon:
     active: 'Gutschein {code} ist aktiv.'
     already_used: 'Sie haben diesen Gutschein bereits eingelöst.'
@@ -509,6 +568,13 @@ email:
             tracking: 'Sendungsnummer ({carrier}): {number}'
         terms_version: '(AGB-Version {version})'
         view: 'Bestellung ansehen'
+        withdrawal:
+            next_steps: 'Bitte senden Sie die Ware an die unten genannte Adresse zurück. Den Kaufpreis erstatten wir spätestens 14 Tage nach Eingang Ihres Widerrufs, frühestens jedoch, wenn die Ware bei uns eingegangen ist oder Sie den Nachweis der Rücksendung erbracht haben.'
+            subject: 'Eingangsbestätigung Ihres Widerrufs – Bestellung {number}'
+            text: 'wir bestätigen den Eingang Ihres Widerrufs zur Bestellung {number} am {date}. Betroffen sind folgende Artikel:'
+        withdrawal_merchant:
+            subject: 'Widerruf eingegangen – Bestellung {number}'
+            text: 'Zur Bestellung {number} ({email}) wurde am {date} ein Widerruf erklärt (Kanal: {channel}).'
     reset_password:
         button: 'Neues Passwort festlegen'
         ignore: 'Falls Sie das nicht waren, können Sie diese E-Mail ignorieren. Ihr Passwort bleibt unverändert.'
@@ -546,6 +612,7 @@ history:
     refunded: '{amount} erstattet ({reason}, Referenz {reference})'
     returned: 'Retoure erhalten'
     shipped: 'Versendet {tracking}'
+    withdrawal_declared: 'Widerruf erklärt ({items} Positionen)'
 home:
     categories: Kategorien
     featured: 'Unsere Empfehlungen'
@@ -731,12 +798,21 @@ product:
         digital: Digital
         physical: Physisch
         service: Dienstleistung
+return:
+    state:
+        accepted: Angenommen
+        closed: Abgeschlossen
+        received: 'Ware erhalten'
+        rejected: Abgelehnt
+        requested: Eingegangen
 search:
     label: Suche
     no_results: 'Für „{term}“ wurden keine Produkte gefunden.'
     placeholder: 'Produkte suchen …'
     submit: Suchen
     title_term: 'Suchergebnisse für „{term}“'
+seo:
+    path_must_start_with_slash: 'Der Pfad muss mit „/“ beginnen.'
 shipping:
     digital_delivery: 'Digitale Lieferung (Download)'
     free: kostenlos
@@ -752,3 +828,22 @@ stock:
     instant_download: 'Sofort als Download verfügbar'
     only_n_left: '{count, plural, one {Nur noch # Stück verfügbar} other {Nur noch # Stück verfügbar}}'
     unavailable: 'Derzeit nicht verfügbar'
+withdrawal:
+    account_hint: 'Sie haben ein Kundenkonto? Sie können den Widerruf auch direkt in Ihren Bestellungen erklären:'
+    confirm_button: 'Widerruf bestätigen'
+    continue: Weiter
+    declare_title: 'Widerruf für Bestellung {number}'
+    done_text: 'Wir haben Ihren Widerruf zur Bestellung {number} am {date} erhalten. Eine Eingangsbestätigung haben wir an {email} gesendet.'
+    done_title: 'Ihr Widerruf ist bei uns eingegangen'
+    error:
+        no_items: 'Bitte wählen Sie mindestens einen Artikel aus.'
+        not_found: 'Zu dieser Bestellnummer und E-Mail-Adresse wurde keine Bestellung gefunden.'
+    footer_link: 'Vertrag widerrufen'
+    intro: 'Hier können Sie Ihren Widerruf elektronisch erklären. Geben Sie dazu Ihre Bestellnummer und die bei der Bestellung verwendete E-Mail-Adresse an.'
+    items: 'Welche Artikel möchten Sie widerrufen?'
+    nothing_withdrawable: 'Für diese Bestellung gibt es keine Artikel, die (noch) widerrufen werden können.'
+    ordered: '{count} bestellt'
+    period_notice: 'Die Widerrufsfrist ist nach unseren Daten möglicherweise bereits abgelaufen. Sie können den Widerruf trotzdem erklären – wir prüfen ihn und melden uns bei Ihnen.'
+    reason: 'Grund (freiwillig)'
+    reason_help: 'Die Angabe eines Grundes ist nicht erforderlich.'
+    title: 'Vertrag widerrufen'

@@ -50,6 +50,7 @@ address:
 admin:
     action:
         archive: Archive
+        create_redirect: 'Create redirect'
         new_version: 'New version'
         publish: Publish
         reset_2fa: 'Reset 2FA'
@@ -77,6 +78,8 @@ admin:
         manufacturers: Manufacturers
         media: 'Media item'
         media_plural: Media
+        not_found: '404 entry'
+        not_founds: '404 log'
         order: Order
         orders: Orders
         payment_method: 'Payment method'
@@ -87,6 +90,10 @@ admin:
         products: Products
         properties: Properties
         property: Property
+        redirect: Redirect
+        redirects: Redirects
+        return: Withdrawal/return
+        returns: 'Withdrawals & returns'
         shipping_method: 'Shipping method'
         shipping_methods: 'Shipping methods'
         shipping_zone: 'Shipping zone'
@@ -99,6 +106,7 @@ admin:
         base_unit: 'Base price unit'
         carrier: Carrier
         categories: Categories
+        channel: Channel
         code: Code
         color: 'Colour (hex)'
         compare_at_price: 'Compare-at price (gross)'
@@ -122,13 +130,19 @@ admin:
         files: Files
         filterable: Filterable
         first_name: 'First name'
+        first_seen_at: 'First seen'
         free_shipping_threshold: 'Free shipping from (cents)'
+        from_path: 'From (path)'
         gateway: Provider
         gateway_configured: Configured
         height: Height
+        hits: Hits
         image: Image
+        items: Items
+        last_hit_at: 'Last hit'
         last_login: 'Last login'
         last_name: 'Last name'
+        last_seen_at: 'Last seen'
         locale: Language
         logo: Logo
         main_category: 'Main category'
@@ -149,6 +163,7 @@ admin:
         parent: 'Parent category'
         password: Password
         password_repeat: 'Repeat password'
+        path: Path
         payment_method: 'Payment method'
         payment_state: Payment
         per_customer_limit: 'Max. per customer'
@@ -162,7 +177,10 @@ admin:
         quantity: Quantity
         rate_basis: 'Tier by'
         rate_percent: 'Rate (%)'
+        referer: Referrer
+        requested_at: 'Received at'
         roles: Roles
+        seo_snippet: 'Search result preview'
         shipped: Shipped
         shipping_rates: 'Price tiers'
         shipping_state: Shipping
@@ -171,10 +189,13 @@ admin:
         size: 'Size (bytes)'
         sku: SKU
         slug: 'URL slug'
+        state: State
+        status_code: 'Status code'
         stock: Stock
         tax_class: 'Tax class'
         tax_rates: 'Tax rates'
         title: Title
+        to_path: To
         total: Total
         tracking_number: 'Tracking number'
         tracking_url_template: 'Tracking URL'
@@ -198,6 +219,7 @@ admin:
         website: Website
         weight_grams: 'Weight (g)'
         width: Width
+        withdrawal_excluded: 'Excluded from withdrawal'
         zone: Zone
     flash:
         cancelled: 'The order was cancelled.'
@@ -208,6 +230,7 @@ admin:
         note_added: 'The note was saved.'
         payment_confirmed: 'The payment was confirmed.'
         refunded: 'The refund was processed.'
+        return_updated: 'The case has been updated.'
         returned: 'The return was recorded.'
         settings_saved: 'Settings saved.'
         shipped: 'The shipment was recorded.'
@@ -219,17 +242,22 @@ admin:
         compare_at_price: 'Optional. Only shown when higher than the price (with the lowest price of the last 30 days).'
         coupon_code: 'Uppercase letters, digits, - and _.'
         coupon_value: 'Percent in basis points (1000 = 10 %) or fixed amount in cents.'
+        from_path: 'Old path without domain, e.g. /old-page.html'
         html_allowed: 'Basic HTML is allowed.'
         legal_text_versions: 'Legal texts are never overwritten: every change creates a new version. Orders store which version was accepted.'
         main_category: 'Determines the URL and breadcrumbs.'
         media_remove: 'Order by position (0 = cover image). Removing only detaches the image.'
         minor_units: 'Amount in cents, e.g. 5000 = €50.00.'
+        not_found_log: 'Requested pages that were not found – without IP addresses. Frequent entries should be redirected.'
         payment_methods: 'Payment methods without credentials (see .env.local) are hidden at checkout.'
+        redirects: 'Renamed products and categories are redirected automatically. Maintain additional redirects here, e.g. URLs from a previous shop system.'
         slug: 'Generated from the name when left empty.'
+        to_path: 'New path (e.g. /en/clothing) or full URL.'
         tracking_url: 'With a {tracking} placeholder. Empty = carrier default.'
         up_to: 'Empty = no upper limit. The smallest matching tier applies.'
         variant_option: 'Values of this property can distinguish variants (e.g. size, colour).'
         variants: 'Every product has at least one variant. Simple products have exactly one variant without options.'
+        withdrawal_excluded: 'Only for statutory exceptions (§ 312g (2) BGB), e.g. goods made to customer specifications or sealed hygiene products once unsealed.'
     login:
         email: Email
         inactive: 'This account is disabled.'
@@ -246,12 +274,16 @@ admin:
         legal_texts: 'Legal texts'
         manufacturers: Manufacturers
         media: Media
+        not_found_log: '404 log'
         orders: Orders
         payment_methods: 'Payment methods'
         product_files: 'Download files'
         products: Products
         properties: Properties
+        redirects: Redirects
+        returns: 'Withdrawals & returns'
         sales: Sales
+        seo: SEO
         settings: Settings
         shipping_methods: 'Shipping methods'
         shipping_zones: 'Shipping zones'
@@ -286,15 +318,25 @@ admin:
     rate_basis:
         order_value: 'Order value (cents)'
         weight: 'Weight (g)'
+    redirect:
+        permanent: '301 – permanent'
+        temporary: '302 – temporary'
+    return:
+        help: 'State and internal note. Trigger the refund in the order via "Refund".'
+        process: 'Process case'
+        refund_hint: 'Refund no later than 14 days after receiving the withdrawal (right of retention until the goods arrive).'
     role:
         admin: Administrator
         shopmanager: 'Shop manager'
         support: Support
         warehouse: Warehouse
+    seo:
+        title_too_long: 'The title is {length} characters long and will probably be truncated in search results (recommended: up to 60).'
     settings:
         bank_account_holder: 'Account holder'
         bank_name: Bank
         bic: BIC
+        category_title_template: 'Category title template'
         city: City
         company_name: 'Company name'
         contact_email: 'Contact email'
@@ -312,12 +354,17 @@ admin:
         minimum_order_value: 'Minimum order value (cents)'
         phone: Phone
         postal_code: 'Postal code'
+        product_description_template: 'Product description template'
+        product_title_template: 'Product title template'
         products_per_page: 'Products per page'
         register_court: 'Register court'
         register_number: 'Register number'
+        robots_txt: robots.txt
+        robots_txt_help: 'Leave empty for the default rules. The sitemap reference is added automatically.'
         section_bank: 'Bank account (prepayment, invoices)'
         section_company: Company
         section_mail: 'Email & other'
+        section_seo: 'Search engines (SEO)'
         section_shop: Shop
         section_tax: 'Tax & prices'
         shop_name: 'Shop name'
@@ -325,6 +372,7 @@ admin:
         small_business_help: 'No VAT is charged; invoices carry the corresponding note.'
         street: 'Street and number'
         tax_number: 'Tax number'
+        template_help: 'Placeholders: ''{name}'', ''{shop}'', ''{manufacturer}'', ''{category}'', ''{short}''. A meta title set on the product takes precedence.'
         unpaid_order_cancel_days: 'Cancel unpaid orders after (days)'
         vat_id: 'VAT ID'
     stats:
@@ -416,6 +464,17 @@ checkout:
     steps: 'Checkout steps'
     title: Checkout
     update: Update
+consent:
+    accept_all: 'Accept all'
+    categories: Categories
+    marketing: Marketing
+    necessary: 'Necessary (always active)'
+    necessary_only: 'Necessary only'
+    save_selection: 'Save selection'
+    settings_link: 'Cookie settings'
+    statistics: Statistics
+    text: 'We use technically necessary cookies so that the shop works (e.g. cart, login). We only use further services with your consent, which you can revoke at any time via "Cookie settings" in the footer.'
+    title: 'Cookie settings'
 coupon:
     active: 'Coupon {code} is active.'
     already_used: 'You have already used this coupon.'
@@ -509,6 +568,13 @@ email:
             tracking: 'Tracking number ({carrier}): {number}'
         terms_version: '(terms version {version})'
         view: 'View order'
+        withdrawal:
+            next_steps: 'Please return the goods to the address below. We will refund the purchase price no later than 14 days after receiving your withdrawal, but not before we have received the goods or you have provided proof of return.'
+            subject: 'Confirmation of receipt of your withdrawal – order {number}'
+            text: 'we confirm receipt of your withdrawal for order {number} on {date}. It covers the following items:'
+        withdrawal_merchant:
+            subject: 'Withdrawal received – order {number}'
+            text: 'A withdrawal was declared for order {number} ({email}) on {date} (channel: {channel}).'
     reset_password:
         button: 'Set new password'
         ignore: 'If this was not you, you can ignore this email. Your password stays unchanged.'
@@ -546,6 +612,7 @@ history:
     refunded: '{amount} refunded ({reason}, reference {reference})'
     returned: 'Return received'
     shipped: 'Shipped {tracking}'
+    withdrawal_declared: 'Withdrawal declared ({items} lines)'
 home:
     categories: Categories
     featured: 'Our picks'
@@ -731,12 +798,21 @@ product:
         digital: Digital
         physical: Physical
         service: Service
+return:
+    state:
+        accepted: Accepted
+        closed: Closed
+        received: 'Goods received'
+        rejected: Rejected
+        requested: Received
 search:
     label: Search
     no_results: 'No products found for “{term}”.'
     placeholder: 'Search products …'
     submit: Search
     title_term: 'Search results for “{term}”'
+seo:
+    path_must_start_with_slash: 'The path must start with "/".'
 shipping:
     digital_delivery: 'Digital delivery (download)'
     free: free
@@ -752,3 +828,22 @@ stock:
     instant_download: 'Available as instant download'
     only_n_left: '{count, plural, one {Only # left} other {Only # left}}'
     unavailable: 'Currently unavailable'
+withdrawal:
+    account_hint: 'Have a customer account? You can also declare the withdrawal directly in your orders:'
+    confirm_button: 'Confirm withdrawal'
+    continue: Continue
+    declare_title: 'Withdrawal for order {number}'
+    done_text: 'We received your withdrawal for order {number} on {date}. A confirmation of receipt has been sent to {email}.'
+    done_title: 'We have received your withdrawal'
+    error:
+        no_items: 'Please select at least one item.'
+        not_found: 'No order was found for this order number and email address.'
+    footer_link: 'Withdraw from contract'
+    intro: 'You can declare your withdrawal electronically here. Please enter your order number and the email address used for the order.'
+    items: 'Which items do you want to withdraw from?'
+    nothing_withdrawable: 'This order has no items that can (still) be withdrawn.'
+    ordered: '{count} ordered'
+    period_notice: 'According to our records the withdrawal period may already have expired. You can still declare the withdrawal – we will review it and get back to you.'
+    reason: 'Reason (optional)'
+    reason_help: 'You do not need to give a reason.'
+    title: 'Withdraw from contract'
