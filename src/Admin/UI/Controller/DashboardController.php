@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Admin\UI\Controller;
+
+use App\Admin\Domain\AdminUser;
+use App\Admin\UI\Admin\AdminUserCrudController;
+use App\Catalog\UI\Admin\CategoryCrudController;
+use App\Catalog\UI\Admin\ManufacturerCrudController;
+use App\Catalog\UI\Admin\MediaCrudController;
+use App\Catalog\UI\Admin\ProductCrudController;
+use App\Catalog\UI\Admin\PropertyCrudController;
+use App\Customer\UI\Admin\CustomerCrudController;
+use App\Customer\UI\Admin\CustomerGroupCrudController;
+use App\Pricing\UI\Admin\TaxClassCrudController;
+use Doctrine\DBAL\Connection;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
+use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
+use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Security\Core\User\UserInterface;
+
+#[AdminDashboard(routePath: '/%symfostore.admin_path%', routeName: 'admin')]
+final class DashboardController extends AbstractDashboardController
+{
+    public function __construct(private readonly Connection $connection)
+    {
+    }
+
+    public function index(): Response
+    {
+        $count = fn (string $sql): int => (int) $this->connection->fetchOne($sql);
+
+        return $this->render('admin/dashboard.html.twig', [
+            'stats' => [
+                'products' => $count('SELECT COUNT(*) FROM product WHERE deleted_at IS NULL'),
+                'active_products' => $count('SELECT COUNT(*) FROM product WHERE deleted_at IS NULL AND active = 1'),
+                'categories' => $count('SELECT COUNT(*) FROM category'),
+                'customers' => $count('SELECT COUNT(*) FROM customer WHERE deleted_at IS NULL'),
+                'low_stock' => $count('SELECT COUNT(*) FROM stock_item WHERE tracked = 1 AND on_hand - reserved <= low_stock_threshold'),
+            ],
+        ]);
+    }
+
+    public function configureDashboard(): Dashboard
+    {
+        return Dashboard::new()
+            ->setTitle('SymfoStore')
+            ->setFaviconPath('favicon.svg')
+            ->setTranslationDomain('messages')
+            ->setLocales(['de' => 'Deutsch', 'en' => 'English'])
+            ->renderContentMaximized();
+    }
+
+    public function configureCrud(): Crud
+    {
+        return Crud::new()
+            ->setPaginatorPageSize(30)
+            ->setDateTimeFormat('dd.MM.yyyy HH:mm')
+            ->showEntityActionsInlined();
+    }
+
+    public function configureAssets(): Assets
+    {
+        return Assets::new()->addCssFile('styles/admin.css');
+    }
+
+    public function configureUserMenu(UserInterface $user): UserMenu
+    {
+        $menu = parent::configureUserMenu($user);
+        if ($user instanceof AdminUser) {
+            $menu->setName($user->getName());
+        }
+
+        return $menu;
+    }
+
+    public function configureMenuItems(): iterable
+    {
+        yield MenuItem::linkToDashboard('admin.menu.dashboard', 'fa fa-gauge');
+
+        yield MenuItem::section('admin.menu.catalog')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(ProductCrudController::class, 'admin.menu.products', 'fa fa-shirt')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(CategoryCrudController::class, 'admin.menu.categories', 'fa fa-sitemap')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(PropertyCrudController::class, 'admin.menu.properties', 'fa fa-tags')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(ManufacturerCrudController::class, 'admin.menu.manufacturers', 'fa fa-industry')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(MediaCrudController::class, 'admin.menu.media', 'fa fa-images')->setPermission('ROLE_SHOP_MANAGER');
+
+        yield MenuItem::section('admin.menu.customers')->setPermission('ROLE_SUPPORT');
+        yield MenuItem::linkTo(CustomerCrudController::class, 'admin.menu.customers', 'fa fa-users')->setPermission('ROLE_SUPPORT');
+        yield MenuItem::linkTo(CustomerGroupCrudController::class, 'admin.menu.customer_groups', 'fa fa-user-group')->setPermission('ROLE_SHOP_MANAGER');
+
+        yield MenuItem::section('admin.menu.system')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(TaxClassCrudController::class, 'admin.menu.tax_classes', 'fa fa-percent')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkToRoute('admin.menu.settings', 'fa fa-gear', 'admin_settings')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(AdminUserCrudController::class, 'admin.menu.admin_users', 'fa fa-user-shield')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkToUrl('admin.menu.storefront', 'fa fa-store', '/')->setLinkTarget('_blank');
+    }
+}

@@ -1,0 +1,16 @@
+{% set locale = app.request.locale %}
+<nav aria-label="{{ 'nav.breadcrumb'|trans }}" class="container-shop pt-4 text-sm text-muted">
+    <ol class="flex flex-wrap items-center gap-1">
+        <li><a href="{{ path('home') }}" class="text-muted">{{ 'nav.home'|trans }}</a></li>
+        {% for item in items %}
+            <li aria-hidden="true">/</li>
+            <li>
+                {% if item.url is defined and item.url and not loop.last %}
+                    <a href="{{ item.url }}" class="text-muted">{{ item.name }}</a>
+                {% else %}
+                    <span {% if loop.last %}aria-current="page" class="text-ink"{% endif %}>{{ item.name }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</nav>

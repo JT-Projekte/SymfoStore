@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ term ? 'search.title_term'|trans({term: term}) : 'search.label'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+
+{% block body %}
+    <div class="container-shop mt-6">
+        <h1 class="text-2xl font-bold">{{ term ? 'search.title_term'|trans({term: term}) : 'search.label'|trans }}</h1>
+        <form action="{{ path('search') }}" method="get" role="search" class="mt-4 flex max-w-xl gap-2">
+            <label for="search-q" class="sr-only">{{ 'search.label'|trans }}</label>
+            <input id="search-q" type="search" name="q" value="{{ term }}" class="form-input" placeholder="{{ 'search.placeholder'|trans }}" required minlength="2">
+            <button type="submit" class="btn-primary">{{ 'search.submit'|trans }}</button>
+        </form>
+
+        {% if listing %}
+            <p class="mt-6 text-sm text-muted" aria-live="polite">{{ 'listing.count'|trans({count: listing.total}) }}</p>
+            {% if listing.items is empty %}
+                <p class="mt-4 rounded-lg bg-surface p-6 text-center text-muted">{{ 'search.no_results'|trans({term: term}) }}</p>
+            {% else %}
+                <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                    {% for card in listing.items %}{{ include('storefront/_product_card.html.twig', {card: card}) }}{% endfor %}
+                </div>
+                {{ include('storefront/_pagination.html.twig') }}
+            {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}

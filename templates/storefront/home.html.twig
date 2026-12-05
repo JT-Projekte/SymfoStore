@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+{% set locale = app.request.locale %}
+
+{% block title %}{{ shop_settings().shopName }} – {{ 'home.title'|trans }}{% endblock %}
+{% block meta_description %}{{ 'home.meta_description'|trans({shop: shop_settings().shopName}) }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ url('home') }}">{% endblock %}
+
+{% block body %}
+    <section class="bg-surface">
+        <div class="container-shop py-12 sm:py-16">
+            <h1 class="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">{{ 'home.hero_title'|trans }}</h1>
+            <p class="mt-3 max-w-xl text-lg text-muted">{{ 'home.hero_text'|trans }}</p>
+            {% if categories is not empty %}
+                <a href="{{ category_url(categories|first.slug, locale) }}" class="btn-primary btn-lg mt-6 no-underline">{{ 'home.hero_cta'|trans }}</a>
+            {% endif %}
+        </div>
+    </section>
+
+    {% if categories is not empty %}
+        <section class="container-shop mt-10" aria-labelledby="home-categories">
+            <h2 id="home-categories" class="text-xl font-semibold">{{ 'home.categories'|trans }}</h2>
+            <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                {% for category in categories %}
+                    <li><a href="{{ category_url(category.slug, locale) }}" class="card block px-4 py-6 text-center font-medium text-ink no-underline hover:border-accent-500">{{ category.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% if featured is not empty %}
+        <section class="container-shop mt-12" aria-labelledby="home-featured">
+            <h2 id="home-featured" class="text-xl font-semibold">{{ 'home.featured'|trans }}</h2>
+            <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                {% for card in featured %}{{ include('storefront/_product_card.html.twig', {card: card, eager: loop.index <= 4}) }}{% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if newest is not empty %}
+        <section class="container-shop mt-12" aria-labelledby="home-newest">
+            <h2 id="home-newest" class="text-xl font-semibold">{{ 'home.newest'|trans }}</h2>
+            <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                {% for card in newest %}{{ include('storefront/_product_card.html.twig', {card: card}) }}{% endfor %}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

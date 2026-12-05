@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+{% import 'storefront/_macros.html.twig' as m %}
+{% set locale = app.request.locale %}
+{% set cover = product.coverImage %}
+
+{% block title %}{{ translation.metaTitle ?: (translation.name ~ ' | ' ~ shop_settings().shopName) }}{% endblock %}
+{% block meta_description %}{{ translation.metaDescription ?: (translation.shortDescription ?: translation.description)|striptags|u.truncate(155, '…') }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ product_url(product, locale, true) }}">{% endblock %}
+{% block preload %}
+    {% if cover %}<link rel="preload" as="image" href="{{ cover.path|imagine_filter('detail') }}" imagesrcset="{{ cover.path|imagine_filter('detail') }} 800w, {{ cover.path|imagine_filter('detail_2x') }} 1600w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high">{% endif %}
+{% endblock %}
+
+{% block body %}
+    {{ include('storefront/_breadcrumbs.html.twig', {items: breadcrumbs|map(c => {name: c.name(locale), url: category_url(c, locale)})|merge([{name: translation.name}])}) }}
+
+    <div class="container-shop mt-6 grid gap-10 lg:grid-cols-2">
+        <section aria-label="{{ 'product.gallery'|trans }}" data-controller="gallery">
+            <div class="aspect-square overflow-hidden rounded-xl border border-line bg-white p-4">
+                {% if cover %}
+                    <img data-gallery-target="main" src="{{ cover.path|imagine_filter('detail') }}"
+                         srcset="{{ cover.path|imagine_filter('detail') }} 800w, {{ cover.path|imagine_filter('detail_2x') }} 1600w"
+                         sizes="(min-width: 1024px) 50vw, 100vw" width="800" height="800"
+                         alt="{{ cover.alt ?: translation.name }}" fetchpriority="high" class="h-full w-full object-contain">
+                {% else %}
+                    {{ m.image(null, translation.name) }}
+                {% endif %}
+            </div>
+            {% if product.media|length > 1 %}
+                <ul class="mt-3 grid grid-cols-5 gap-2">
+                    {% for item in product.media %}
+                        <li>
+                            <a href="{{ item.media.path|imagine_filter('detail_2x') }}" data-gallery-target="thumb" data-action="gallery#show"
+                               data-src="{{ item.media.path|imagine_filter('detail') }}"
+                               data-srcset="{{ item.media.path|imagine_filter('detail') }} 800w, {{ item.media.path|imagine_filter('detail_2x') }} 1600w"
+                               data-alt="{{ item.media.alt ?: translation.name }}" aria-current="{{ loop.first ? 'true' : 'false' }}"
+                               class="block aspect-square overflow-hidden rounded-lg border border-line bg-white p-1 aria-[current=true]:border-accent-600">
+                                <img src="{{ item.media.path|imagine_filter('thumb') }}" width="160" height="160" loading="lazy" alt="{{ 'product.image_n'|trans({n: loop.index}) }}" class="h-full w-full object-contain">
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+
+        <section aria-labelledby="product-title">
+            {% if product.manufacturer %}<p class="text-sm uppercase tracking-wide text-muted">{{ product.manufacturer.name }}</p>{% endif %}
+            <h1 id="product-title" class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{{ translation.name }}</h1>
+            {% if translation.shortDescription %}<p class="mt-3 text-muted">{{ translation.shortDescription }}</p>{% endif %}
+
+            <div class="mt-6">
+                {{ component('Catalog:ProductBuyBox', {product: product, variantId: preselectedVariant}) }}
+            </div>
+        </section>
+    </div>
+
+    <div class="container-shop mt-12 grid gap-10 lg:grid-cols-3">
+        {% if translation.description %}
+            <section class="lg:col-span-2" aria-labelledby="product-description">
+                <h2 id="product-description" class="text-xl font-semibold">{{ 'product.description'|trans }}</h2>
+                <div class="prose-shop mt-3">{{ translation.description|raw }}</div>
+            </section>
+        {% endif %}
+        {% if product.propertyValues is not empty %}
+            <section aria-labelledby="product-properties">
+                <h2 id="product-properties" class="text-xl font-semibold">{{ 'product.properties'|trans }}</h2>
+                <dl class="mt-3 divide-y divide-line rounded-lg border border-line text-sm">
+                    {% for value in product.propertyValues %}
+                        <div class="grid grid-cols-2 gap-2 px-4 py-2">
+                            <dt class="text-muted">{{ value.property.name(locale) }}</dt>
+                            <dd>{{ value.value(locale) }}</dd>
+                        </div>
+                    {% endfor %}
+                </dl>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

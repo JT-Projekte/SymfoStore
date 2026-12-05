@@ -1,0 +1,30 @@
+framework:
+    rate_limiter:
+        registration:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+        password_reset:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+        coupon:
+            policy: sliding_window
+            limit: 10
+            interval: '10 minutes'
+        withdrawal:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+
+when@test:
+    framework:
+        rate_limiter:
+            registration:
+                policy: no_limit
+            password_reset:
+                policy: no_limit
+            coupon:
+                policy: no_limit
+            withdrawal:
+                policy: no_limit

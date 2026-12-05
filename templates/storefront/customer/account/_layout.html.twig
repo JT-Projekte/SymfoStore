@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+    {% set route = app.request.attributes.get('_canonical_route') ?? app.request.attributes.get('_route') %}
+    <div class="container-shop py-8">
+        <h1 class="text-2xl font-bold">{% block heading %}{{ 'account.title'|trans }}{% endblock %}</h1>
+        <div class="mt-6 grid gap-8 md:grid-cols-[14rem_1fr]">
+            <nav aria-label="{{ 'account.navigation'|trans }}">
+                <ul class="space-y-1 text-sm">
+                    {% block account_nav %}
+                        {% for item in account_navigation() %}
+                            <li><a href="{{ path(item.route) }}" class="block rounded-lg px-3 py-2 no-underline {{ route == item.route ? 'bg-accent-50 font-semibold text-accent-800' : 'text-ink hover:bg-surface' }}" {% if route == item.route %}aria-current="page"{% endif %}>{{ item.label|trans }}</a></li>
+                        {% endfor %}
+                    {% endblock %}
+                    <li><a href="{{ path('customer_logout') }}" class="block rounded-lg px-3 py-2 text-ink no-underline hover:bg-surface">{{ 'nav.logout'|trans }}</a></li>
+                </ul>
+            </nav>
+            <div>{% block content %}{% endblock %}</div>
+        </div>
+    </div>
+{% endblock %}

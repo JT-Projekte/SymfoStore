@@ -1,0 +1,28 @@
+# Storages. Swap the adapter for "aws" (S3-compatible, e.g. Hetzner Object Storage)
+# in custom/config/packages/flysystem.yaml – see docs/configuration.md.
+flysystem:
+    storages:
+        # Public media (product images, logos). Served by the web server.
+        media.storage:
+            adapter: 'local'
+            options:
+                directory: '%kernel.project_dir%/public/media/uploads'
+            public_url: '/media/uploads'
+        # Private files (downloads, invoices, backups) – outside the web root.
+        private.storage:
+            adapter: 'local'
+            options:
+                directory: '%env(resolve:PRIVATE_STORAGE_DIR)%'
+
+when@test:
+    flysystem:
+        storages:
+            media.storage:
+                adapter: 'local'
+                options:
+                    directory: '%kernel.project_dir%/var/test/media'
+                public_url: '/media/uploads'
+            private.storage:
+                adapter: 'local'
+                options:
+                    directory: '%kernel.project_dir%/var/test/private'

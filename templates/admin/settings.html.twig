@@ -1,0 +1,24 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block page_title %}{{ 'admin.menu.settings'|trans }}{% endblock %}
+{% block main %}
+    {{ form_start(form) }}
+    <div class="row">
+        <div class="col-lg-6">
+            <h2 class="h5 mt-2">{{ 'admin.settings.section_company'|trans }}</h2>
+            {{ form_row(form.shopName) }}{{ form_row(form.companyName) }}{{ form_row(form.street) }}
+            <div class="row"><div class="col-4">{{ form_row(form.postalCode) }}</div><div class="col-8">{{ form_row(form.city) }}</div></div>
+            {{ form_row(form.countryCode) }}{{ form_row(form.contactEmail) }}{{ form_row(form.phone) }}
+            {{ form_row(form.managingDirector) }}{{ form_row(form.registerCourt) }}{{ form_row(form.registerNumber) }}
+        </div>
+        <div class="col-lg-6">
+            <h2 class="h5 mt-2">{{ 'admin.settings.section_tax'|trans }}</h2>
+            {{ form_row(form.vatId) }}{{ form_row(form.taxNumber) }}{{ form_row(form.smallBusiness) }}{{ form_row(form.displayGrossPrices) }}{{ form_row(form.currency) }}
+            <h2 class="h5 mt-4">{{ 'admin.settings.section_shop'|trans }}</h2>
+            {{ form_row(form.defaultLocale) }}{{ form_row(form.enabledLocales) }}{{ form_row(form.productsPerPage) }}
+            {{ form_row(form.mailSenderName) }}{{ form_row(form.mailSenderAddress) }}{{ form_row(form.lucidNumber) }}
+            {{ form_rest(form) }}
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ 'action.save'|trans }}</button>
+    {{ form_end(form) }}
+{% endblock %}

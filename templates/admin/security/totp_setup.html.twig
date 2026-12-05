@@ -1,0 +1,16 @@
+{% extends 'admin/security/_layout.html.twig' %}
+{% block title %}{{ 'admin.totp.setup_title'|trans }}{% endblock %}
+{% block body %}
+    <h1 class="text-xl font-bold">{{ 'admin.totp.setup_title'|trans }}</h1>
+    <p class="mt-2 text-sm text-muted">{{ 'admin.totp.setup_text'|trans }}</p>
+    <img src="{{ qr_data_uri }}" alt="{{ 'admin.totp.qr_alt'|trans }}" width="240" height="240" class="mx-auto mt-4">
+    <p class="mt-2 text-center text-xs text-muted">{{ 'admin.totp.manual_key'|trans }} <code class="select-all break-all font-mono text-ink">{{ secret }}</code></p>
+    {% if error %}<p class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-900" role="alert">{{ error|trans }}</p>{% endif %}
+    <form method="post" class="mt-6">
+        <label for="code" class="form-label">{{ 'admin.totp.code'|trans }}</label>
+        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required class="form-input text-center text-2xl tracking-[0.5em]">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin_totp_setup') }}">
+        <button type="submit" class="btn-primary mt-4 w-full">{{ 'admin.totp.activate'|trans }}</button>
+    </form>
+    <p class="mt-4 text-center text-sm"><a href="{{ path('admin_logout') }}">{{ 'nav.logout'|trans }}</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'storefront/customer/_auth_layout.html.twig' %}
+{% block title %}{{ 'customer.reset.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ 'customer.reset.title'|trans }}{% endblock %}
+{% block content %}
+    {% form_theme form 'form/storefront_theme.html.twig' %}
+    <p class="mb-4 text-muted">{{ 'customer.reset.intro'|trans }}</p>
+    {{ form_start(form, {attr: {class: 'card p-6'}}) }}
+        {{ form_row(form.email) }}
+        <button type="submit" class="btn-primary w-full">{{ 'customer.reset.submit'|trans }}</button>
+    {{ form_end(form) }}
+{% endblock %}

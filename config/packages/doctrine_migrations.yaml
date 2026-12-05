@@ -1,0 +1,7 @@
+doctrine_migrations:
+    migrations_paths:
+        'DoctrineMigrations': '%kernel.project_dir%/migrations'
+    enable_profiler: false
+    # MySQL/MariaDB commit DDL implicitly, so wrapping migrations in a transaction
+    # only breaks DBAL's transaction nesting. Each statement is atomic on its own.
+    transactional: false

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/*/Domain/'
+
+when@dev: &dev_services
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+        App\Fixtures\:
+            resource: '../fixtures/'
+
+when@test: *dev_services

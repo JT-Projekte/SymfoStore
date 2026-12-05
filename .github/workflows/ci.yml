@@ -1,0 +1,129 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    quality:
+        name: Code quality
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  extensions: intl, pdo_mysql, gd, zip, sodium
+                  tools: composer:v2
+                  coverage: none
+            - name: Validate composer.json
+              run: composer validate --strict --no-check-publish
+            - uses: ramsey/composer-install@v3
+            - name: Security audit
+              run: composer audit
+            - name: Coding standards
+              run: vendor/bin/php-cs-fixer fix --dry-run --diff
+            - name: Rector
+              run: vendor/bin/rector process --dry-run
+            - name: Lint container, Twig, YAML, translations
+              env:
+                  APP_SECRET: ci
+              run: |
+                  bin/console lint:container
+                  bin/console lint:twig templates
+                  bin/console lint:yaml config translations --parse-tags
+                  bin/console lint:translations --locale=de --locale=en
+            - name: PHPStan
+              env:
+                  APP_SECRET: ci
+              run: |
+                  bin/console cache:warmup --env=dev
+                  vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+    tests:
+        name: Tests (PHP ${{ matrix.php }}, ${{ matrix.db-name }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - php: '8.3'
+                      db-image: 'mysql:8.0'
+                      db-name: 'MySQL 8.0'
+                      server-version: '8.0.36'
+                      coverage: pcov
+                    - php: '8.4'
+                      db-image: 'mariadb:10.11'
+                      db-name: 'MariaDB 10.11'
+                      server-version: '10.11.0-MariaDB'
+                      coverage: none
+        services:
+            database:
+                image: ${{ matrix.db-image }}
+                env:
+                    MYSQL_ROOT_PASSWORD: root
+                    MARIADB_ROOT_PASSWORD: root
+                ports: ['3306:3306']
+                options: >-
+                    --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot || healthcheck.sh --connect"
+                    --health-interval=5s --health-timeout=5s --health-retries=30
+        env:
+            DATABASE_URL: mysql://root:root@127.0.0.1:3306/symfostore?serverVersion=${{ matrix.server-version }}&charset=utf8mb4
+            APP_SECRET: ci
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: intl, pdo_mysql, gd, zip, sodium
+                  tools: composer:v2
+                  coverage: ${{ matrix.coverage }}
+            - uses: ramsey/composer-install@v3
+            - name: Build assets
+              run: bin/console tailwind:build --env=test
+            - name: Migrations from an empty database + schema validation
+              run: |
+                  bin/console doctrine:database:create --env=test
+                  bin/console doctrine:migrations:migrate --env=test --no-interaction
+                  bin/console doctrine:schema:update --env=test --dump-sql
+                  bin/console doctrine:schema:validate --env=test
+            - name: PHPUnit
+              env:
+                  SYMFOSTORE_TEST_DB_RESET: '1'
+              run: |
+                  if [ "${{ matrix.coverage }}" = "pcov" ]; then
+                      vendor/bin/phpunit --coverage-text --only-summary-for-coverage-text
+                  else
+                      vendor/bin/phpunit
+                  fi
+
+    docker:
+        name: Docker stack smoke test
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - name: Build and start the production stack
+              env:
+                  SERVER_NAME: ':80'
+                  LOAD_DEMO_DATA: '1'
+                  APP_SECRET: ci-smoke-test
+                  IMAGES_PREFIX: ''
+              run: docker compose -f compose.yaml up -d --build --wait --wait-timeout 600
+            - name: Storefront, product page and admin respond
+              run: |
+                  curl -fsS -o /dev/null -w "home %{http_code}\n" http://localhost/
+                  curl -fsS -o /dev/null -w "category %{http_code}\n" http://localhost/t-shirts
+                  curl -fsS -o /dev/null -w "product %{http_code}\n" http://localhost/t-shirts/basic-t-shirt
+                  curl -fsS -o /dev/null -w "admin login %{http_code}\n" http://localhost/admin/login
+                  curl -fsS http://localhost/ | grep -q 'Basic T-Shirt\|Unsere Empfehlungen'
+            - name: Logs on failure
+              if: failure()
+              run: docker compose -f compose.yaml logs --tail=200

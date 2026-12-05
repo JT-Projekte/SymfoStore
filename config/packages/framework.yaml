@@ -1,0 +1,24 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+    session:
+        cookie_secure: auto
+        cookie_samesite: lax
+        name: SYMFOSTORE
+    http_method_override: false
+    handle_all_throwables: true
+    trusted_proxies: '%env(default::TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-prefix']
+    esi: true
+    fragments: true
+
+when@prod:
+    framework:
+        # Symfony's reverse proxy in front of the kernel (catalog pages are cacheable).
+        http_cache: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

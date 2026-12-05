@@ -1,0 +1,24 @@
+{# Responsive product image: WebP variants with explicit dimensions (no CLS). #}
+{% macro image(path, alt, filter = 'card', size = 480, sizes = '(min-width: 1024px) 25vw, 50vw', eager = false) %}
+    {% if path %}
+        <img src="{{ path|imagine_filter(filter) }}"
+             srcset="{{ path|imagine_filter(filter) }} {{ size }}w, {{ path|imagine_filter(filter ~ '_2x') }} {{ size * 2 }}w"
+             sizes="{{ sizes }}" width="{{ size }}" height="{{ size }}" alt="{{ alt }}"
+             {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"
+             class="h-full w-full object-contain">
+    {% else %}
+        <div class="flex h-full w-full items-center justify-center bg-surface text-muted" role="img" aria-label="{{ alt }}">
+            <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.25 15.75 7.5 10.5l4.5 4.5 3-3 6.75 6.75M3 19.5h18a.75.75 0 0 0 .75-.75V5.25A.75.75 0 0 0 21 4.5H3a.75.75 0 0 0-.75.75v13.5c0 .414.336.75.75.75Z"/></svg>
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{% macro price(price, compareAt = null, from = false, lowest30 = null) %}
+    <span class="font-semibold {{ compareAt ? 'text-sale' : 'text-ink' }}">
+        {%- if from %}{{ 'price.from'|trans }} {% endif -%}
+        {{ price|money }}
+    </span>
+    {% if compareAt %}
+        <span class="ml-1 text-sm text-muted line-through" aria-label="{{ 'price.compare_at_label'|trans }}">{{ compareAt|money }}</span>
+    {% endif %}
+{% endmacro %}

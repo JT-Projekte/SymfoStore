@@ -1,0 +1,8 @@
+{% extends 'storefront/customer/_auth_layout.html.twig' %}
+{% block title %}{{ 'customer.register.done_title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ 'customer.register.done_title'|trans }}{% endblock %}
+{% block content %}
+    <div class="card p-6" role="status">
+        <p>{{ 'customer.register.done_text'|trans({email: email}) }}</p>
+    </div>
+{% endblock %}

@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Customer\UI\Storefront;
+
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Twig\Attribute\AsTwigFunction;
+
+/**
+ * Customer account menu. Other modules (orders, downloads, …) and merchant bundles
+ * add entries by listening to AccountNavigationEvent.
+ */
+final readonly class AccountNavigation
+{
+    public function __construct(private EventDispatcherInterface $dispatcher)
+    {
+    }
+
+    /**
+     * @return list<array{route: string, label: string, position: int}>
+     */
+    #[AsTwigFunction('account_navigation')]
+    public function items(): array
+    {
+        $event = new AccountNavigationEvent([
+            ['route' => 'customer_account', 'label' => 'account.overview', 'position' => 0],
+            ['route' => 'customer_profile', 'label' => 'account.profile', 'position' => 80],
+            ['route' => 'customer_password', 'label' => 'account.change_password', 'position' => 90],
+        ]);
+        $this->dispatcher->dispatch($event);
+        $items = $event->items;
+        usort($items, static fn (array $a, array $b): int => $a['position'] <=> $b['position']);
+
+        return $items;
+    }
+}

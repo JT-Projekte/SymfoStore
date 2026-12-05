@@ -1,0 +1,6 @@
+twig_component:
+    anonymous_template_directory: 'components/'
+    defaults:
+        App\Catalog\UI\Component\:
+            template_directory: 'components/Catalog/'
+            name_prefix: 'Catalog'

@@ -1,0 +1,8 @@
+{% extends 'email/layout.html.twig' %}
+{% block content %}
+    <p>{{ 'email.verify.greeting'|trans({}, 'messages', locale) }}</p>
+    <p>{{ 'email.verify.text'|trans({shop: shop.shopName}, 'messages', locale) }}</p>
+    {{ include('email/_button.html.twig', {url: signedUrl, label: 'email.verify.button'|trans({}, 'messages', locale)}) }}
+    <p style="font-size:13px;color:#6b7280;">{{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle', locale) }}</p>
+    <p style="font-size:13px;color:#6b7280;">{{ 'email.verify.ignore'|trans({}, 'messages', locale) }}</p>
+{% endblock %}

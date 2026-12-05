@@ -1,0 +1,10 @@
+{% extends 'storefront/customer/account/_layout.html.twig' %}
+{% block title %}{{ 'account.profile'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ 'account.profile'|trans }}{% endblock %}
+{% block content %}
+    {% form_theme form 'form/storefront_theme.html.twig' %}
+    {{ form_start(form, {attr: {class: 'card max-w-lg p-6'}}) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn-primary">{{ 'action.save'|trans }}</button>
+    {{ form_end(form) }}
+{% endblock %}

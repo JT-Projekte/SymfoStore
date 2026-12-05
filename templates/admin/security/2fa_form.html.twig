@@ -1,0 +1,16 @@
+{% extends 'admin/security/_layout.html.twig' %}
+{% block title %}{{ 'admin.totp.login_title'|trans }}{% endblock %}
+{% block body %}
+    <h1 class="text-xl font-bold">{{ 'admin.totp.login_title'|trans }}</h1>
+    <p class="mt-2 text-sm text-muted">{{ 'admin.totp.login_text'|trans }}</p>
+    {% if authenticationError %}
+        <p class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-900" role="alert">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</p>
+    {% endif %}
+    <form class="mt-6" action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}" method="post">
+        <label for="_auth_code" class="form-label">{{ 'admin.totp.code'|trans }}</label>
+        <input id="_auth_code" type="text" name="{{ authCodeParameterName }}" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autofocus required class="form-input text-center text-2xl tracking-[0.5em]">
+        {% if isCsrfProtectionEnabled %}<input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">{% endif %}
+        <button type="submit" class="btn-primary mt-4 w-full">{{ 'admin.totp.verify'|trans }}</button>
+    </form>
+    <p class="mt-4 text-center text-sm"><a href="{{ logoutPath }}">{{ 'admin.totp.cancel'|trans }}</a></p>
+{% endblock %}
