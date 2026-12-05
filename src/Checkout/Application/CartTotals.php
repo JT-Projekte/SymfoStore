@@ -13,11 +13,11 @@ use App\Shipping\Application\ShippingOption;
 final readonly class CartTotals
 {
     /**
-     * @param list<CartLine>        $lines
-     * @param array<int, Money>     $taxes            tax amount per rate (basis points)
-     * @param array<int, Money>     $grossPerRate     taxable gross amount per rate incl. shipping share
-     * @param list<ShippingOption>  $shippingOptions
-     * @param list<string>          $errors           translation keys that block ordering
+     * @param list<CartLine>       $lines
+     * @param array<int, Money>    $taxes           tax amount per rate (basis points)
+     * @param array<int, Money>    $grossPerRate    taxable gross amount per rate incl. shipping share
+     * @param list<ShippingOption> $shippingOptions
+     * @param list<string>         $errors          translation keys that block ordering
      */
     public function __construct(
         public array $lines,

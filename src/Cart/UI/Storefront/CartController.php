@@ -7,6 +7,7 @@ namespace App\Cart\UI\Storefront;
 use App\Cart\Application\CartException;
 use App\Cart\Application\CartProvider;
 use App\Cart\Application\CartService;
+use App\Cart\Domain\Cart;
 use App\Checkout\Application\CartTotalsCalculator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Target;
@@ -34,7 +35,7 @@ final class CartController extends AbstractController
 
         $response = $this->render('storefront/cart/show.html.twig', [
             'cart' => $cart,
-            'totals' => null === $cart ? null : $this->calculator->calculate($cart),
+            'totals' => $cart instanceof Cart ? $this->calculator->calculate($cart) : null,
         ]);
         $response->headers->set('X-Robots-Tag', 'noindex');
 
@@ -51,7 +52,7 @@ final class CartController extends AbstractController
 
         return $this->render('storefront/cart/_mini.html.twig', [
             'count' => $cart?->itemCount() ?? 0,
-            'totals' => null === $cart || $cart->isEmpty() ? null : $this->calculator->calculate($cart),
+            'totals' => !$cart instanceof Cart || $cart->isEmpty() ? null : $this->calculator->calculate($cart),
         ])->setPrivate();
     }
 
@@ -120,7 +121,7 @@ final class CartController extends AbstractController
         }
 
         $cart = $this->cartService->applyCoupon(mb_substr($request->request->getString('code'), 0, 40));
-        if (null !== $cart) {
+        if ($cart instanceof Cart) {
             $totals = $this->calculator->calculate($cart);
             if (null !== $totals->couponError) {
                 $this->addFlash('error', $totals->couponError);

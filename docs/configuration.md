@@ -17,10 +17,29 @@ Only infrastructure is configured through the environment. Never commit secrets.
 | `PRIVATE_STORAGE_DIR` | `var/storage/private` | Downloads, invoices – outside the web root |
 | `TRUSTED_PROXIES` | empty | Reverse proxy / load balancer IPs |
 
+## Payment providers
+
+Payment methods are managed under System → Payment methods. A method is only offered when its
+gateway is configured:
+
+| Variable | Purpose |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_…` / `sk_live_…`) |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook endpoint `https://<shop>/payment/webhook/stripe` (events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`) |
+| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` | PayPal REST app credentials |
+| `PAYPAL_WEBHOOK_ID` | Id of the webhook `https://<shop>/payment/webhook/paypal` (events `PAYMENT.CAPTURE.COMPLETED`, `PAYMENT.CAPTURE.DENIED`) |
+| `PAYPAL_SANDBOX` | `1` = sandbox (default), `0` = live |
+| `PAYMENT_TEST_GATEWAY` | Simulated provider – `1` only in development/testing, never in production |
+
+Prepayment (bank transfer) needs no credentials; enter the bank account under Settings. The
+merchant confirms incoming transfers on the order page; unpaid orders are cancelled automatically
+after the configured number of days.
+
 ## Shop settings (admin → System → Settings)
 
 Shop name, company address, VAT ID, register data, small-business mode (§ 19 UStG), currency,
-languages, mail sender, LUCID number, products per page. Tax classes and rates are managed under
+languages, mail sender, LUCID number, products per page, minimum order value, cancellation period for
+unpaid orders and the bank account printed on invoices and shown for prepayment. Tax classes and rates are managed under
 System → Tax classes (German defaults 19 %, 7 %, 0 %).
 
 ## Optional services

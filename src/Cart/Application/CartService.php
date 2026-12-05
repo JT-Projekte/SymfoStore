@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Cart\Application;
 
 use App\Cart\Domain\Cart;
+use App\Cart\Domain\CartItem;
 use App\Catalog\Domain\ProductVariant;
 use App\Inventory\Application\StockQuery;
 use Doctrine\ORM\EntityManagerInterface;
@@ -68,7 +69,7 @@ final readonly class CartService
     {
         $cart = $this->carts->current();
         $item = $cart?->findItemById($itemId);
-        if (null !== $cart && null !== $item) {
+        if ($cart instanceof Cart && $item instanceof CartItem) {
             $cart->remove($item, $this->clock->now());
             $this->em->flush();
         }
@@ -79,7 +80,7 @@ final readonly class CartService
     public function applyCoupon(?string $code): ?Cart
     {
         $cart = $this->carts->current();
-        if (null !== $cart) {
+        if ($cart instanceof Cart) {
             $cart->applyCoupon($code);
             $this->em->flush();
         }

@@ -166,7 +166,7 @@ class Cart
             throw new \InvalidArgumentException('Quantity must be positive.');
         }
         $item = $this->findItem($variant);
-        if (null === $item) {
+        if (!$item instanceof CartItem) {
             $item = new CartItem($this, $variant, min($quantity, self::MAX_QUANTITY_PER_ITEM), $now);
             $this->items->add($item);
         } else {

@@ -9,10 +9,12 @@ use App\Payment\Application\Gateway\InvalidWebhook;
 use App\Payment\Application\Gateway\PaymentUrls;
 use App\Payment\Application\PaymentProcessor;
 use App\Payment\Domain\Payment;
+use App\Payment\Domain\PaymentMethod;
 use App\Payment\Infrastructure\Gateway\TestGateway;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -46,11 +48,11 @@ final class PaymentController extends AbstractController
     }
 
     #[Route(path: ['de' => '/zahlung/{token}/zurueck', 'en' => '/en/payment/{token}/return'], name: 'payment_return', requirements: ['token' => '[a-f0-9]{48}'], methods: ['GET'])]
-    public function return(Request $request, string $token): Response
+    public function return(Request $request, string $token): RedirectResponse
     {
         $order = $this->order($token);
         $payment = $this->payments->latestPayment($order);
-        if (null !== $payment) {
+        if ($payment instanceof Payment) {
             $this->payments->handleReturn($payment, $request);
         }
 
@@ -58,7 +60,7 @@ final class PaymentController extends AbstractController
     }
 
     #[Route(path: ['de' => '/zahlung/{token}/abgebrochen', 'en' => '/en/payment/{token}/cancelled'], name: 'payment_cancel', requirements: ['token' => '[a-f0-9]{48}'], methods: ['GET'])]
-    public function cancel(string $token): Response
+    public function cancel(string $token): RedirectResponse
     {
         $this->addFlash('warning', 'payment.cancelled_by_customer');
 
@@ -69,7 +71,7 @@ final class PaymentController extends AbstractController
      * Starts a new payment attempt for an unpaid order (e.g. after the customer aborted).
      */
     #[Route(path: ['de' => '/zahlung/{token}/erneut', 'en' => '/en/payment/{token}/retry'], name: 'payment_retry', requirements: ['token' => '[a-f0-9]{48}'], methods: ['POST'])]
-    public function retry(Request $request, string $token): Response
+    public function retry(Request $request, string $token): RedirectResponse
     {
         $order = $this->order($token);
         if (!$this->isCsrfTokenValid('payment_retry', $request->request->getString('_token')) || 'new' !== $order->getState()) {
@@ -77,7 +79,7 @@ final class PaymentController extends AbstractController
         }
         $latest = $this->payments->latestPayment($order);
         $method = $this->payments->method($order->getPaymentMethodCode());
-        if (null === $method || null === $latest || 'open' !== $latest->getState()) {
+        if (!$method instanceof PaymentMethod || !$latest instanceof Payment || 'open' !== $latest->getState()) {
             return $this->redirectToRoute('order_confirmation', ['token' => $token]);
         }
 

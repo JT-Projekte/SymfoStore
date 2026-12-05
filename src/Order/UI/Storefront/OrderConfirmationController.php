@@ -6,6 +6,7 @@ namespace App\Order\UI\Storefront;
 
 use App\Order\Domain\Order;
 use App\Payment\Application\PaymentProcessor;
+use App\Payment\Domain\Payment;
 use App\Settings\Application\ShopSettingsProvider;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,7 +30,7 @@ final class OrderConfirmationController extends AbstractController
         $response = $this->render('storefront/order/confirmation.html.twig', [
             'order' => $order,
             'payment' => $payment,
-            'awaiting_webhook' => null !== $payment && 'open' === $payment->getState() && 'prepayment' !== $payment->getGateway() && null !== $payment->getExternalId(),
+            'awaiting_webhook' => $payment instanceof Payment && 'open' === $payment->getState() && 'prepayment' !== $payment->getGateway() && null !== $payment->getExternalId(),
             'settings' => $settings->get(),
         ]);
         $response->headers->set('X-Robots-Tag', 'noindex, nofollow');

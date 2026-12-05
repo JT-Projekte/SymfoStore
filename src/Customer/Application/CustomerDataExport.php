@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Customer\Application;
 
+use App\Customer\Domain\Address;
 use App\Customer\Domain\Customer;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -40,7 +41,7 @@ final readonly class CustomerDataExport
                 'optInAt' => $customer->getNewsletterOptInAt()?->format(\DATE_ATOM),
                 'optInIp' => $customer->getNewsletterOptInIp(),
             ],
-            'addresses' => array_values(array_map(static fn ($a): array => $a->toSnapshot(), $customer->getAddresses()->toArray())),
+            'addresses' => array_values(array_map(static fn (Address $a): array => $a->toSnapshot(), $customer->getAddresses()->toArray())),
         ]);
         $this->dispatcher->dispatch($event);
 

@@ -46,7 +46,7 @@ final readonly class InvoiceIssuer
     public function issueInvoice(Order $order): Invoice
     {
         $existing = $this->invoiceOf($order);
-        if (null !== $existing) {
+        if ($existing instanceof Invoice) {
             return $existing;
         }
 

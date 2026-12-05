@@ -1,0 +1,9 @@
+<h2 class="mt-10 text-xl font-semibold">{{ 'checkout.payment_method'|trans }}</h2>
+<ul class="mt-4 space-y-3">
+    {% for method in payment_methods() %}
+        <li>
+            <p class="font-medium">{{ method.nameKey|trans }}</p>
+            <p class="text-sm text-muted">{{ method.descriptionKey|trans }}</p>
+        </li>
+    {% endfor %}
+</ul>

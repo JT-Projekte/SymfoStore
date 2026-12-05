@@ -7,6 +7,7 @@ namespace App\Payment\Application;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Application\OrderWorkflow;
 use App\Order\Domain\Event\OrderRefunded;
+use App\Order\Domain\Invoice;
 use App\Order\Domain\Order;
 use App\Order\Domain\OrderHistoryEntry;
 use App\Payment\Application\Gateway\InvalidWebhook;
@@ -127,7 +128,7 @@ final readonly class PaymentProcessor
 
                 $payment = $this->findPayment($gatewayCode, $notification);
                 $handled = false;
-                if (null !== $payment) {
+                if ($payment instanceof Payment) {
                     $handled = match ($notification->kind) {
                         WebhookNotification::CAPTURED => $this->capture($payment, $notification->captureId, $gatewayCode),
                         WebhookNotification::FAILED => $this->fail($payment, $notification->type),
@@ -203,7 +204,7 @@ final readonly class PaymentProcessor
     public function refund(Order $order, Money $amount, string $reason, string $author): void
     {
         $payment = $this->latestPayment($order);
-        if (null === $payment || !\in_array($payment->getState(), ['paid', 'partially_refunded'], true)) {
+        if (!$payment instanceof Payment || !\in_array($payment->getState(), ['paid', 'partially_refunded'], true)) {
             throw new \DomainException('order.error.not_refundable');
         }
         if (!$amount->isPositive() || $amount->isGreaterThan($payment->getRefundableAmount())) {
@@ -221,7 +222,7 @@ final readonly class PaymentProcessor
         $this->em->flush();
 
         $creditNote = null;
-        if (null !== $this->invoices->invoiceOf($order)) {
+        if ($this->invoices->invoiceOf($order) instanceof Invoice) {
             $creditNote = $this->invoices->issueCreditNote($order, $amount, $reason);
         }
         $order->record(new OrderRefunded($order->getId()->toRfc4122(), $order->getNumber(), $amount->amount(), $creditNote?->getId()->toRfc4122()));

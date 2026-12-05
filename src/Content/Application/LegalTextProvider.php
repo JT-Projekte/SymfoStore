@@ -76,7 +76,7 @@ final readonly class LegalTextProvider
         $references = [];
         foreach (LegalTextType::acceptedAtCheckout() as $type) {
             $text = $this->current($type, $locale);
-            if (null !== $text) {
+            if ($text instanceof LegalText) {
                 $references[] = $text->reference();
             }
         }

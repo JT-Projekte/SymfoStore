@@ -7,6 +7,7 @@ namespace App\Shipping\Application;
 use App\Order\Domain\Order;
 use App\Shipping\Domain\Carrier;
 use App\Shipping\Domain\Shipment;
+use App\Shipping\Domain\ShippingMethod;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 
@@ -31,7 +32,7 @@ final readonly class ShipmentRecorder
         $carrier ??= $method?->getCarrier() ?? Carrier::Other;
         $trackingUrl = null;
         if (null !== $trackingNumber && '' !== $trackingNumber) {
-            $trackingUrl = null !== $method && $method->getCarrier() === $carrier
+            $trackingUrl = $method instanceof ShippingMethod && $method->getCarrier() === $carrier
                 ? $method->trackingUrl($trackingNumber)
                 : (null === $carrier->defaultTrackingUrl() ? null : str_replace('{tracking}', rawurlencode($trackingNumber), $carrier->defaultTrackingUrl()));
         }

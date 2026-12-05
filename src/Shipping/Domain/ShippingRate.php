@@ -31,21 +31,21 @@ class ShippingRate
     private ShippingZone $zone;
 
     #[ORM\Column(length: 20, enumType: RateBasis::class)]
-    private RateBasis $basis = RateBasis::Weight;
+    private RateBasis $basis;
 
     #[ORM\Column(type: 'integer', nullable: true)]
     #[Assert\Positive]
-    private ?int $upTo = null;
+    private ?int $upTo;
 
     /** Gross price in minor units. */
     #[ORM\Column(type: 'integer')]
     #[Assert\PositiveOrZero]
-    private int $price = 0;
+    private int $price;
 
     public function __construct(?ShippingZone $zone = null, int $price = 0, ?int $upTo = null, RateBasis $basis = RateBasis::Weight)
     {
         $this->id = Uuid::v7();
-        if (null !== $zone) {
+        if ($zone instanceof ShippingZone) {
             $this->zone = $zone;
         }
         $this->price = $price;
@@ -75,7 +75,7 @@ class ShippingRate
 
     public function setZone(?ShippingZone $zone): void
     {
-        if (null === $zone) {
+        if (!$zone instanceof ShippingZone) {
             unset($this->zone);
 
             return;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Order\Infrastructure\Messenger;
 
 use App\Content\Application\LegalTextProvider;
+use App\Content\Domain\LegalText;
 use App\Content\Domain\LegalTextType;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Application\Message\SendOrderMail;
@@ -57,7 +58,7 @@ final readonly class SendOrderMailHandler
             case SendOrderMail::CONFIRMATION:
                 foreach ([LegalTextType::Withdrawal, LegalTextType::WithdrawalForm, LegalTextType::Terms] as $type) {
                     $text = $this->legalTexts->current($type, $locale);
-                    if (null === $text) {
+                    if (!$text instanceof LegalText) {
                         continue;
                     }
                     $attachments[] = [$this->legalPdf($text->getTitle(), $text->getContent(), $locale), $this->filename($text->getTitle()).'.pdf'];

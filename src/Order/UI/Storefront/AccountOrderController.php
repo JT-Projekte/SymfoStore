@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Order\UI\Storefront;
 
 use App\Catalog\Application\ProductFiles;
+use App\Catalog\Domain\ProductFile;
 use App\Customer\Domain\Customer;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Domain\CreditNote;
@@ -84,7 +85,7 @@ final class AccountOrderController extends AbstractController
      * Download of a purchased digital product (phase 4 adds expiring signed links for guests).
      */
     #[Route(path: ['de' => '/konto/download/{itemId}/{fileId}', 'en' => '/en/account/download/{itemId}/{fileId}'], name: 'account_download', methods: ['GET'])]
-    public function download(string $itemId, string $fileId, ProductFiles $files): Response
+    public function download(string $itemId, string $fileId, ProductFiles $files): StreamedResponse
     {
         $file = $files->find($fileId);
         $item = null;
@@ -93,7 +94,7 @@ final class AccountOrderController extends AbstractController
                 $item ??= $order->findItem($itemId);
             }
         }
-        if (null === $file || null === $item || !$item->isDigital() || !$file->getProduct()->getId()->equals($item->getProductId() ?? Uuid::v4())) {
+        if (!$file instanceof ProductFile || null === $item || !$item->isDigital() || !$file->getProduct()->getId()->equals($item->getProductId() ?? Uuid::v4())) {
             throw $this->createNotFoundException();
         }
 

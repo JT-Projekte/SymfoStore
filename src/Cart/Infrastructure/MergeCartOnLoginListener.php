@@ -10,7 +10,6 @@ use App\Customer\Domain\Customer;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
 /**

@@ -49,7 +49,7 @@ final class CheckoutController extends AbstractController
     public function __invoke(Request $request): Response
     {
         $cart = $this->carts->current();
-        if (null === $cart || $cart->isEmpty()) {
+        if (!$cart instanceof Cart || $cart->isEmpty()) {
             return $this->redirectToRoute('cart_show');
         }
         $cart->setLocale($request->getLocale());

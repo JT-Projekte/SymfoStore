@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Catalog\UI\Component;
 
+use App\Catalog\Domain\BaseUnit;
 use App\Catalog\Domain\Product;
 use App\Catalog\Domain\ProductVariant;
 use App\Catalog\Domain\PropertyValue;
@@ -171,7 +172,7 @@ final class ProductBuyBox
     {
         $variant = $this->getSelectedVariant();
         $price = $this->getPrice();
-        if (!$variant instanceof ProductVariant || null === $price || !$variant->hasBasePrice() || null === $variant->getBaseUnit() || null === $variant->getContentMilli()) {
+        if (!$variant instanceof ProductVariant || null === $price || !$variant->hasBasePrice() || !$variant->getBaseUnit() instanceof BaseUnit || null === $variant->getContentMilli()) {
             return null;
         }
 

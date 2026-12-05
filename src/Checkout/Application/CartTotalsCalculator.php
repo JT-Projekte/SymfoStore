@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Checkout\Application;
 
 use App\Cart\Domain\Cart;
+use App\Cart\Domain\CartItem;
 use App\Catalog\Domain\ProductVariant;
 use App\Inventory\Application\StockQuery;
 use App\Pricing\Application\BasePrice;
 use App\Pricing\Application\CouponService;
 use App\Pricing\Application\PriceQuery;
 use App\Pricing\Application\TaxResolver;
+use App\Pricing\Domain\Coupon;
 use App\Settings\Application\ShopSettingsProvider;
 use App\Shared\Domain\Money;
 use App\Shipping\Application\ShippingCalculator;
@@ -45,7 +47,7 @@ final readonly class CartTotalsCalculator
         $locale = $cart->getLocale();
         $countryCode ??= $cart->getDeliveryAddress()['countryCode'] ?? $settings->countryCode;
 
-        $variants = array_map(static fn ($item): ProductVariant => $item->getVariant(), $cart->getItems()->toArray());
+        $variants = array_map(static fn (CartItem $item): ProductVariant => $item->getVariant(), $cart->getItems()->toArray());
         $ids = array_values(array_map(static fn (ProductVariant $v): Uuid => $v->getId(), $variants));
         $priceMap = $this->prices->defaultPricesForVariants($ids);
         $stockMap = $this->stock->availableForVariants($ids);
@@ -90,8 +92,8 @@ final readonly class CartTotalsCalculator
         $freeShippingCoupon = false;
         if (null !== $cart->getCouponCode() && [] !== $lines) {
             $coupon = $this->coupons->find($cart->getCouponCode());
-            $couponError = null === $coupon ? 'coupon.invalid' : $this->coupons->rejectionReason($coupon, $subtotal, $cart->getEmail());
-            if (null !== $coupon && null === $couponError) {
+            $couponError = $coupon instanceof Coupon ? $this->coupons->rejectionReason($coupon, $subtotal, $cart->getEmail()) : 'coupon.invalid';
+            if ($coupon instanceof Coupon && null === $couponError) {
                 $discount = $coupon->discountFor($subtotal);
                 $freeShippingCoupon = $coupon->grantsFreeShipping();
             }
@@ -101,7 +103,7 @@ final readonly class CartTotalsCalculator
         // Shipping
         $requiresShipping = array_any($lines, static fn (CartLine $l): bool => $l->requiresShipping());
         $weight = array_sum(array_map(static fn (CartLine $l): int => $l->weightGrams(), $lines));
-        $packstation = str_starts_with(mb_strtolower((string) ($cart->getDeliveryAddress()['street'] ?? '')), 'packstation');
+        $packstation = str_starts_with(mb_strtolower($cart->getDeliveryAddress()['street'] ?? ''), 'packstation');
         $options = [] === $lines ? [] : $this->shipping->availableOptions(new ShippingContext((string) $countryCode, $weight, $goods, $requiresShipping, $packstation), $locale);
         if ($freeShippingCoupon) {
             $options = array_map(static fn (ShippingOption $o): ShippingOption => new ShippingOption($o->code, $o->name, $o->description, Money::zero($currency), true, $o->freeShippingThreshold), $options);
@@ -120,7 +122,7 @@ final readonly class CartTotalsCalculator
 
         // Minimum order value (goods value after discount)
         $minimum = null === $settings->minimumOrderValue ? null : Money::ofMinor($settings->minimumOrderValue, $currency);
-        if (null !== $minimum && [] !== $lines && $goods->isLessThan($minimum)) {
+        if ($minimum instanceof Money && [] !== $lines && $goods->isLessThan($minimum)) {
             $errors[] = 'cart.error.minimum_order_value';
         }
 

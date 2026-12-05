@@ -20,11 +20,11 @@ class ShippingMethodTranslation extends AbstractTranslation
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
-    private string $name = '';
+    private string $name;
 
     /** E.g. "Lieferzeit 1–3 Werktage". */
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $description = null;
+    private ?string $description;
 
     public function __construct(string $locale = 'de', string $name = '', ?string $description = null)
     {

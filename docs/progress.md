@@ -41,16 +41,40 @@ level 8 clean, PHP-CS-Fixer and Rector clean, schema validated against migration
 ## Phase 2 – Selling
 
 ### Plan
-- [ ] Shipping: zones, methods (translations), weight/price tiers, free-shipping threshold, calculator, admin CRUD, shipping info page
-- [ ] Pricing: base price (€/kg, €/l), lowest price of the last 30 days, gross/net display, coupons, minimum order value
-- [ ] Cart: guest + customer carts, merge on login, mini-cart via Turbo, quantity changes without reload, stock check
-- [ ] Content (minimal): versioned legal texts + legal pages (needed by checkout and mails; completed in phase 3)
-- [ ] Order: orders with snapshots, gapless numbers, order/payment/shipping workflows + domain events, history/notes
-- [ ] Payment: payment methods, `PaymentGatewayInterface`, prepayment, Stripe Checkout, PayPal, test gateway; webhooks with signature check + idempotency
-- [ ] Checkout: one-page checkout (addresses incl. Packstation, shipping, payment, review, „Zahlungspflichtig bestellen“), server-side revalidation, stock reservation
-- [ ] Invoices and credit notes (gapless, § 14 UStG, small-business switch, immutable, PDF via dompdf)
-- [ ] Transactional mails: order confirmation (+ withdrawal policy/form PDF, T&C version), payment received, shipped, cancelled, refund
-- [ ] Customer account: orders, invoices, addresses, downloads, data export (JSON), deletion request
-- [ ] Admin: order list with filters, order detail with timeline, notes, transitions, cancel, partial shipment, refunds
-- [ ] Auto-cancel unpaid prepayment orders (default 7 days) and release stock (Scheduler + cron)
-- [ ] Tests, docs, phase summary
+- [x] Shipping: zones, methods (translations), weight/price tiers, free-shipping threshold, calculator, admin CRUD, shipping info page
+- [x] Pricing: base price (€/kg, €/l), lowest price of the last 30 days, gross/net display, coupons, minimum order value
+- [x] Cart: guest + customer carts, merge on login, mini-cart via Turbo, quantity changes without reload, stock check
+- [x] Content (minimal): versioned legal texts + legal pages (needed by checkout and mails; completed in phase 3)
+- [x] Order: orders with snapshots, gapless numbers, order/payment/shipping workflows + domain events, history/notes
+- [x] Payment: payment methods, `PaymentGatewayInterface`, prepayment, Stripe Checkout, PayPal, test gateway; webhooks with signature check + idempotency
+- [x] Checkout: one-page checkout (addresses incl. Packstation, shipping, payment, review, „Zahlungspflichtig bestellen“), server-side revalidation, stock reservation
+- [x] Invoices and credit notes (gapless, § 14 UStG, small-business switch, immutable, PDF via dompdf)
+- [x] Transactional mails: order confirmation (+ withdrawal policy/form PDF, T&C version), payment received, shipped, cancelled, refund
+- [x] Customer account: orders, invoices, addresses, downloads, data export (JSON), deletion request
+- [x] Admin: order list with filters, order detail with timeline, notes, transitions, cancel, partial shipment, refunds
+- [x] Auto-cancel unpaid prepayment orders (default 7 days) and release stock (Scheduler + cron)
+- [x] Tests, docs, phase summary
+
+### Summary
+**Built:** everything listed above. A complete purchase works end to end with the demo data:
+cart → one-page checkout → payment (test gateway, prepayment; Stripe/PayPal as soon as keys are set) →
+verified webhook → order paid → invoice PDF + mails → partial/complete shipment with tracking →
+refund with credit note. Digital-only orders are delivered immediately and downloadable in the account.
+Mixed tax rates (19 % / 7 %) are split correctly including the proportional tax on shipping; base prices
+and the 30-day lowest price follow the PAngV.
+
+**Quality:** 74 tests / 574 assertions (incl. full prepayment and online payment flows, webhook
+signature + idempotency, stock reservation/release, auto-cancel, mixed tax rates, digital delivery,
+GDPR export), PHPStan level 8, PHP-CS-Fixer and Rector clean, schema in sync with migrations.
+
+**Deferred:**
+- Electronic withdrawal function, cookie consent, CSP, full SEO and the legal-text admin polish → phase 3.
+- Expiring signed download links for guests and license keys → phase 4 (customers download in their account).
+- Customer-group and tier prices in the price resolver (data model exists) → phase 4.
+- DHL/DPD label creation, return portal (RMA) → phase 4 (returns are recorded manually in the admin).
+- Gross/net switch for B2B groups is stored but the storefront still shows gross prices → phase 4 with group prices.
+
+**Known issues:**
+- Real Stripe/PayPal calls are implemented against the official APIs but could only be exercised with
+  the test gateway (no credentials available); see docs/configuration.md for the webhook setup.
+- The admin order page uses inline `confirm()` handlers – to be replaced when the CSP is introduced in phase 3.

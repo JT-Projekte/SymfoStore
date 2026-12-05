@@ -155,7 +155,7 @@ final class Money implements \JsonSerializable, \Stringable
     }
 
     /**
-     * Splits this amount by ratios without losing a cent (remainder goes to the first parts).
+     * Splits this amount by ratios without losing a cent (largest-remainder method).
      *
      * @param non-empty-list<int> $ratios
      *
@@ -169,7 +169,7 @@ final class Money implements \JsonSerializable, \Stringable
 
         return array_map(
             self::fromBrick(...),
-            $this->toBrick()->allocate($ratios, AllocationMode::FloorToFirst),
+            $this->toBrick()->allocate($ratios, AllocationMode::FloorToLargestRemainder),
         );
     }
 

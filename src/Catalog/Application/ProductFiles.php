@@ -42,7 +42,8 @@ final readonly class ProductFiles
     public function attach(Product $product, File $file): ProductFile
     {
         $name = $file instanceof UploadedFile ? $file->getClientOriginalName() : $file->getFilename();
-        return $this->attachContents($product, (string) file_get_contents($file->getPathname()), $name, (string) ($file->getMimeType() ?? 'application/octet-stream'));
+
+        return $this->attachContents($product, (string) file_get_contents($file->getPathname()), $name, $file->getMimeType() ?? 'application/octet-stream');
     }
 
     public function attachContents(Product $product, string $contents, string $filename, string $mimeType): ProductFile

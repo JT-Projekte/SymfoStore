@@ -38,6 +38,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Workflow\Exception\LogicException;
 
 /**
  * Orders are never edited directly: every change goes through workflow actions.
@@ -112,7 +113,7 @@ final class OrderCrudController extends AbstractCrudController
      */
     #[AdminRoute(path: '/{entityId}/confirm-payment', name: 'confirm_payment', options: ['methods' => ['POST']])]
     #[IsGranted('ROLE_SUPPORT')]
-    public function confirmPayment(AdminContext $context, Request $request): Response
+    public function confirmPayment(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, function (Order $order): void {
             $payment = $this->payments->latestPayment($order) ?? throw new \DomainException('order.error.no_payment');
@@ -127,11 +128,11 @@ final class OrderCrudController extends AbstractCrudController
      */
     #[AdminRoute(path: '/{entityId}/ship', name: 'ship', options: ['methods' => ['POST']])]
     #[IsGranted('ROLE_WAREHOUSE')]
-    public function ship(AdminContext $context, Request $request): Response
+    public function ship(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, function (Order $order) use ($request): void {
             $quantities = [];
-            foreach ((array) $request->request->all('quantities') as $itemId => $quantity) {
+            foreach ($request->request->all('quantities') as $itemId => $quantity) {
                 if (\is_string($itemId) && is_numeric($quantity) && (int) $quantity > 0) {
                     $quantities[$itemId] = (int) $quantity;
                 }
@@ -150,7 +151,7 @@ final class OrderCrudController extends AbstractCrudController
      */
     #[AdminRoute(path: '/{entityId}/complete', name: 'complete', options: ['methods' => ['POST']])]
     #[IsGranted('ROLE_WAREHOUSE')]
-    public function complete(AdminContext $context, Request $request): Response
+    public function complete(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, fn (Order $order) => $this->workflow->complete($order, $this->author()), 'admin.flash.completed');
     }
@@ -160,7 +161,7 @@ final class OrderCrudController extends AbstractCrudController
      */
     #[AdminRoute(path: '/{entityId}/cancel', name: 'cancel', options: ['methods' => ['POST']])]
     #[IsGranted('ROLE_SUPPORT')]
-    public function cancel(AdminContext $context, Request $request): Response
+    public function cancel(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, function (Order $order) use ($request): void {
             $reason = trim(mb_substr($request->request->getString('reason'), 0, 255)) ?: 'admin';
@@ -178,7 +179,7 @@ final class OrderCrudController extends AbstractCrudController
      */
     #[AdminRoute(path: '/{entityId}/refund', name: 'refund', options: ['methods' => ['POST']])]
     #[IsGranted('ROLE_SUPPORT')]
-    public function refund(AdminContext $context, Request $request): Response
+    public function refund(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, function (Order $order) use ($request): void {
             $raw = str_replace(',', '.', trim($request->request->getString('amount')));
@@ -195,7 +196,7 @@ final class OrderCrudController extends AbstractCrudController
      */
     #[AdminRoute(path: '/{entityId}/return', name: 'mark_returned', options: ['methods' => ['POST']])]
     #[IsGranted('ROLE_WAREHOUSE')]
-    public function markReturned(AdminContext $context, Request $request): Response
+    public function markReturned(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, fn (Order $order) => $this->workflow->markReturned($order, $this->author()), 'admin.flash.returned');
     }
@@ -204,7 +205,7 @@ final class OrderCrudController extends AbstractCrudController
      * @param AdminContext<Order> $context
      */
     #[AdminRoute(path: '/{entityId}/note', name: 'note', options: ['methods' => ['POST']])]
-    public function note(AdminContext $context, Request $request): Response
+    public function note(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, function (Order $order) use ($request): void {
             $note = trim($request->request->getString('note'));
@@ -220,7 +221,7 @@ final class OrderCrudController extends AbstractCrudController
      */
     #[AdminRoute(path: '/{entityId}/invoice', name: 'issue_invoice', options: ['methods' => ['POST']])]
     #[IsGranted('ROLE_SUPPORT')]
-    public function issueInvoice(AdminContext $context, Request $request): Response
+    public function issueInvoice(AdminContext $context, Request $request): RedirectResponse
     {
         return $this->act($context, $request, function (Order $order): void {
             if (!$order->isPaid()) {
@@ -246,7 +247,7 @@ final class OrderCrudController extends AbstractCrudController
     }
 
     /**
-     * @param AdminContext<Order>    $context
+     * @param AdminContext<Order>   $context
      * @param callable(Order): void $action
      */
     private function act(AdminContext $context, Request $request, callable $action, string $successMessage): RedirectResponse
@@ -262,7 +263,7 @@ final class OrderCrudController extends AbstractCrudController
                     $this->em->flush();
                 });
                 $this->addFlash('success', $successMessage);
-            } catch (\DomainException|\Symfony\Component\Workflow\Exception\LogicException $e) {
+            } catch (\DomainException|LogicException $e) {
                 $this->addFlash('danger', $e->getMessage());
             }
         }

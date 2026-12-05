@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Content\UI\Storefront;
 
 use App\Content\Application\LegalTextProvider;
+use App\Content\Domain\LegalText;
 use App\Content\Domain\LegalTextType;
 use App\Settings\Application\ShopSettingsProvider;
 use App\Shipping\Application\ShippingCalculator;
@@ -63,7 +64,7 @@ final class LegalPageController extends AbstractController
     private function page(Request $request, LegalTextType $type, array $extra = []): Response
     {
         $text = $this->texts->current($type, $request->getLocale());
-        if (null === $text) {
+        if (!$text instanceof LegalText) {
             throw $this->createNotFoundException();
         }
         $settings = $this->settings->get();

@@ -6,6 +6,7 @@ namespace App\Checkout\Application;
 
 use App\Cart\Domain\Cart;
 use App\Content\Application\LegalTextProvider;
+use App\Customer\Domain\Customer;
 use App\Inventory\Application\StockReservations;
 use App\Inventory\Domain\InsufficientStock;
 use App\Order\Application\NumberGenerator;
@@ -17,7 +18,9 @@ use App\Order\Domain\OrderHistoryEntry;
 use App\Order\Domain\OrderItem;
 use App\Payment\Application\PaymentProcessor;
 use App\Payment\Domain\Payment;
+use App\Payment\Domain\PaymentMethod;
 use App\Pricing\Application\CouponService;
+use App\Pricing\Domain\Coupon;
 use App\Settings\Application\ShopSettingsProvider;
 use App\Shipping\Application\ShippingCalculator;
 use Doctrine\ORM\EntityManagerInterface;
@@ -50,7 +53,7 @@ final readonly class PlaceOrder
      */
     public function saveDraft(Cart $cart, CheckoutData $data): void
     {
-        if (null === $cart->getCustomer()) {
+        if (!$cart->getCustomer() instanceof Customer) {
             $cart->setEmail($data->email);
         }
         $cart->setBillingAddress($data->billingAddress->toArray());
@@ -89,7 +92,7 @@ final readonly class PlaceOrder
             $errors[] = 'checkout.error.shipping_method';
         }
         $paymentMethod = $this->payments->method((string) $data->paymentMethod);
-        if (null === $paymentMethod) {
+        if (!$paymentMethod instanceof PaymentMethod) {
             $errors[] = 'checkout.error.payment_method';
         }
         $hasDigital = array_any($totals->lines, static fn (CartLine $l): bool => !$l->requiresShipping());
@@ -100,7 +103,7 @@ final readonly class PlaceOrder
         if (null === $email || '' === $email) {
             $errors[] = 'checkout.error.email';
         }
-        if ([] !== $errors || null === $shipping || null === $paymentMethod || null === $email) {
+        if ([] !== $errors || null === $shipping || !$paymentMethod instanceof PaymentMethod || null === $email) {
             throw new CheckoutException(array_values(array_unique($errors)));
         }
 
@@ -163,7 +166,7 @@ final readonly class PlaceOrder
 
                 if (null !== $totals->couponCode && ($totals->discount->isPositive() || $totals->freeShippingCoupon)) {
                     $coupon = $this->coupons->find($totals->couponCode);
-                    if (null !== $coupon) {
+                    if ($coupon instanceof Coupon) {
                         $this->coupons->redeem($coupon, $order->getId(), $email);
                     }
                 }

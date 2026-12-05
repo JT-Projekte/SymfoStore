@@ -11,6 +11,7 @@ use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -43,7 +44,7 @@ final class PrivacyController extends AbstractController
      * anonymised as long as commercial/tax retention periods require).
      */
     #[Route(path: ['de' => '/konto/datenschutz/loeschen', 'en' => '/en/account/privacy/delete'], name: 'customer_delete_request', methods: ['POST'])]
-    public function requestDeletion(Request $request, EntityManagerInterface $em, ClockInterface $clock): Response
+    public function requestDeletion(Request $request, EntityManagerInterface $em, ClockInterface $clock): RedirectResponse
     {
         if ($this->isCsrfTokenValid('delete_account', $request->request->getString('_token'))) {
             $this->customer()->requestDeletion($clock->now());

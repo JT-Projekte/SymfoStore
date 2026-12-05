@@ -31,6 +31,12 @@ Re-branding: override the Tailwind tokens (`--color-accent-*`, `--font-sans`) fr
 | Domain events (`App\*\Domain\Event\*`) | After the change was flushed, e.g. `CustomerRegistered`, `MediaUploaded`, `StockLow` |
 | `App\Customer\UI\Storefront\AccountNavigationEvent` | Add entries to the customer account menu |
 | `App\Catalog\Application\Search\ProductSearchInterface` | Replace the search backend (alias the interface) |
+| Order events (`App\Order\Domain\Event\*`) | `OrderPlaced`, `OrderPaid`, `OrderShipped`, `OrderPartiallyShipped`, `OrderCompleted`, `OrderCancelled`, `OrderReturned`, `OrderRefunded`, `InvoiceIssued`, `CreditNoteIssued` |
+| Payment events (`App\Payment\Domain\Event\*`) | `PaymentCaptured`, `PaymentFailed` |
+| `App\Payment\Application\Gateway\PaymentGatewayInterface` | Add a payment provider: implement the interface (autoconfigured via the `symfostore.payment_gateway` tag) and create a payment method with its code |
+| `App\Shared\Application\Pdf\PdfRendererInterface` | Replace dompdf (e.g. with Gotenberg) |
+| `App\Customer\Application\CustomerDataExportEvent` | Add sections to the GDPR data export |
+| Workflow events (`workflow.order.*`, `workflow.payment.*`) | Symfony Workflow guard/transition events |
 
 Listeners of domain events must not flush the entity manager; dispatch a Messenger message for
 follow-up work (see ADR 0004). More events are added with every phase and listed here.

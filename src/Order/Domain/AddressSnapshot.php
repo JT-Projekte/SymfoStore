@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Order\Domain;
 
+use Symfony\Component\Intl\Countries;
+
 /**
  * Immutable copy of an address at order time.
  */
@@ -74,7 +76,7 @@ final readonly class AddressSnapshot
             $this->street,
             $this->addition,
             $this->postalCode.' '.$this->city,
-            'DE' === $this->countryCode ? null : \Symfony\Component\Intl\Countries::getName($this->countryCode, 'de'),
+            'DE' === $this->countryCode ? null : Countries::getName($this->countryCode, 'de'),
         ]));
     }
 }

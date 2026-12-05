@@ -6,6 +6,7 @@ namespace App\Order\Infrastructure\EventListener;
 
 use App\Customer\Application\CustomerDataExportEvent;
 use App\Order\Domain\Order;
+use App\Order\Domain\OrderItem;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
@@ -26,7 +27,7 @@ final readonly class OrderDataExportListener
             'total' => $o->getTotal()->jsonSerialize(),
             'billingAddress' => $o->getBillingAddress()->toArray(),
             'shippingAddress' => $o->getShippingAddress()->toArray(),
-            'items' => array_values(array_map(static fn ($i): array => ['sku' => $i->getSku(), 'name' => $i->getName(), 'quantity' => $i->getQuantity(), 'total' => $i->getTotal()->jsonSerialize()], $o->getItems()->toArray())),
+            'items' => array_values(array_map(static fn (OrderItem $i): array => ['sku' => $i->getSku(), 'name' => $i->getName(), 'quantity' => $i->getQuantity(), 'total' => $i->getTotal()->jsonSerialize()], $o->getItems()->toArray())),
             'acceptedLegalTexts' => $o->getAcceptedLegalTexts(),
         ], $orders);
     }

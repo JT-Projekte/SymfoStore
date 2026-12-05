@@ -255,7 +255,7 @@ class ProductVariant implements Timestampable, \Stringable
 
     public function hasBasePrice(): bool
     {
-        return null !== $this->baseUnit && null !== $this->contentMilli && $this->contentMilli > 0;
+        return $this->baseUnit instanceof BaseUnit && null !== $this->contentMilli && $this->contentMilli > 0;
     }
 
     public function getDisplayImage(): ?Media

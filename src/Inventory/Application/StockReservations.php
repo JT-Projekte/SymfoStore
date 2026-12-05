@@ -34,7 +34,7 @@ final readonly class StockReservations
         ksort($quantities); // stable lock order prevents deadlocks
         foreach ($quantities as $variantId => $quantity) {
             $item = $this->lockedStockItem(Uuid::fromString($variantId));
-            if (null === $item) {
+            if (!$item instanceof StockItem) {
                 throw new InsufficientStock($variantId, $quantity, 0);
             }
             $item->reserve($quantity);
@@ -75,7 +75,7 @@ final readonly class StockReservations
     public function restock(Uuid $variantId, int $quantity): void
     {
         $item = $this->lockedStockItem($variantId);
-        if (null !== $item && $item->isTracked() && $quantity > 0) {
+        if ($item instanceof StockItem && $item->isTracked() && $quantity > 0) {
             $item->restock($quantity);
         }
     }

@@ -6,6 +6,7 @@ namespace App\Order\Application;
 
 use App\Order\Domain\Order;
 use App\Payment\Application\PaymentProcessor;
+use App\Payment\Domain\Payment;
 use App\Settings\Application\ShopSettingsProvider;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
@@ -48,7 +49,7 @@ final readonly class CancelUnpaidOrders
         $cancelled = [];
         foreach ($orders as $order) {
             $payment = $this->payments->latestPayment($order);
-            if (null !== $payment) {
+            if ($payment instanceof Payment) {
                 $this->em->wrapInTransaction(fn (): bool => $this->payments->fail($payment, 'unpaid_after_'.$days.'_days'));
                 $cancelled[] = $order->getNumber();
             }

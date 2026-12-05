@@ -18,6 +18,7 @@ use App\Shipping\Domain\Carrier;
 use App\Shipping\Domain\Shipment;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Target;
+use Symfony\Component\Workflow\Transition;
 use Symfony\Component\Workflow\WorkflowInterface;
 
 /**
@@ -45,7 +46,7 @@ final readonly class OrderWorkflow
 
     public function canShip(Order $order): bool
     {
-        return \in_array($order->getState(), ['processing'], true) && !$order->isFullyShipped();
+        return 'processing' === $order->getState() && !$order->isFullyShipped();
     }
 
     /**
@@ -165,6 +166,6 @@ final readonly class OrderWorkflow
      */
     public function enabledTransitions(Order $order): array
     {
-        return array_values(array_map(static fn ($t): string => $t->getName(), $this->orderStateMachine->getEnabledTransitions($order)));
+        return array_values(array_map(static fn (Transition $t): string => $t->getName(), $this->orderStateMachine->getEnabledTransitions($order)));
     }
 }

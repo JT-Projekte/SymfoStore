@@ -28,8 +28,8 @@ use Symfony\Component\Uid\Uuid;
 #[ORM\Index(name: 'idx_order_email', columns: ['email'])]
 class Order implements Timestampable, RecordsDomainEvents
 {
-    use TimestampableTrait;
     use RecordsDomainEventsTrait;
+    use TimestampableTrait;
 
     #[ORM\Id]
     #[ORM\Column(type: 'uuid', unique: true)]
@@ -111,14 +111,14 @@ class Order implements Timestampable, RecordsDomainEvents
 
     /** @var list<string> e.g. ["terms:de:3", "withdrawal:de:1", "privacy:de:2"] */
     #[ORM\Column(type: 'json')]
-    private array $acceptedLegalTexts = [];
+    private array $acceptedLegalTexts;
 
     /** Consent to start digital delivery before the withdrawal period ends (§ 356 (5) BGB). */
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $digitalContentConsentAt = null;
 
     #[ORM\Column]
-    private bool $smallBusiness = false;
+    private bool $smallBusiness;
 
     #[ORM\Column(type: 'datetime_immutable')]
     private \DateTimeImmutable $placedAt;

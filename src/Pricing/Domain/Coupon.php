@@ -193,8 +193,8 @@ class Coupon implements Timestampable, \Stringable
     {
         return match (true) {
             !$this->active => 'coupon.invalid',
-            null !== $this->validFrom && $now < $this->validFrom => 'coupon.not_yet_valid',
-            null !== $this->validUntil && $now > $this->validUntil => 'coupon.expired',
+            $this->validFrom instanceof \DateTimeImmutable && $now < $this->validFrom => 'coupon.not_yet_valid',
+            $this->validUntil instanceof \DateTimeImmutable && $now > $this->validUntil => 'coupon.expired',
             null !== $this->usageLimit && $this->usedCount >= $this->usageLimit => 'coupon.exhausted',
             null !== $this->minOrderValue && $subtotal->amount() < $this->minOrderValue => 'coupon.min_order_value',
             default => null,

@@ -4,16 +4,23 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional;
 
+use App\Customer\Domain\Customer;
 use App\Inventory\Domain\StockItem;
 use App\Order\Domain\Invoice;
+use App\Order\Domain\OrderHistoryEntry;
+use App\Payment\Domain\Payment;
 use App\Payment\Domain\PaymentWebhookEvent;
 use App\Payment\Infrastructure\Gateway\TestGateway;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Field\ChoiceFormField;
 use Symfony\Component\Mailer\Messenger\SendEmailMessage;
+use Symfony\Component\Mime\Email;
 
 final class CheckoutTest extends WebTestCase
 {
-    use ShopTestTrait;
+    use AdminTestTrait;
+
+    use CheckoutHelperTrait;
 
     public function testCartAddUpdateAndCoupon(): void
     {
@@ -67,7 +74,16 @@ final class CheckoutTest extends WebTestCase
 
         $this->addToCart($client, 'MUG-CLASSIC', 2);
         $location = $this->checkout($client, 'prepayment');
-        self::assertMatchesRegularExpression('#^/bestellung/[a-f0-9]{48}$#', $location);
+        self::assertMatchesRegularExpression('#/bestellung/[a-f0-9]{48}$#', $location);
+
+        // Confirmation mail (rendered in the worker) carries withdrawal policy + model form.
+        // The in-memory queue is reset on the next request, so it is processed right away.
+        $messages = $this->consumeAsync();
+        $mails = array_values(array_filter($messages, static fn (object $m): bool => $m instanceof SendEmailMessage));
+        self::assertCount(1, $mails);
+        $mail = $mails[0]->getMessage();
+        self::assertInstanceOf(Email::class, $mail);
+        self::assertGreaterThanOrEqual(2, \count($mail->getAttachments()));
 
         $order = $this->lastOrder();
         self::assertSame('new', $order->getState());
@@ -82,20 +98,14 @@ final class CheckoutTest extends WebTestCase
         self::assertSelectorTextContains('main', 'Vielen Dank');
         self::assertSelectorTextContains('main', 'DE89370400440532013000');
 
-        // Confirmation mail with withdrawal policy + form attached
-        $messages = $this->consumeAsync();
-        $mails = array_values(array_filter($messages, static fn (object $m): bool => $m instanceof SendEmailMessage));
-        self::assertCount(1, $mails);
-        self::assertGreaterThanOrEqual(2, \count($mails[0]->getMessage()->getAttachments()));
-
         // Admin confirms the bank transfer → paid → processing, invoice issued async
         $this->loginAdmin($client);
         $crawler = $client->request('GET', '/admin/order/'.$order->getId());
         self::assertResponseIsSuccessful();
         $client->submit($crawler->filter('form[action$="/confirm-payment"]')->form());
+        $this->consumeAsync();
         $client->followRedirect();
         self::assertSelectorTextContains('body', 'bestätigt');
-        $this->consumeAsync();
 
         $order = $this->lastOrder();
         self::assertSame('processing', $order->getState());
@@ -106,7 +116,9 @@ final class CheckoutTest extends WebTestCase
 
         // Partial shipment, then the rest
         $crawler = $client->request('GET', '/admin/order/'.$order->getId());
-        $itemId = $order->getItems()->first()->getId()->toRfc4122();
+        $firstItem = $order->getItems()->first();
+        self::assertNotFalse($firstItem);
+        $itemId = $firstItem->getId()->toRfc4122();
         $client->submit($crawler->filter('form[action$="/ship"]')->form(['quantities['.$itemId.']' => '1', 'tracking' => '00340434000001']));
         $crawler = $client->followRedirect();
         self::assertSame('partially_shipped', $this->lastOrder()->getShippingState());
@@ -139,7 +151,7 @@ final class CheckoutTest extends WebTestCase
 
         /** @var TestGateway $gateway */
         $gateway = self::getContainer()->get(TestGateway::class);
-        $payment = $this->em()->getRepository(\App\Payment\Domain\Payment::class)->findOneBy(['order' => $order]);
+        $payment = $this->em()->getRepository(Payment::class)->findOneBy(['order' => $order]);
         self::assertNotNull($payment);
         $payload = json_encode(['id' => 'evt_once', 'type' => 'payment.succeeded', 'payment' => $payment->getId()->toRfc4122()], \JSON_THROW_ON_ERROR);
 
@@ -158,7 +170,7 @@ final class CheckoutTest extends WebTestCase
         self::assertSame('paid', $order->getPaymentState());
         self::assertSame('processing', $order->getState());
         self::assertCount(1, $this->em()->getRepository(PaymentWebhookEvent::class)->findBy(['externalEventId' => 'evt_once']));
-        $captures = array_filter($order->getHistory()->toArray(), static fn ($e): bool => 'history.payment_captured' === $e->getMessage());
+        $captures = array_filter($order->getHistory()->toArray(), static fn (OrderHistoryEntry $e): bool => 'history.payment_captured' === $e->getMessage());
         self::assertCount(1, $captures);
     }
 
@@ -175,7 +187,7 @@ final class CheckoutTest extends WebTestCase
         self::assertSame($before - 3, $stock());
 
         $crawler = $client->request('GET', $location);
-        $client->submit($crawler->filter('main form')->form(), ['result' => 'failure'], ['HTTP_ORIGIN' => 'http://localhost']);
+        $client->submit($crawler->filter('button[value="failure"]')->form(), [], ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseRedirects();
 
         $order = $this->lastOrder();
@@ -188,7 +200,7 @@ final class CheckoutTest extends WebTestCase
     {
         $client = self::createClient();
         $client->disableReboot();
-        $client->loginUser($this->em()->getRepository(\App\Customer\Domain\Customer::class)->findOneBy(['email' => 'kunde@example.com']) ?? throw new \LogicException(), 'main');
+        $client->loginUser($this->em()->getRepository(Customer::class)->findOneBy(['email' => 'kunde@example.com']) ?? throw new \LogicException(), 'main');
 
         $this->addToCart($client, 'EB-SHOP');
         $client->request('GET', '/kasse');
@@ -199,7 +211,9 @@ final class CheckoutTest extends WebTestCase
         $crawler = $client->request('GET', '/kasse');
         $form = $crawler->filter('form[name="checkout"]')->form();
         $form['checkout[paymentMethod]'] = 'test';
-        $form['checkout[acceptTerms]']->tick();
+        $terms = $form->get('checkout[acceptTerms]');
+        self::assertInstanceOf(ChoiceFormField::class, $terms);
+        $terms->tick();
         $client->submit($form, [], ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseRedirects('/kasse');
 
@@ -208,7 +222,7 @@ final class CheckoutTest extends WebTestCase
         self::assertNotNull($order->getDigitalContentConsentAt());
 
         $crawler = $client->request('GET', $location);
-        $client->submit($crawler->filter('main form')->form(), ['result' => 'success'], ['HTTP_ORIGIN' => 'http://localhost']);
+        $client->submit($crawler->filter('button[value="success"]')->form(), [], ['HTTP_ORIGIN' => 'http://localhost']);
         $order = $this->lastOrder();
         self::assertSame('completed', $order->getState(), 'digital-only orders complete on payment');
         self::assertSame('delivered', $order->getShippingState());
@@ -232,6 +246,4 @@ final class CheckoutTest extends WebTestCase
         self::assertResponseStatusCodeSame(422);
         self::assertSelectorExists('[aria-invalid="true"]');
     }
-
-    use AdminTestTrait;
 }

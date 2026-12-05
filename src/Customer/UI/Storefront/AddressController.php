@@ -9,6 +9,7 @@ use App\Customer\Domain\Customer;
 use App\Customer\UI\Storefront\Form\AddressType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -54,7 +55,7 @@ final class AddressController extends AbstractController
     }
 
     #[Route(path: ['de' => '/konto/adressen/{id}/loeschen', 'en' => '/en/account/addresses/{id}/delete'], name: 'customer_address_delete', methods: ['POST'])]
-    public function delete(Request $request, string $id): Response
+    public function delete(Request $request, string $id): RedirectResponse
     {
         if ($this->isCsrfTokenValid('delete_address', $request->request->getString('_token'))) {
             $this->customer()->removeAddress($this->ownAddress($id));

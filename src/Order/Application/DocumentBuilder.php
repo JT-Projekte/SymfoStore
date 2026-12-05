@@ -77,6 +77,7 @@ final readonly class DocumentBuilder
                 $taxTotal = $taxTotal->plus($tax);
             }
         }
+
         return $this->base($order, $number, $issuedAt) + [
             'reason' => $reason,
             'invoiceNumber' => $invoiceNumber,
