@@ -50,6 +50,31 @@ doctrine:
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Inventory/Domain'
                 prefix: 'App\Inventory\Domain'
+            Cart:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Cart/Domain'
+                prefix: 'App\Cart\Domain'
+            Content:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Content/Domain'
+                prefix: 'App\Content\Domain'
+            Order:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Order/Domain'
+                prefix: 'App\Order\Domain'
+            Payment:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Payment/Domain'
+                prefix: 'App\Payment\Domain'
+            Shipping:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Shipping/Domain'
+                prefix: 'App\Shipping\Domain'
         filters:
             soft_delete:
                 class: App\Shared\Infrastructure\Doctrine\SoftDeleteFilter

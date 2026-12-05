@@ -76,4 +76,4 @@ assets: ## Build Tailwind CSS
 	$(CONSOLE) tailwind:build
 
 worker: ## Consume async messages (mails, image variants, …)
-	$(CONSOLE) messenger:consume async -vv
+	$(CONSOLE) messenger:consume async scheduler_shop -vv

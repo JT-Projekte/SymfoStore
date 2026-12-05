@@ -1,0 +1,18 @@
+{% extends 'storefront/customer/account/_layout.html.twig' %}
+{% block title %}{{ 'account.addresses'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ (is_new ? 'address.add' : 'address.edit')|trans }}{% endblock %}
+{% block content %}
+    {% form_theme form 'form/storefront_theme.html.twig' %}
+    {{ form_start(form, {attr: {class: 'card max-w-xl p-6'}}) }}
+        <div class="grid gap-x-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">{{ form_row(form.company) }}</div>
+            {{ form_row(form.firstName) }}{{ form_row(form.lastName) }}
+            <div class="sm:col-span-2">{{ form_row(form.street) }}</div>
+            <div class="sm:col-span-2">{{ form_row(form.addition) }}</div>
+            {{ form_row(form.postalCode) }}{{ form_row(form.city) }}
+            {{ form_row(form.countryCode) }}{{ form_row(form.phone) }}
+        </div>
+        {{ form_row(form.defaultBilling) }}{{ form_row(form.defaultShipping) }}
+        <button type="submit" class="btn-primary">{{ 'action.save'|trans }}</button>
+    {{ form_end(form) }}
+{% endblock %}

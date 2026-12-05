@@ -46,7 +46,13 @@ final class ShopSettingsType extends AbstractType
             ->add('mailSenderName', TextType::class, ['label' => 'admin.settings.mail_sender_name'])
             ->add('mailSenderAddress', EmailType::class, ['label' => 'admin.settings.mail_sender_address'])
             ->add('lucidNumber', TextType::class, ['label' => 'admin.settings.lucid_number', 'help' => 'admin.settings.lucid_number_help'] + $optional)
-            ->add('productsPerPage', IntegerType::class, ['label' => 'admin.settings.products_per_page']);
+            ->add('productsPerPage', IntegerType::class, ['label' => 'admin.settings.products_per_page'])
+            ->add('minimumOrderValue', IntegerType::class, ['label' => 'admin.settings.minimum_order_value', 'help' => 'admin.help.minor_units'] + $optional)
+            ->add('unpaidOrderCancelDays', IntegerType::class, ['label' => 'admin.settings.unpaid_order_cancel_days'])
+            ->add('bankAccountHolder', TextType::class, ['label' => 'admin.settings.bank_account_holder'] + $optional)
+            ->add('iban', TextType::class, ['label' => 'admin.settings.iban'] + $optional)
+            ->add('bic', TextType::class, ['label' => 'admin.settings.bic'] + $optional)
+            ->add('bankName', TextType::class, ['label' => 'admin.settings.bank_name'] + $optional);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -1,0 +1,9 @@
+{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}
+
+{{ 'email.order.shipped.text'|trans({number: order.number}, 'messages', locale) }}
+{% if shipment is defined and shipment and shipment.trackingUrl %}
+
+{{ shipment.trackingUrl }}
+{% endif %}
+
+{{ orderUrl }}

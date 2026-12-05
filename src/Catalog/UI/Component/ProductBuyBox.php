@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Catalog\UI\Component;
 
+use App\Catalog\Domain\BaseUnit;
 use App\Catalog\Domain\Product;
 use App\Catalog\Domain\ProductVariant;
 use App\Catalog\Domain\PropertyValue;
 use App\Inventory\Application\StockQuery;
+use App\Pricing\Application\BasePrice;
+use App\Pricing\Application\LowestPriceQuery;
 use App\Pricing\Application\PriceQuery;
 use App\Shared\Domain\Money;
 use Doctrine\ORM\EntityManagerInterface;
@@ -46,6 +49,7 @@ final class ProductBuyBox
         private readonly PriceQuery $priceQuery,
         private readonly StockQuery $stockQuery,
         private readonly RequestStack $requestStack,
+        private readonly LowestPriceQuery $lowestPrices,
     ) {
     }
 
@@ -159,6 +163,34 @@ final class ProductBuyBox
         $variant = $this->getSelectedVariant();
 
         return $variant instanceof ProductVariant ? $this->prices()[$variant->getId()->toRfc4122()] ?? null : (null);
+    }
+
+    /**
+     * Base price per kg / l / m / m² (PAngV) of the selected variant.
+     */
+    public function getBasePrice(): ?BasePrice
+    {
+        $variant = $this->getSelectedVariant();
+        $price = $this->getPrice();
+        if (!$variant instanceof ProductVariant || null === $price || !$variant->hasBasePrice() || !$variant->getBaseUnit() instanceof BaseUnit || null === $variant->getContentMilli()) {
+            return null;
+        }
+
+        return BasePrice::calculate($price['amount'], $variant->getBaseUnit(), $variant->getContentMilli());
+    }
+
+    /**
+     * Lowest price of the last 30 days – shown whenever a compare-at price is displayed (§ 11 PAngV).
+     */
+    public function getLowestPrice(): ?Money
+    {
+        $variant = $this->getSelectedVariant();
+        $price = $this->getPrice();
+        if (!$variant instanceof ProductVariant || null === $price || !$price['compareAt'] instanceof Money) {
+            return null;
+        }
+
+        return $this->lowestPrices->lowestPrice($variant->getId(), $price['amount']->currency());
     }
 
     /**

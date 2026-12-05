@@ -71,6 +71,8 @@ final class AdminTest extends WebTestCase
             '/admin/category', '/admin/category/new', '/admin/property', '/admin/property/new', '/admin/manufacturer', '/admin/media',
             '/admin/media/upload', '/admin/customer', '/admin/customer-group', '/admin/tax-class', '/admin/tax-class/'.$taxClass->getId().'/edit',
             '/admin/admin-user', '/admin/admin-user/new', '/admin/settings',
+            '/admin/order', '/admin/coupon', '/admin/coupon/new', '/admin/shipping-method', '/admin/shipping-method/new', '/admin/shipping-zone',
+            '/admin/payment-method', '/admin/legal-text', '/admin/legal-text/new-version', '/admin/product-file', '/admin/product-file/upload',
         ] as $url) {
             $client->request('GET', $url);
             self::assertResponseIsSuccessful($url);

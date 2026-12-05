@@ -1,0 +1,10 @@
+{% if payment and payment.gateway == 'prepayment' and shop.iban %}
+    <p style="background:#f4f5f7;border-radius:8px;padding:12px 16px;">
+        <strong>{{ 'order.bank_details'|trans({}, 'messages', locale) }}</strong><br>
+        {{ 'order.account_holder'|trans({}, 'messages', locale) }}: {{ shop.bankAccountHolder ?? shop.companyName }}<br>
+        IBAN: {{ shop.iban }}<br>{% if shop.bic %}BIC: {{ shop.bic }}<br>{% endif %}{% if shop.bankName %}{{ shop.bankName }}<br>{% endif %}
+        {{ 'order.amount'|trans({}, 'messages', locale) }}: {{ order.total.format(locale == 'en' ? 'en_IE' : 'de_DE') }}<br>
+        {{ 'order.reference'|trans({}, 'messages', locale) }}: {{ order.number }}
+    </p>
+    <p style="font-size:13px;color:#6b7280;">{{ 'order.prepayment_deadline'|trans({days: shop.unpaidOrderCancelDays}, 'messages', locale) }}</p>
+{% endif %}

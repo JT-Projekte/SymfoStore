@@ -1,0 +1,10 @@
+{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}
+
+{{ 'email.order.confirmation.text'|trans({number: order.number, date: order.placedAt|format_datetime('medium', 'short', locale: locale)}, 'messages', locale) }}
+
+{% for item in order.items %}{{ item.quantity }} × {{ item.name }} – {{ item.total.format(locale == 'en' ? 'en_IE' : 'de_DE') }}
+{% endfor %}
+{{ 'cart.shipping'|trans({}, 'messages', locale) }}: {{ order.shippingTotal.format(locale == 'en' ? 'en_IE' : 'de_DE') }}
+{{ 'cart.total'|trans({}, 'messages', locale) }}: {{ order.total.format(locale == 'en' ? 'en_IE' : 'de_DE') }}
+
+{{ orderUrl }}

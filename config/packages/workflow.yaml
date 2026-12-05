@@ -1,2 +1,44 @@
+# Order, payment and shipping state machines (see docs/decisions/0009-order-workflows.md).
+# All transitions are applied through App\Order\Application\OrderWorkflow and
+# App\Payment\Application\PaymentProcessor, which also record domain events and the order history.
 framework:
-    workflows: null
+    workflows:
+        order:
+            type: state_machine
+            audit_trail: { enabled: true }
+            marking_store: { type: method, property: state }
+            supports: [App\Order\Domain\Order]
+            initial_marking: new
+            places: [new, paid, processing, shipped, completed, cancelled, returned]
+            transitions:
+                pay: { from: new, to: paid }
+                process: { from: paid, to: processing }
+                ship: { from: processing, to: shipped }
+                complete: { from: shipped, to: completed }
+                cancel: { from: [new, paid, processing], to: cancelled }
+                return: { from: [shipped, completed], to: returned }
+
+        order_shipping:
+            type: state_machine
+            marking_store: { type: method, property: shippingState }
+            supports: [App\Order\Domain\Order]
+            initial_marking: pending
+            places: [pending, partially_shipped, shipped, delivered]
+            transitions:
+                ship_partially: { from: [pending, partially_shipped], to: partially_shipped }
+                ship: { from: [pending, partially_shipped], to: shipped }
+                deliver: { from: shipped, to: delivered }
+
+        payment:
+            type: state_machine
+            audit_trail: { enabled: true }
+            marking_store: { type: method, property: state }
+            supports: [App\Payment\Domain\Payment]
+            initial_marking: open
+            places: [open, authorized, paid, partially_refunded, refunded, failed]
+            transitions:
+                authorize: { from: open, to: authorized }
+                capture: { from: [open, authorized], to: paid }
+                fail: { from: [open, authorized], to: failed }
+                refund_partially: { from: [paid, partially_refunded], to: partially_refunded }
+                refund: { from: [paid, partially_refunded], to: refunded }

@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+{% set locale = app.request.locale %}
+{% block title %}{{ 'order.confirmation_title'|trans({number: order.number}) }} | {{ settings.shopName }}{% endblock %}
+{% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% if awaiting_webhook %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+
+{% block body %}
+<div class="container-shop max-w-3xl py-10">
+    {% if order.cancelled %}
+        <h1 class="text-2xl font-bold">{{ 'order.cancelled_title'|trans({number: order.number}) }}</h1>
+    {% else %}
+        <h1 class="text-2xl font-bold">{{ 'order.thank_you'|trans }}</h1>
+        <p class="mt-2 text-muted">{{ 'order.confirmation_text'|trans({number: order.number, email: order.email}) }}</p>
+    {% endif %}
+
+    <div class="mt-6 rounded-xl border border-line p-5" role="status" aria-live="polite">
+        <p><strong>{{ 'order.status'|trans }}:</strong> {{ order.stateEnum.label|trans }} · {{ order.paymentStateEnum.label|trans }}</p>
+        {% if awaiting_webhook %}
+            <p class="mt-2 text-sm text-muted">{{ 'order.awaiting_payment_confirmation'|trans }}</p>
+        {% elseif payment and payment.state == 'open' and payment.gateway != 'prepayment' and not order.cancelled %}
+            <form method="post" action="{{ path('payment_retry', {token: order.accessToken}) }}" class="mt-3">
+                <input type="hidden" name="_token" value="{{ csrf_token('payment_retry') }}">
+                <button type="submit" class="btn-primary">{{ 'payment.retry'|trans }}</button>
+            </form>
+        {% endif %}
+        {% if payment and payment.gateway == 'prepayment' and payment.state == 'open' and not order.cancelled %}
+            <div class="mt-4 rounded-lg bg-surface p-4 text-sm">
+                <p class="font-semibold">{{ 'order.bank_details'|trans }}</p>
+                {% if settings.iban %}
+                    <dl class="mt-2 grid grid-cols-[9rem_1fr] gap-1">
+                        <dt>{{ 'order.account_holder'|trans }}</dt><dd>{{ settings.bankAccountHolder ?? settings.companyName }}</dd>
+                        <dt>IBAN</dt><dd class="font-mono">{{ settings.iban }}</dd>
+                        {% if settings.bic %}<dt>BIC</dt><dd class="font-mono">{{ settings.bic }}</dd>{% endif %}
+                        <dt>{{ 'order.amount'|trans }}</dt><dd>{{ order.total|money }}</dd>
+                        <dt>{{ 'order.reference'|trans }}</dt><dd class="font-mono">{{ order.number }}</dd>
+                    </dl>
+                {% else %}
+                    <p>{{ 'order.bank_details_by_mail'|trans }}</p>
+                {% endif %}
+                <p class="mt-2 text-muted">{{ 'order.prepayment_deadline'|trans({days: settings.unpaidOrderCancelDays}) }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <section class="mt-8" aria-labelledby="order-summary">
+        <h2 id="order-summary" class="text-lg font-semibold">{{ 'order.summary'|trans }}</h2>
+        <ul class="mt-3 divide-y divide-line rounded-xl border border-line text-sm">
+            {% for item in order.items %}
+                <li class="flex justify-between gap-4 p-3"><span>{{ item.quantity }} × {{ item.name }}</span><span>{{ item.total|money }}</span></li>
+            {% endfor %}
+        </ul>
+        <dl class="mt-3 space-y-1 text-sm">
+            {% if order.discountTotal.positive %}<div class="flex justify-between"><dt>{{ 'cart.discount'|trans }}</dt><dd>−{{ order.discountTotal|money }}</dd></div>{% endif %}
+            <div class="flex justify-between"><dt>{{ 'cart.shipping'|trans }} ({{ order.shippingMethodName }})</dt><dd>{{ order.shippingTotal|money }}</dd></div>
+            <div class="flex justify-between text-base font-bold"><dt>{{ 'cart.total'|trans }}</dt><dd>{{ order.total|money }}</dd></div>
+        </dl>
+        <div class="mt-6 grid gap-6 text-sm sm:grid-cols-2">
+            <div><h3 class="font-semibold">{{ 'order.billing_address'|trans }}</h3><p class="mt-1">{{ order.billingAddress.lines|join('<br>')|raw }}</p></div>
+            {% if order.requiresShipping %}<div><h3 class="font-semibold">{{ 'order.shipping_address'|trans }}</h3><p class="mt-1">{{ order.shippingAddress.lines|join('<br>')|raw }}</p></div>{% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

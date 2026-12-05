@@ -1,0 +1,106 @@
+{# Invoice / credit note PDF. All data comes from the immutable document snapshot `doc`. #}
+{% set l = doc.locale %}
+{% set cur = doc.currency %}
+{% macro money(minor, currency, locale) %}{{ (minor / 100)|format_currency(currency, locale: locale == 'en' ? 'en_IE' : 'de_DE') }}{% endmacro %}
+{% import _self as m %}
+<!DOCTYPE html>
+<html lang="{{ l }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ doc.number }}</title>
+    {{ include('pdf/_styles.html.twig') }}
+</head>
+<body>
+<div class="footer">
+    <table><tr>
+        <td>{{ doc.seller.name }}<br>{{ doc.seller.street }}<br>{{ doc.seller.postalCode }} {{ doc.seller.city }}</td>
+        <td>
+            {% if doc.seller.managingDirector %}{{ 'pdf.managing_director'|trans({}, 'messages', l) }}: {{ doc.seller.managingDirector }}<br>{% endif %}
+            {% if doc.seller.registerNumber %}{{ doc.seller.registerCourt }} {{ doc.seller.registerNumber }}<br>{% endif %}
+            {% if doc.seller.vatId %}{{ 'pdf.vat_id'|trans({}, 'messages', l) }}: {{ doc.seller.vatId }}<br>{% endif %}
+            {% if doc.seller.taxNumber %}{{ 'pdf.tax_number'|trans({}, 'messages', l) }}: {{ doc.seller.taxNumber }}{% endif %}
+        </td>
+        <td>
+            {% if doc.seller.bank.iban is defined %}{{ doc.seller.bank.name|default('') }}<br>IBAN {{ doc.seller.bank.iban }}<br>{% if doc.seller.bank.bic is defined %}BIC {{ doc.seller.bank.bic }}{% endif %}{% endif %}
+        </td>
+    </tr></table>
+</div>
+
+<table>
+    <tr>
+        <td style="width: 60%; vertical-align: top;">
+            <div class="sender">{{ doc.seller.name }} · {{ doc.seller.street }} · {{ doc.seller.postalCode }} {{ doc.seller.city }}</div><br>
+            {% if doc.buyer.company %}{{ doc.buyer.company }}<br>{% endif %}
+            {{ doc.buyer.firstName }} {{ doc.buyer.lastName }}<br>
+            {{ doc.buyer.street }}<br>
+            {% if doc.buyer.addition %}{{ doc.buyer.addition }}<br>{% endif %}
+            {{ doc.buyer.postalCode }} {{ doc.buyer.city }}<br>
+            {% if doc.buyer.countryCode != 'DE' %}{{ doc.buyer.countryCode|country_name(l) }}{% endif %}
+        </td>
+        <td style="vertical-align: top;">
+            <strong>{{ doc.seller.name }}</strong><br>
+            {{ doc.seller.email }}<br>{% if doc.seller.phone %}{{ doc.seller.phone }}<br>{% endif %}<br>
+            <table>
+                <tr><td class="muted">{{ (type == 'invoice' ? 'pdf.invoice_number' : 'pdf.credit_note_number')|trans({}, 'messages', l) }}</td><td class="num">{{ doc.number }}</td></tr>
+                <tr><td class="muted">{{ 'pdf.date'|trans({}, 'messages', l) }}</td><td class="num">{{ doc.issuedAt|date('d.m.Y') }}</td></tr>
+                <tr><td class="muted">{{ 'pdf.order_number'|trans({}, 'messages', l) }}</td><td class="num">{{ doc.orderNumber }}</td></tr>
+                <tr><td class="muted">{{ 'pdf.order_date'|trans({}, 'messages', l) }}</td><td class="num">{{ doc.orderDate|date('d.m.Y') }}</td></tr>
+                {% if type == 'invoice' %}<tr><td class="muted">{{ 'pdf.delivery_date'|trans({}, 'messages', l) }}</td><td class="num">{{ doc.deliveryDate|date('d.m.Y') }}</td></tr>{% endif %}
+            </table>
+        </td>
+    </tr>
+</table>
+
+<h1 style="margin-top: 10mm;">{{ (type == 'invoice' ? 'pdf.invoice' : 'pdf.credit_note')|trans({}, 'messages', l) }} {{ doc.number }}</h1>
+
+{% if type == 'invoice' %}
+    <table class="items">
+        <thead><tr>
+            <th>{{ 'pdf.pos'|trans({}, 'messages', l) }}</th><th>{{ 'pdf.item'|trans({}, 'messages', l) }}</th><th class="num">{{ 'pdf.quantity'|trans({}, 'messages', l) }}</th>
+            {% if not doc.smallBusiness %}<th class="num">{{ 'pdf.vat'|trans({}, 'messages', l) }}</th>{% endif %}
+            <th class="num">{{ 'pdf.unit_price'|trans({}, 'messages', l) }}</th><th class="num">{{ 'pdf.total'|trans({}, 'messages', l) }}</th>
+        </tr></thead>
+        <tbody>
+        {% for line in doc.lines %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ line.name }}<br><span class="muted">{{ 'pdf.sku'|trans({}, 'messages', l) }} {{ line.sku }}</span></td>
+                <td class="num">{{ line.quantity }}</td>
+                {% if not doc.smallBusiness %}<td class="num">{{ (line.taxRate / 100)|format_number({max_fraction_digit: 2}) }} %</td>{% endif %}
+                <td class="num">{{ m.money(line.unitPrice, cur, l) }}</td>
+                <td class="num">{{ m.money(line.total, cur, l) }}</td>
+            </tr>
+        {% endfor %}
+        {% if doc.discount > 0 %}
+            <tr><td></td><td>{{ 'pdf.discount'|trans({}, 'messages', l) }}{% if doc.couponCode %} ({{ doc.couponCode }}){% endif %}</td><td></td>{% if not doc.smallBusiness %}<td></td>{% endif %}<td></td><td class="num">−{{ m.money(doc.discount, cur, l) }}</td></tr>
+        {% endif %}
+        <tr><td></td><td>{{ 'pdf.shipping'|trans({}, 'messages', l) }}: {{ doc.shippingMethod }}</td><td></td>{% if not doc.smallBusiness %}<td></td>{% endif %}<td></td><td class="num">{{ m.money(doc.shipping, cur, l) }}</td></tr>
+        </tbody>
+    </table>
+{% else %}
+    <p>{{ 'pdf.credit_note_text'|trans({invoice: doc.invoiceNumber ?? '–', order: doc.orderNumber}, 'messages', l) }}</p>
+    <p><strong>{{ 'pdf.reason'|trans({}, 'messages', l) }}:</strong> {{ doc.reason }}</p>
+{% endif %}
+
+<table class="totals" style="width: 55%; margin-left: 45%; margin-top: 5mm;">
+    {% if not doc.smallBusiness %}
+        <tr><td>{{ 'pdf.net_total'|trans({}, 'messages', l) }}</td><td class="num">{{ m.money(doc.net, cur, l) }}</td></tr>
+        {% for tax in doc.taxes %}
+            <tr><td>{{ 'pdf.vat_amount'|trans({rate: (tax.rate / 100)|format_number({max_fraction_digit: 2}), net: m.money(tax.net, cur, l)|trim}, 'messages', l) }}</td><td class="num">{{ m.money(tax.tax, cur, l) }}</td></tr>
+        {% endfor %}
+    {% endif %}
+    <tr class="grand"><td>{{ (type == 'invoice' ? 'pdf.grand_total' : 'pdf.credit_total')|trans({}, 'messages', l) }}</td><td class="num">{{ m.money(doc.total, cur, l) }}</td></tr>
+</table>
+
+{% if doc.smallBusiness %}
+    <p style="margin-top: 6mm;">{{ 'pdf.small_business_note'|trans({}, 'messages', l) }}</p>
+{% endif %}
+{% if type == 'invoice' %}
+    <p style="margin-top: 6mm;">
+        {{ 'pdf.payment_method'|trans({method: doc.paymentMethod}, 'messages', l) }}
+        {% if doc.paid %}{{ 'pdf.paid'|trans({}, 'messages', l) }}{% endif %}
+    </p>
+{% endif %}
+<p class="muted" style="margin-top: 6mm;">{{ 'pdf.thank_you'|trans({}, 'messages', l) }}</p>
+</body>
+</html>

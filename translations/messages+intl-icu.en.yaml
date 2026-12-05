@@ -1,379 +1,754 @@
 a11y:
     skip_to_content: 'Skip to content'
-
-action:
-    save: 'Save'
-    cancel: 'Cancel'
-    back: 'Back'
-
-flash:
-    too_many_requests: 'Too many attempts. Please wait a moment and try again.'
-
-nav:
-    home: 'Home'
-    account: 'My account'
-    login: 'Sign in'
-    logout: 'Sign out'
-    service: 'Service navigation'
-    categories: 'Categories'
-    language: 'Language'
-    breadcrumb: 'Breadcrumb'
-    cart: 'Cart'
-
-footer:
-    legal: 'Legal'
-    service: 'Service'
-    prices: 'Prices'
-    lucid: 'Packaging register LUCID: {number}'
-
-search:
-    label: 'Search'
-    placeholder: 'Search products …'
-    submit: 'Search'
-    title_term: 'Search results for “{term}”'
-    no_results: 'No products found for “{term}”.'
-
-home:
-    title: 'Online shop'
-    meta_description: 'Welcome to {shop} – discover our range.'
-    hero_title: 'Good things, honestly explained.'
-    hero_text: 'Clothing, accessories and digital products – straight from the merchant, paid securely and delivered fast.'
-    hero_cta: 'Start browsing'
-    categories: 'Categories'
-    featured: 'Our picks'
-    newest: 'New arrivals'
-
-category:
-    subcategories: 'Subcategories'
-
-listing:
-    count: '{count, plural, =0 {No products} one {# product} other {# products}}'
-    empty: 'There are no products in this selection.'
-    sort:
-        label: 'Sort by'
-        default: 'Recommended'
-        price_asc: 'Price: low to high'
-        price_desc: 'Price: high to low'
-        name: 'Name A–Z'
-        newest: 'Newest first'
-    filter:
-        title: 'Filters'
-        manufacturer: 'Brand'
-        all: 'All'
-        price: 'Price (€)'
-        price_min: 'Minimum price'
-        price_max: 'Maximum price'
-        apply: 'Apply'
-        reset: 'Reset'
-
-pagination:
-    label: 'Pagination'
-    previous: 'Previous'
-    next: 'Next'
-    page: 'Page {page}'
-
-price:
-    from: 'from'
-    current: 'Current price'
-    compare_at_label: 'Was'
-    sale_badge: 'Sale'
-    incl_vat: 'incl. VAT'
-    plus_shipping: 'plus shipping'
-    small_business_note: 'No VAT is charged according to § 19 UStG (small business).'
-    vat_note_footer: 'All prices include VAT, plus shipping.'
-    on_request: 'Price on request'
-
-stock:
-    available: 'In stock'
-    unavailable: 'Currently unavailable'
-    instant_download: 'Available as instant download'
-    only_n_left: '{count, plural, one {Only # left} other {Only # left}}'
-
-product:
-    gallery: 'Product images'
-    image_n: 'Show image {n}'
-    description: 'Description'
-    properties: 'Details'
-    sku: 'SKU'
-    combination_unavailable: 'This combination is not available.'
-    type:
-        physical: 'Physical'
-        digital: 'Digital'
-        service: 'Service'
-
-slug:
-    invalid: 'Only lowercase letters, digits and hyphens are allowed.'
-ean:
-    invalid: 'Please enter a valid EAN (8, 12, 13 or 14 digits).'
-money:
-    invalid: 'Please enter a valid amount, e.g. 19.99.'
-
 account:
-    title: 'My account'
-    navigation: 'Account navigation'
-    overview: 'Overview'
-    profile: 'Personal details'
+    addresses: 'Address book'
     change_password: 'Change password'
+    delete_button: 'Request deletion'
+    delete_text: 'We delete your account and personal data. Orders and invoices are kept until the statutory retention periods expire.'
+    delete_title: 'Delete account'
+    deletion_pending: 'You requested the deletion of your account on {date}. We will process it shortly.'
+    deletion_requested: 'Your deletion request was received.'
+    documents: 'Invoices and credit notes'
+    download: 'Download: {file}'
     edit_profile: 'Edit details'
+    export_button: 'Export data'
+    export_text: 'You receive all data stored about you as a JSON file (Art. 15 and 20 GDPR).'
+    export_title: 'Download my data'
+    navigation: 'Account navigation'
+    no_orders: 'You have not placed any orders yet.'
+    orders: Orders
+    overview: Overview
+    privacy: Privacy
+    profile: 'Personal details'
+    title: 'My account'
     welcome: 'Hello {name}, good to see you.'
-
+action:
+    back: Back
+    cancel: Cancel
+    delete: Delete
+    edit: Edit
+    save: Save
+address:
+    add: 'Add address'
+    addition: 'Address line 2'
+    city: City
+    company: Company
+    country: Country
+    default_billing: 'Default billing address'
+    default_shipping: 'Default delivery address'
+    deleted: 'The address was deleted.'
+    edit: 'Edit address'
+    first_name: 'First name'
+    last_name: 'Last name'
+    none: 'You have no saved addresses yet.'
+    packstation_help: 'DHL Packstation: enter “Packstation 123” and your Postnummer as address line 2.'
+    phone: Phone
+    phone_help: 'Optional, only for delivery questions.'
+    postal_code: 'Postal code'
+    saved: 'The address was saved.'
+    street: 'Street and number'
+admin:
+    action:
+        archive: Archive
+        new_version: 'New version'
+        publish: Publish
+        reset_2fa: 'Reset 2FA'
+        upload: Upload
+    confirm:
+        reset_2fa: "Reset this user's two-factor authentication? They will have to set it up again on next login."
+    coupon_type:
+        fixed: 'Fixed amount (cents)'
+        free_shipping: 'Free shipping'
+        percent: 'Percent (basis points, 1000 = 10 %)'
+    entity:
+        admin_user: 'Admin user'
+        admin_users: 'Admin users'
+        categories: Categories
+        category: Category
+        coupon: Coupon
+        coupons: Coupons
+        customer: Customer
+        customer_group: 'Customer group'
+        customer_groups: 'Customer groups'
+        customers: Customers
+        legal_text: 'Legal text'
+        legal_texts: 'Legal texts'
+        manufacturer: Manufacturer
+        manufacturers: Manufacturers
+        media: 'Media item'
+        media_plural: Media
+        order: Order
+        orders: Orders
+        payment_method: 'Payment method'
+        payment_methods: 'Payment methods'
+        product: Product
+        product_file: 'Download file'
+        product_files: 'Download files'
+        products: Products
+        properties: Properties
+        property: Property
+        shipping_method: 'Shipping method'
+        shipping_methods: 'Shipping methods'
+        shipping_zone: 'Shipping zone'
+        shipping_zones: 'Shipping zones'
+        tax_class: 'Tax class'
+        tax_classes: 'Tax classes'
+    field:
+        active: Active
+        alt: 'Alt text'
+        base_unit: 'Base price unit'
+        carrier: Carrier
+        categories: Categories
+        code: Code
+        color: 'Colour (hex)'
+        compare_at_price: 'Compare-at price (gross)'
+        content: Content
+        content_milli: 'Content in 1/1000 unit'
+        countries: Countries
+        country: Country
+        created_at: Created
+        created_by: 'Created by'
+        customer: Customer
+        customer_group: 'Customer group'
+        default: Default
+        deletion_requested_at: 'Deletion requested at'
+        delivery_time: 'Delivery time / note'
+        description: Description
+        display_net_prices: 'Show net prices (B2B)'
+        ean: EAN
+        email: Email
+        featured: 'Feature on home page'
+        filename: 'File name'
+        files: Files
+        filterable: Filterable
+        first_name: 'First name'
+        free_shipping_threshold: 'Free shipping from (cents)'
+        gateway: Provider
+        gateway_configured: Configured
+        height: Height
+        image: Image
+        last_login: 'Last login'
+        last_name: 'Last name'
+        locale: Language
+        logo: Logo
+        main_category: 'Main category'
+        manufacturer: Manufacturer
+        media: Images
+        meta_description: 'Meta description'
+        meta_title: 'Meta title'
+        mime_type: 'File type'
+        min_order_value: 'Minimum order value (cents)'
+        name: Name
+        newsletter: Newsletter
+        newsletter_opt_in_at: 'Newsletter consent at'
+        newsletter_opt_in_ip: 'Newsletter consent IP'
+        option_values: 'Variant options'
+        order_number: Number
+        order_state: Status
+        packstation: 'Parcel lockers allowed'
+        parent: 'Parent category'
+        password: Password
+        password_repeat: 'Repeat password'
+        payment_method: 'Payment method'
+        payment_state: Payment
+        per_customer_limit: 'Max. per customer'
+        placed_at: 'Placed at'
+        position: Position
+        preview: Preview
+        price_gross: 'Price (gross)'
+        product: Product
+        properties: Properties
+        published_at: Published
+        quantity: Quantity
+        rate_basis: 'Tier by'
+        rate_percent: 'Rate (%)'
+        roles: Roles
+        shipped: Shipped
+        shipping_rates: 'Price tiers'
+        shipping_state: Shipping
+        short_description: 'Short description'
+        show_in_navigation: 'Show in navigation'
+        size: 'Size (bytes)'
+        sku: SKU
+        slug: 'URL slug'
+        stock: Stock
+        tax_class: 'Tax class'
+        tax_rates: 'Tax rates'
+        title: Title
+        total: Total
+        tracking_number: 'Tracking number'
+        tracking_url_template: 'Tracking URL'
+        translations: Translations
+        two_factor: 2FA
+        type: Type
+        up_to: 'up to (g or cents)'
+        updated_at: Updated
+        upload_images: 'Upload images'
+        usage_limit: 'Max. redemptions'
+        used_count: Redeemed
+        valid_from: 'Valid from'
+        valid_until: 'Valid until'
+        value: Value
+        values: Values
+        variant_image: 'Variant image'
+        variant_option: 'Variant option'
+        variants: Variants
+        verified: Verified
+        version: Version
+        website: Website
+        weight_grams: 'Weight (g)'
+        width: Width
+        zone: Zone
+    flash:
+        cancelled: 'The order was cancelled.'
+        completed: 'The order was completed.'
+        invoice_issued: 'The invoice was issued.'
+        legal_text_published: 'The new version was published.'
+        media_uploaded: 'Files uploaded.'
+        note_added: 'The note was saved.'
+        payment_confirmed: 'The payment was confirmed.'
+        refunded: 'The refund was processed.'
+        returned: 'The return was recorded.'
+        settings_saved: 'Settings saved.'
+        shipped: 'The shipment was recorded.'
+        totp_reset: 'Two-factor authentication has been reset.'
+    help:
+        alt: 'Describes the image for screen readers and search engines.'
+        base_price: 'For goods sold by weight/volume (PAngV), e.g. 500 g → unit kg, content 500.'
+        code: 'Technical name, e.g. color or size.'
+        compare_at_price: 'Optional. Only shown when higher than the price (with the lowest price of the last 30 days).'
+        coupon_code: 'Uppercase letters, digits, - and _.'
+        coupon_value: 'Percent in basis points (1000 = 10 %) or fixed amount in cents.'
+        html_allowed: 'Basic HTML is allowed.'
+        legal_text_versions: 'Legal texts are never overwritten: every change creates a new version. Orders store which version was accepted.'
+        main_category: 'Determines the URL and breadcrumbs.'
+        media_remove: 'Order by position (0 = cover image). Removing only detaches the image.'
+        minor_units: 'Amount in cents, e.g. 5000 = €50.00.'
+        payment_methods: 'Payment methods without credentials (see .env.local) are hidden at checkout.'
+        slug: 'Generated from the name when left empty.'
+        tracking_url: 'With a {tracking} placeholder. Empty = carrier default.'
+        up_to: 'Empty = no upper limit. The smallest matching tier applies.'
+        variant_option: 'Values of this property can distinguish variants (e.g. size, colour).'
+        variants: 'Every product has at least one variant. Simple products have exactly one variant without options.'
+    login:
+        email: Email
+        inactive: 'This account is disabled.'
+        password: Password
+        submit: 'Sign in'
+    menu:
+        admin_users: 'Admin users'
+        catalog: Catalog
+        categories: Categories
+        coupons: Coupons
+        customer_groups: 'Customer groups'
+        customers: Customers
+        dashboard: Dashboard
+        legal_texts: 'Legal texts'
+        manufacturers: Manufacturers
+        media: Media
+        orders: Orders
+        payment_methods: 'Payment methods'
+        product_files: 'Download files'
+        products: Products
+        properties: Properties
+        sales: Sales
+        settings: Settings
+        shipping_methods: 'Shipping methods'
+        shipping_zones: 'Shipping zones'
+        storefront: 'View shop'
+        system: System
+        tax_classes: 'Tax classes'
+    order:
+        add_note: 'Internal note'
+        cancel: 'Cancel order'
+        cancel_confirm: 'Really cancel the order? Paid amounts will be refunded.'
+        complete: 'Complete as delivered'
+        confirm_payment: 'Confirm payment received'
+        confirm_payment_confirm: 'Really confirm the payment?'
+        digital_consent: 'Digital content consent: {date}'
+        documents: Documents
+        internal: internal
+        issue_invoice: 'Issue invoice'
+        legal: 'Accepted legal texts'
+        mark_returned: 'Record return'
+        payment: Payment
+        reason: Reason
+        refund: Refund
+        refund_amount: 'Refund amount (max. {max})'
+        registered: 'Customer account'
+        save_note: 'Save note'
+        ship: 'Record shipment'
+        ship_button: Ship
+        timeline: Timeline
+    property_type:
+        color: Colour
+        text: Text
+    rate_basis:
+        order_value: 'Order value (cents)'
+        weight: 'Weight (g)'
+    role:
+        admin: Administrator
+        shopmanager: 'Shop manager'
+        support: Support
+        warehouse: Warehouse
+    settings:
+        bank_account_holder: 'Account holder'
+        bank_name: Bank
+        bic: BIC
+        city: City
+        company_name: 'Company name'
+        contact_email: 'Contact email'
+        country: Country
+        currency: Currency
+        default_locale: 'Default language'
+        display_gross_prices: 'Show gross prices (B2C)'
+        enabled_locales: 'Active languages'
+        iban: IBAN
+        lucid_number: 'LUCID registration number'
+        lucid_number_help: 'German Packaging Act – shown in the footer.'
+        mail_sender_address: 'Email sender address'
+        mail_sender_name: 'Email sender name'
+        managing_director: 'Managing director'
+        minimum_order_value: 'Minimum order value (cents)'
+        phone: Phone
+        postal_code: 'Postal code'
+        products_per_page: 'Products per page'
+        register_court: 'Register court'
+        register_number: 'Register number'
+        section_bank: 'Bank account (prepayment, invoices)'
+        section_company: Company
+        section_mail: 'Email & other'
+        section_shop: Shop
+        section_tax: 'Tax & prices'
+        shop_name: 'Shop name'
+        small_business: 'Small business (§ 19 UStG)'
+        small_business_help: 'No VAT is charged; invoices carry the corresponding note.'
+        street: 'Street and number'
+        tax_number: 'Tax number'
+        unpaid_order_cancel_days: 'Cancel unpaid orders after (days)'
+        vat_id: 'VAT ID'
+    stats:
+        active_products: 'Active products'
+        categories: Categories
+        customers: Customers
+        low_stock: 'Low stock'
+        open_orders: 'Open orders'
+        products: Products
+        revenue_30_days: 'Revenue 30 days'
+    tab:
+        general: General
+        media: Images
+        properties: Properties
+        texts: 'Texts & SEO'
+        variants: 'Variants, prices & stock'
+    totp:
+        activate: Activate
+        cancel: 'Cancel and sign out'
+        code: Code
+        enabled: 'Two-factor authentication is active.'
+        invalid_code: 'The code is invalid. Please try again.'
+        invalid_csrf: 'The form has expired. Please try again.'
+        login_text: 'Please enter the 6-digit code from your authenticator app.'
+        login_title: 'Two-factor authentication'
+        manual_key: 'Manual key:'
+        qr_alt: 'QR code for the authenticator app'
+        setup_text: '2FA is mandatory for the admin. Scan the QR code with an authenticator app (e.g. Aegis, 1Password, Google Authenticator) and enter the code shown.'
+        setup_title: 'Set up two-factor authentication'
+        verify: Verify
+    validation:
+        price_required: 'Please enter a price.'
+cart:
+    add: 'Add to cart'
+    added: 'The item was added to your cart.'
+    continue_shopping: 'Continue shopping'
+    discount: Discount
+    empty: 'Your cart is empty.'
+    error:
+        insufficient_stock: 'There is not enough stock for at least one item. Please adjust the quantity.'
+        invalid: 'Invalid request.'
+        item_unavailable: 'An item in your cart is no longer available. Please remove it.'
+        max_quantity: 'At most {max} per item.'
+        minimum_order_value: 'The minimum order value is {amount}.'
+        only_n_available: '{count, plural, =0 {This item is sold out.} one {Only # left.} other {Only # left.}}'
+        out_of_stock: 'This item is sold out.'
+        unavailable: 'This item is not available.'
+    go_to_cart: 'View cart'
+    included_vat: 'incl. VAT {rate} %'
+    items: 'Items in your cart'
+    mini_label: '{count, plural, =0 {Cart (empty)} one {Cart (# item)} other {Cart (# items)}}'
+    quantity: Quantity
+    remove: Remove
+    shipping: Shipping
+    subtotal: Subtotal
+    summary: Summary
+    title: Cart
+    to_checkout: 'Proceed to checkout'
+    total: Total
+    unit_price: 'Unit price'
+    update: Update
+category:
+    subcategories: Subcategories
+checkout:
+    accept_terms: 'I have read and accept the <a href="{terms}" target="_blank">terms and conditions</a>. I have taken note of the <a href="{withdrawal}" target="_blank">right of withdrawal</a> and the <a href="{privacy}" target="_blank">privacy policy</a>.'
+    change_hint: 'Change items or quantities:'
+    different_shipping_address: 'Different delivery address (also parcel locker)'
+    digital_consent: 'I expressly agree that the supply of digital content begins before the withdrawal period expires, and I acknowledge that I thereby lose my right of withdrawal.'
+    email: 'Email address'
+    email_help: 'We send the order confirmation to this address.'
+    error:
+        accept_terms: 'Please accept the terms and conditions.'
+        digital_consent: 'Your consent to the early start of the digital delivery is required.'
+        email: 'Please enter your email address.'
+        no_shipping_method: 'No shipping method is available for this delivery address.'
+        payment_method: 'Please choose a valid payment method.'
+        payment_start: 'The payment could not be started. Please try again.'
+        shipping_method: 'Please choose a valid shipping method.'
+    logged_in_as: 'You are ordering as {email}.'
+    note: 'Order note (optional)'
+    payment_method: 'Payment method'
+    place_order: 'Order with obligation to pay'
+    shipping_method: 'Shipping method'
+    step:
+        address: Address
+        payment: Payment
+        review: 'Review and order'
+        shipping: Shipping
+    steps: 'Checkout steps'
+    title: Checkout
+    update: Update
+coupon:
+    active: 'Coupon {code} is active.'
+    already_used: 'You have already used this coupon.'
+    applied: 'The coupon was applied.'
+    apply: Apply
+    code_format: 'Uppercase letters, digits, - and _ only (3–40 characters).'
+    exhausted: 'This coupon has been fully redeemed.'
+    expired: 'This coupon has expired.'
+    invalid: 'This coupon code is invalid.'
+    label: 'Coupon code'
+    min_order_value: 'The minimum order value for this coupon has not been reached.'
+    not_yet_valid: 'This coupon is not valid yet.'
 customer:
     field:
-        salutation: 'Title'
+        current_password: 'Current password'
+        email: 'Email address'
         first_name: 'First name'
         last_name: 'Last name'
-        name: 'Name'
-        email: 'Email address'
-        password: 'Password'
-        password_repeat: 'Repeat password'
-        current_password: 'Current password'
+        name: Name
         new_password: 'New password'
-    salutation:
-        none: 'Not specified'
-        mrs: 'Ms'
-        mr: 'Mr'
-        diverse: 'Mx'
-    password:
-        help: 'At least 10 characters.'
-        mismatch: 'The passwords do not match.'
-        wrong_current: 'The current password is wrong.'
-        changed: 'Your password has been changed.'
+        password: Password
+        password_repeat: 'Repeat password'
+        salutation: Title
     login:
-        title: 'Sign in'
-        submit: 'Sign in'
-        remember_me: 'Keep me signed in'
         forgot: 'Forgot your password?'
         no_account: 'No account yet?'
         not_verified: 'Please confirm your email address first using the link in our email.'
-    register:
-        title: 'Create account'
-        submit: 'Create account'
-        has_account: 'Already have an account?'
-        accept_privacy: 'I have read the privacy policy.'
-        privacy_required: 'Please confirm that you have read the privacy policy.'
-        email_taken: 'An account with this email address already exists.'
-        done_title: 'Almost done!'
-        done_text: 'We have sent an email to {email}. Please click the link in it to activate your account.'
-    verify:
-        success: 'Thank you! Your email address is confirmed. You can sign in now.'
-        invalid: 'The confirmation link is invalid.'
-    reset:
-        title: 'Forgot password'
-        intro: 'Enter your email address and we will send you a link to set a new password.'
-        submit: 'Send link'
-        check_email_title: 'Email sent'
-        check_email_text: 'If an account exists for this email address, we have sent you a link to reset your password. The link is valid for one hour.'
-        new_title: 'Set a new password'
-        save: 'Save password'
-        success: 'Your password has been changed. You can sign in now.'
+        remember_me: 'Keep me signed in'
+        submit: 'Sign in'
+        title: 'Sign in'
+    password:
+        changed: 'Your password has been changed.'
+        help: 'At least 10 characters.'
+        mismatch: 'The passwords do not match.'
+        wrong_current: 'The current password is wrong.'
     profile:
         saved: 'Your details have been saved.'
-
+    register:
+        accept_privacy: 'I have read the privacy policy.'
+        done_text: 'We have sent an email to {email}. Please click the link in it to activate your account.'
+        done_title: 'Almost done!'
+        email_taken: 'An account with this email address already exists.'
+        has_account: 'Already have an account?'
+        privacy_required: 'Please confirm that you have read the privacy policy.'
+        submit: 'Create account'
+        title: 'Create account'
+    reset:
+        check_email_text: 'If an account exists for this email address, we have sent you a link to reset your password. The link is valid for one hour.'
+        check_email_title: 'Email sent'
+        intro: 'Enter your email address and we will send you a link to set a new password.'
+        new_title: 'Set a new password'
+        save: 'Save password'
+        submit: 'Send link'
+        success: 'Your password has been changed. You can sign in now.'
+        title: 'Forgot password'
+    salutation:
+        diverse: Mx
+        mr: Mr
+        mrs: Ms
+        none: 'Not specified'
+    verify:
+        invalid: 'The confirmation link is invalid.'
+        success: 'Thank you! Your email address is confirmed. You can sign in now.'
+ean:
+    invalid: 'Please enter a valid EAN (8, 12, 13 or 14 digits).'
 email:
     footer:
         managing_director: 'Managing director: {name}'
         vat_id: 'VAT ID: {id}'
-    verify:
-        subject: 'Please confirm your email address – {shop}'
-        greeting: 'Hello,'
-        text: 'thank you for registering with {shop}. Please confirm your email address to activate your account.'
-        button: 'Confirm email address'
-        ignore: 'If you did not register, you can ignore this email.'
+    order:
+        cancelled:
+            subject: 'Your order {number} was cancelled'
+            text: 'your order {number} was cancelled. Any amounts already paid will be refunded.'
+        confirmation:
+            subject: 'Your order {number} at {shop}'
+            text: 'thank you for your order {number} of {date}. We confirm its receipt.'
+        digital_consent: 'On {date} you expressly agreed that we begin supplying the digital content before the withdrawal period expires and acknowledged that you thereby lose your right of withdrawal.'
+        greeting: 'Hello {name},'
+        legal_attached: 'Attached you find the withdrawal policy, the model withdrawal form and our terms and conditions.'
+        payment_received:
+            subject: 'Payment received – order {number}'
+            text: 'we have received your payment for order {number}. Your invoice is attached.'
+        refunded:
+            amount: 'Refunded amount: {amount} (credit note {credit_note}, attached).'
+            subject: 'Refund for your order {number}'
+            text: 'we have refunded an amount for your order {number}.'
+        shipped:
+            subject: 'Your order {number} is on its way'
+            text: 'good news: your order {number} has been shipped.'
+            track: 'Track parcel'
+            tracking: 'Tracking number ({carrier}): {number}'
+        terms_version: '(terms version {version})'
+        view: 'View order'
     reset_password:
-        subject: 'Reset your password – {shop}'
-        text: 'You asked to reset your password. Click the button below to set a new password.'
         button: 'Set new password'
         ignore: 'If this was not you, you can ignore this email. Your password stays unchanged.'
-
-admin:
-    login:
-        email: 'Email'
-        password: 'Password'
-        submit: 'Sign in'
-        inactive: 'This account is disabled.'
-    totp:
-        login_title: 'Two-factor authentication'
-        login_text: 'Please enter the 6-digit code from your authenticator app.'
-        code: 'Code'
-        verify: 'Verify'
-        cancel: 'Cancel and sign out'
-        setup_title: 'Set up two-factor authentication'
-        setup_text: '2FA is mandatory for the admin. Scan the QR code with an authenticator app (e.g. Aegis, 1Password, Google Authenticator) and enter the code shown.'
-        qr_alt: 'QR code for the authenticator app'
-        manual_key: 'Manual key:'
-        activate: 'Activate'
-        invalid_code: 'The code is invalid. Please try again.'
-        invalid_csrf: 'The form has expired. Please try again.'
-        enabled: 'Two-factor authentication is active.'
-    role:
-        admin: 'Administrator'
-        shopmanager: 'Shop manager'
-        support: 'Support'
-        warehouse: 'Warehouse'
-    menu:
-        dashboard: 'Dashboard'
-        catalog: 'Catalog'
-        products: 'Products'
-        categories: 'Categories'
-        properties: 'Properties'
-        manufacturers: 'Manufacturers'
-        media: 'Media'
-        customers: 'Customers'
-        customer_groups: 'Customer groups'
-        system: 'System'
-        tax_classes: 'Tax classes'
-        settings: 'Settings'
-        admin_users: 'Admin users'
-        storefront: 'View shop'
-    stats:
-        products: 'Products'
-        active_products: 'Active products'
-        categories: 'Categories'
-        customers: 'Customers'
-        low_stock: 'Low stock'
-    entity:
-        product: 'Product'
-        products: 'Products'
-        category: 'Category'
-        categories: 'Categories'
-        property: 'Property'
-        properties: 'Properties'
-        manufacturer: 'Manufacturer'
-        manufacturers: 'Manufacturers'
-        media: 'Media item'
-        media_plural: 'Media'
-        tax_class: 'Tax class'
-        tax_classes: 'Tax classes'
-        customer: 'Customer'
-        customers: 'Customers'
-        customer_group: 'Customer group'
-        customer_groups: 'Customer groups'
-        admin_user: 'Admin user'
-        admin_users: 'Admin users'
-    tab:
-        general: 'General'
-        texts: 'Texts & SEO'
-        variants: 'Variants, prices & stock'
-        properties: 'Properties'
-        media: 'Images'
-    action:
-        archive: 'Archive'
-        upload: 'Upload'
-        reset_2fa: 'Reset 2FA'
-    confirm:
-        reset_2fa: 'Reset this user''s two-factor authentication? They will have to set it up again on next login.'
-    flash:
-        settings_saved: 'Settings saved.'
-        media_uploaded: 'Files uploaded.'
-        totp_reset: 'Two-factor authentication has been reset.'
-    property_type:
-        text: 'Text'
-        color: 'Colour'
-    validation:
-        price_required: 'Please enter a price.'
-    field:
-        name: 'Name'
-        slug: 'URL slug'
-        locale: 'Language'
-        short_description: 'Short description'
-        description: 'Description'
-        meta_title: 'Meta title'
-        meta_description: 'Meta description'
-        translations: 'Translations'
-        type: 'Type'
-        active: 'Active'
-        featured: 'Feature on home page'
-        tax_class: 'Tax class'
-        manufacturer: 'Manufacturer'
-        main_category: 'Main category'
-        categories: 'Categories'
-        variants: 'Variants'
-        properties: 'Properties'
-        media: 'Images'
-        upload_images: 'Upload images'
-        updated_at: 'Updated'
-        created_at: 'Created'
-        sku: 'SKU'
-        ean: 'EAN'
-        option_values: 'Variant options'
-        price_gross: 'Price (gross)'
-        compare_at_price: 'Compare-at price (gross)'
-        stock: 'Stock'
-        weight_grams: 'Weight (g)'
-        variant_image: 'Variant image'
-        position: 'Position'
-        image: 'Image'
-        parent: 'Parent category'
-        show_in_navigation: 'Show in navigation'
-        code: 'Code'
-        filterable: 'Filterable'
-        variant_option: 'Variant option'
-        values: 'Values'
-        value: 'Value'
-        color: 'Colour (hex)'
-        website: 'Website'
-        logo: 'Logo'
-        preview: 'Preview'
-        filename: 'File name'
-        alt: 'Alt text'
-        mime_type: 'File type'
-        width: 'Width'
-        height: 'Height'
-        files: 'Files'
-        default: 'Default'
-        tax_rates: 'Tax rates'
-        country: 'Country'
-        rate_percent: 'Rate (%)'
-        email: 'Email'
-        first_name: 'First name'
-        last_name: 'Last name'
-        customer_group: 'Customer group'
-        verified: 'Verified'
-        newsletter: 'Newsletter'
-        newsletter_opt_in_at: 'Newsletter consent at'
-        newsletter_opt_in_ip: 'Newsletter consent IP'
-        last_login: 'Last login'
-        deletion_requested_at: 'Deletion requested at'
-        display_net_prices: 'Show net prices (B2B)'
-        roles: 'Roles'
-        two_factor: '2FA'
-        password: 'Password'
-        password_repeat: 'Repeat password'
-    help:
-        slug: 'Generated from the name when left empty.'
-        html_allowed: 'Basic HTML is allowed.'
-        main_category: 'Determines the URL and breadcrumbs.'
-        variants: 'Every product has at least one variant. Simple products have exactly one variant without options.'
-        media_remove: 'Order by position (0 = cover image). Removing only detaches the image.'
-        compare_at_price: 'Optional. Only shown when higher than the price (with the lowest price of the last 30 days).'
-        code: 'Technical name, e.g. color or size.'
-        variant_option: 'Values of this property can distinguish variants (e.g. size, colour).'
-        alt: 'Describes the image for screen readers and search engines.'
-    settings:
-        section_company: 'Company'
-        section_tax: 'Tax & prices'
-        section_shop: 'Shop'
-        shop_name: 'Shop name'
-        company_name: 'Company name'
-        street: 'Street and number'
-        postal_code: 'Postal code'
-        city: 'City'
-        country: 'Country'
-        contact_email: 'Contact email'
-        phone: 'Phone'
-        vat_id: 'VAT ID'
-        tax_number: 'Tax number'
-        managing_director: 'Managing director'
-        register_court: 'Register court'
-        register_number: 'Register number'
-        small_business: 'Small business (§ 19 UStG)'
-        small_business_help: 'No VAT is charged; invoices carry the corresponding note.'
-        display_gross_prices: 'Show gross prices (B2C)'
-        currency: 'Currency'
-        default_locale: 'Default language'
-        enabled_locales: 'Active languages'
-        mail_sender_name: 'Email sender name'
-        mail_sender_address: 'Email sender address'
-        lucid_number: 'LUCID registration number'
-        lucid_number_help: 'German Packaging Act – shown in the footer.'
-        products_per_page: 'Products per page'
+        subject: 'Reset your password – {shop}'
+        text: 'You asked to reset your password. Click the button below to set a new password.'
+    verify:
+        button: 'Confirm email address'
+        greeting: 'Hello,'
+        ignore: 'If you did not register, you can ignore this email.'
+        subject: 'Please confirm your email address – {shop}'
+        text: 'thank you for registering with {shop}. Please confirm your email address to activate your account.'
+flash:
+    invalid_csrf: 'The form has expired. Please try again.'
+    too_many_requests: 'Too many attempts. Please wait a moment and try again.'
+footer:
+    legal: Legal
+    lucid: 'Packaging register LUCID: {number}'
+    prices: Prices
+    service: Service
+history:
+    cancelled: 'Cancelled ({reason})'
+    completed: Completed
+    credit_note_issued: 'Credit note {number} for {amount} issued'
+    digital_delivery: 'Digital items provided'
+    invoice_issued: 'Invoice {number} issued'
+    mail_sent: 'Email sent: {type}'
+    note: 'Note: {note}'
+    paid: 'Order paid'
+    partially_shipped: 'Partially shipped {tracking}'
+    payment_after_cancel: 'Payment of {amount} received after cancellation – please refund'
+    payment_captured: 'Payment of {amount} received ({method})'
+    payment_failed: 'Payment failed ({reason})'
+    placed: 'Order placed ({total})'
+    processing: Processing
+    refunded: '{amount} refunded ({reason}, reference {reference})'
+    returned: 'Return received'
+    shipped: 'Shipped {tracking}'
+home:
+    categories: Categories
+    featured: 'Our picks'
+    hero_cta: 'Start browsing'
+    hero_text: 'Clothing, accessories and digital products – straight from the merchant, paid securely and delivered fast.'
+    hero_title: 'Good things, honestly explained.'
+    meta_description: 'Welcome to {shop} – discover our range.'
+    newest: 'New arrivals'
+    title: 'Online shop'
+legal:
+    email: Email
+    free_shipping_from: '{method}: free shipping from {amount}'
+    managing_director: 'Managing director'
+    method: Method
+    phone: Phone
+    price: Price
+    shipping_costs: 'Shipping costs'
+    type:
+        imprint: Imprint
+        privacy: 'Privacy policy'
+        shipping_payment: 'Shipping and payment'
+        terms: 'Terms and conditions'
+        withdrawal: 'Right of withdrawal'
+        withdrawal_form: 'Model withdrawal form'
+    up_to: 'up to'
+    vat_id: 'VAT ID'
+    version: 'Version {version} of {date}'
+    zone: Zone
+listing:
+    count: '{count, plural, =0 {No products} one {# product} other {# products}}'
+    empty: 'There are no products in this selection.'
+    filter:
+        all: All
+        apply: Apply
+        manufacturer: Brand
+        price: 'Price (€)'
+        price_max: 'Maximum price'
+        price_min: 'Minimum price'
+        reset: Reset
+        title: Filters
+    sort:
+        default: Recommended
+        label: 'Sort by'
+        name: 'Name A–Z'
+        newest: 'Newest first'
+        price_asc: 'Price: low to high'
+        price_desc: 'Price: high to low'
+money:
+    invalid: 'Please enter a valid amount, e.g. 19.99.'
+nav:
+    account: 'My account'
+    breadcrumb: Breadcrumb
+    cart: Cart
+    categories: Categories
+    home: Home
+    language: Language
+    login: 'Sign in'
+    logout: 'Sign out'
+    service: 'Service navigation'
+order:
+    account_holder: 'Account holder'
+    amount: Amount
+    awaiting_payment_confirmation: 'We are waiting for the payment provider to confirm your payment. This page refreshes automatically.'
+    bank_details: 'Please transfer the amount to the following account:'
+    bank_details_by_mail: 'You receive our bank details with the order confirmation email.'
+    billing_address: 'Billing address'
+    cancelled_title: 'Order {number} was cancelled'
+    confirmation_text: 'Your order number is {number}. We have sent a confirmation to {email}.'
+    confirmation_title: 'Order {number}'
+    date: Date
+    error:
+        cannot_ship: 'The order cannot be shipped in its current state.'
+        empty_note: 'The note is empty.'
+        no_payment: 'This order has no payment.'
+        not_paid: 'The order has not been paid yet.'
+        not_refundable: 'There is no refundable payment for this order.'
+        nothing_to_ship: 'No quantities were selected for shipping.'
+        payment_not_open: 'The payment is no longer open.'
+        refund_amount: 'The refund amount is invalid.'
+    number: 'Order number'
+    payment_method: 'Payment method'
+    prepayment_deadline: 'Please pay within {days} days, otherwise the order is cancelled automatically.'
+    reference: Reference
+    refunded: Refunded
+    shipments: Shipments
+    shipping_address: 'Delivery address'
+    state:
+        cancelled: Cancelled
+        completed: Completed
+        new: New
+        paid: Paid
+        processing: Processing
+        returned: Returned
+        shipped: Shipped
+    status: Status
+    summary: 'Your order'
+    thank_you: 'Thank you for your order!'
+pagination:
+    label: Pagination
+    next: Next
+    page: 'Page {page}'
+    previous: Previous
+payment:
+    cancelled_by_customer: 'The payment was cancelled. You can try again.'
+    retry: 'Pay now'
+    state:
+        authorized: 'Payment authorised'
+        failed: 'Payment failed'
+        open: 'Payment open'
+        paid: Paid
+        partially_refunded: 'Partially refunded'
+        refunded: Refunded
+    test_failure: 'Payment failed'
+    test_gateway_notice: 'Test mode: no real money is moved.'
+    test_gateway_title: 'Test payment page'
+    test_success: 'Payment successful'
+payment_method:
+    paypal:
+        description: 'You will be redirected to PayPal.'
+        name: PayPal
+    prepayment:
+        description: 'You receive our bank details after ordering.'
+        name: 'Prepayment (bank transfer)'
+    stripe:
+        description: 'Pay securely on the Stripe payment page.'
+        name: 'Credit card, SEPA & more (Stripe)'
+    test:
+        description: 'For development and tests only.'
+        name: 'Test payment'
+pdf:
+    credit_note: 'Credit note'
+    credit_note_number: 'Credit note number'
+    credit_note_text: 'Correction of invoice {invoice} (order {order}).'
+    credit_total: 'Credit total'
+    date: Date
+    delivery_date: 'Delivery date'
+    discount: Discount
+    grand_total: 'Invoice total'
+    invoice: Invoice
+    invoice_number: 'Invoice number'
+    item: Item
+    managing_director: 'Managing director'
+    net_total: 'Net total'
+    order_date: 'Order date'
+    order_number: 'Order number'
+    paid: 'The amount has already been paid.'
+    payment_method: 'Payment method: {method}.'
+    pos: Pos.
+    quantity: Qty
+    reason: Reason
+    shipping: Shipping
+    sku: SKU
+    small_business_note: 'No VAT is charged according to § 19 UStG (small business).'
+    tax_number: 'Tax number'
+    thank_you: 'Thank you for your purchase!'
+    total: Total
+    unit_price: 'Unit price'
+    vat: VAT
+    vat_amount: 'VAT {rate} % on {net}'
+    vat_id: 'VAT ID'
+price:
+    base_price: '{price} / 1 {unit}'
+    base_price_content: 'Content: {content} {unit} ({price} / 1 {unit})'
+    compare_at_label: Was
+    current: 'Current price'
+    from: from
+    incl_vat: 'incl. VAT'
+    lowest_30_days: 'Lowest price in the last 30 days: {price}'
+    on_request: 'Price on request'
+    plus_shipping: 'plus shipping'
+    sale_badge: Sale
+    shipping_info_link: 'Shipping costs and payment methods'
+    small_business_note: 'No VAT is charged according to § 19 UStG (small business).'
+    vat_note_footer: 'All prices include VAT, plus shipping.'
+product:
+    combination_unavailable: 'This combination is not available.'
+    description: Description
+    gallery: 'Product images'
+    image_n: 'Show image {n}'
+    properties: Details
+    sku: SKU
+    type:
+        digital: Digital
+        physical: Physical
+        service: Service
+search:
+    label: Search
+    no_results: 'No products found for “{term}”.'
+    placeholder: 'Search products …'
+    submit: Search
+    title_term: 'Search results for “{term}”'
+shipping:
+    digital_delivery: 'Digital delivery (download)'
+    free: free
+    state:
+        delivered: Delivered
+        partially_shipped: 'Partially shipped'
+        pending: 'Not shipped'
+        shipped: Shipped
+slug:
+    invalid: 'Only lowercase letters, digits and hyphens are allowed.'
+stock:
+    available: 'In stock'
+    instant_download: 'Available as instant download'
+    only_n_left: '{count, plural, one {Only # left} other {Only # left}}'
+    unavailable: 'Currently unavailable'

@@ -1,0 +1,145 @@
+{% extends '@EasyAdmin/crud/detail.html.twig' %}
+{% set order = entity.instance %}
+{% set d = order_admin_data(order) %}
+{% set token = csrf_token('order_action') %}
+
+{% block page_title %}{{ 'admin.entity.order'|trans }} {{ order.number }}{% endblock %}
+
+{% block main %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card mb-3"><div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge bg-primary">{{ order.stateEnum.label|trans }}</span>
+                <span class="badge bg-{{ order.paid ? 'success' : 'warning' }}">{{ order.paymentStateEnum.label|trans }}</span>
+                <span class="badge bg-secondary">{{ order.shippingStateEnum.label|trans }}</span>
+            </div>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>{{ 'admin.field.sku'|trans }}</th><th>{{ 'admin.field.name'|trans }}</th><th class="text-end">{{ 'admin.field.quantity'|trans }}</th><th class="text-end">{{ 'admin.field.shipped'|trans }}</th><th class="text-end">{{ 'admin.field.price_gross'|trans }}</th><th class="text-end">{{ 'admin.field.total'|trans }}</th></tr></thead>
+                <tbody>
+                {% for item in order.items %}
+                    <tr>
+                        <td><code>{{ item.sku }}</code></td>
+                        <td>{{ item.name }}{% if item.digital %} <span class="badge bg-light text-dark">digital</span>{% endif %}</td>
+                        <td class="text-end">{{ item.quantity }}</td>
+                        <td class="text-end">{{ item.digital ? '–' : item.shippedQuantity }}</td>
+                        <td class="text-end">{{ item.unitPrice|money('de') }}</td>
+                        <td class="text-end">{{ item.total|money('de') }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+                <tfoot>
+                    {% if order.discountTotal.positive %}<tr><td colspan="5" class="text-end">{{ 'cart.discount'|trans }} {{ order.couponCode }}</td><td class="text-end">−{{ order.discountTotal|money('de') }}</td></tr>{% endif %}
+                    <tr><td colspan="5" class="text-end">{{ 'cart.shipping'|trans }} ({{ order.shippingMethodName }})</td><td class="text-end">{{ order.shippingTotal|money('de') }}</td></tr>
+                    <tr><th colspan="5" class="text-end">{{ 'cart.total'|trans }}</th><th class="text-end">{{ order.total|money('de') }}</th></tr>
+                    {% for rate, row in order.taxBreakdown %}<tr class="text-muted"><td colspan="5" class="text-end">{{ 'cart.included_vat'|trans({rate: (rate / 100)|format_number({max_fraction_digit: 2})}) }}</td><td class="text-end">{{ row.tax|money('de') }}</td></tr>{% endfor %}
+                    {% if order.refundedTotal.positive %}<tr class="text-danger"><td colspan="5" class="text-end">{{ 'order.refunded'|trans }}</td><td class="text-end">{{ order.refundedTotal|money('de') }}</td></tr>{% endif %}
+                </tfoot>
+            </table>
+        </div></div>
+
+        {% if d.can_ship and is_granted('ROLE_WAREHOUSE') %}
+        <div class="card mb-3"><div class="card-body">
+            <h2 class="h6">{{ 'admin.order.ship'|trans }}</h2>
+            <form method="post" action="{{ path('admin_order_ship', {entityId: order.id}) }}">
+                <input type="hidden" name="_token" value="{{ token }}">
+                <table class="table table-sm">
+                    {% for item in order.items|filter(i => i.openQuantity > 0) %}
+                        <tr><td>{{ item.name }} <code>{{ item.sku }}</code></td>
+                            <td style="width:8rem"><label class="visually-hidden" for="ship-{{ item.id }}">{{ 'admin.field.quantity'|trans }}</label>
+                                <input id="ship-{{ item.id }}" class="form-control form-control-sm" type="number" min="0" max="{{ item.openQuantity }}" name="quantities[{{ item.id }}]" value="{{ item.openQuantity }}"></td></tr>
+                    {% endfor %}
+                </table>
+                <div class="row g-2">
+                    <div class="col-md-4"><label class="form-label" for="carrier">{{ 'admin.field.carrier'|trans }}</label>
+                        <select id="carrier" name="carrier" class="form-select">{% for c in d.carriers %}<option value="{{ c.value }}">{{ c.label }}</option>{% endfor %}</select></div>
+                    <div class="col-md-5"><label class="form-label" for="tracking">{{ 'admin.field.tracking_number'|trans }}</label><input id="tracking" name="tracking" class="form-control"></div>
+                    <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary w-100">{{ 'admin.order.ship_button'|trans }}</button></div>
+                </div>
+            </form>
+        </div></div>
+        {% endif %}
+
+        <div class="card"><div class="card-body">
+            <h2 class="h6">{{ 'admin.order.timeline'|trans }}</h2>
+            <ol class="list-unstyled mb-3">
+                {% for entry in order.history|reverse %}
+                    <li class="border-start ps-3 pb-2">
+                        <small class="text-muted">{{ entry.createdAt|date('d.m.Y H:i') }} · {{ entry.author }}{% if entry.internal %} · {{ 'admin.order.internal'|trans }}{% endif %}</small><br>
+                        {{ entry.message|trans(entry.parameters) }}
+                    </li>
+                {% endfor %}
+            </ol>
+            <form method="post" action="{{ path('admin_order_note', {entityId: order.id}) }}">
+                <input type="hidden" name="_token" value="{{ token }}">
+                <label class="form-label" for="note">{{ 'admin.order.add_note'|trans }}</label>
+                <textarea id="note" name="note" class="form-control" rows="2" required></textarea>
+                <button class="btn btn-secondary btn-sm mt-2">{{ 'admin.order.save_note'|trans }}</button>
+            </form>
+        </div></div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-3"><div class="card-body small">
+            <h2 class="h6">{{ 'admin.field.customer'|trans }}</h2>
+            <p>{{ order.email }}{% if order.customer %}<br><span class="badge bg-light text-dark">{{ 'admin.order.registered'|trans }}</span>{% endif %}</p>
+            <h3 class="h6">{{ 'order.billing_address'|trans }}</h3><p>{{ order.billingAddress.lines|join('<br>')|raw }}</p>
+            {% if order.requiresShipping %}<h3 class="h6">{{ 'order.shipping_address'|trans }}</h3><p>{{ order.shippingAddress.lines|join('<br>')|raw }}</p>{% endif %}
+            {% if order.customerNote %}<h3 class="h6">{{ 'checkout.note'|trans }}</h3><p>{{ order.customerNote }}</p>{% endif %}
+            <h3 class="h6">{{ 'admin.order.legal'|trans }}</h3><p>{{ order.acceptedLegalTexts|join(', ') }}{% if order.digitalContentConsentAt %}<br>{{ 'admin.order.digital_consent'|trans({date: order.digitalContentConsentAt|date('d.m.Y H:i:s')}) }}{% endif %}</p>
+        </div></div>
+
+        <div class="card mb-3"><div class="card-body small">
+            <h2 class="h6">{{ 'admin.order.payment'|trans }}</h2>
+            <p>{{ order.paymentMethodName }}{% if d.payment %}<br>{{ d.payment.amount|money('de') }} · {{ d.payment.state }}{% if d.payment.externalId %}<br><code>{{ d.payment.externalId }}</code>{% endif %}{% endif %}</p>
+            {% if d.payment and d.payment.state == 'open' and is_granted('ROLE_SUPPORT') %}
+                <form method="post" action="{{ path('admin_order_confirm_payment', {entityId: order.id}) }}" onsubmit="return confirm('{{ 'admin.order.confirm_payment_confirm'|trans|e('js') }}')">
+                    <input type="hidden" name="_token" value="{{ token }}"><button class="btn btn-success btn-sm w-100">{{ 'admin.order.confirm_payment'|trans }}</button>
+                </form>
+            {% endif %}
+            {% if order.paid and order.refundableAmount.positive and is_granted('ROLE_SUPPORT') %}
+                <form method="post" action="{{ path('admin_order_refund', {entityId: order.id}) }}" class="mt-3">
+                    <input type="hidden" name="_token" value="{{ token }}">
+                    <label class="form-label" for="refund-amount">{{ 'admin.order.refund_amount'|trans({max: order.refundableAmount|money('de')}) }}</label>
+                    <input id="refund-amount" name="amount" class="form-control form-control-sm" inputmode="decimal" value="{{ order.refundableAmount.toDecimal }}" required>
+                    <label class="form-label mt-1" for="refund-reason">{{ 'admin.order.reason'|trans }}</label>
+                    <input id="refund-reason" name="reason" class="form-control form-control-sm" required>
+                    <button class="btn btn-outline-danger btn-sm mt-2 w-100">{{ 'admin.order.refund'|trans }}</button>
+                </form>
+            {% endif %}
+        </div></div>
+
+        <div class="card mb-3"><div class="card-body small">
+            <h2 class="h6">{{ 'admin.order.documents'|trans }}</h2>
+            <ul class="list-unstyled">
+                {% if d.invoice %}<li><a href="{{ path('admin_order_document', {documentId: d.invoice.id}) }}" target="_blank">{{ 'pdf.invoice'|trans }} {{ d.invoice.number }}</a></li>{% endif %}
+                {% for note in d.credit_notes %}<li><a href="{{ path('admin_order_document', {documentId: note.id}) }}" target="_blank">{{ 'pdf.credit_note'|trans }} {{ note.number }}</a></li>{% endfor %}
+            </ul>
+            {% if not d.invoice and order.paid %}
+                <form method="post" action="{{ path('admin_order_issue_invoice', {entityId: order.id}) }}"><input type="hidden" name="_token" value="{{ token }}"><button class="btn btn-outline-secondary btn-sm">{{ 'admin.order.issue_invoice'|trans }}</button></form>
+            {% endif %}
+            {% if d.shipments is not empty %}
+                <h3 class="h6 mt-3">{{ 'order.shipments'|trans }}</h3>
+                <ul class="list-unstyled">{% for s in d.shipments %}<li>{{ s.shippedAt|date('d.m.Y') }} {{ s.carrier.label }} {% if s.trackingUrl %}<a href="{{ s.trackingUrl }}" target="_blank" rel="noopener">{{ s.trackingNumber }}</a>{% else %}{{ s.trackingNumber }}{% endif %}</li>{% endfor %}</ul>
+            {% endif %}
+        </div></div>
+
+        <div class="card"><div class="card-body small d-grid gap-2">
+            {% if 'complete' in d.transitions and is_granted('ROLE_WAREHOUSE') %}
+                <form method="post" action="{{ path('admin_order_complete', {entityId: order.id}) }}"><input type="hidden" name="_token" value="{{ token }}"><button class="btn btn-outline-success btn-sm w-100">{{ 'admin.order.complete'|trans }}</button></form>
+            {% endif %}
+            {% if 'return' in d.transitions and is_granted('ROLE_WAREHOUSE') %}
+                <form method="post" action="{{ path('admin_order_mark_returned', {entityId: order.id}) }}"><input type="hidden" name="_token" value="{{ token }}"><button class="btn btn-outline-warning btn-sm w-100">{{ 'admin.order.mark_returned'|trans }}</button></form>
+            {% endif %}
+            {% if 'cancel' in d.transitions and is_granted('ROLE_SUPPORT') %}
+                <form method="post" action="{{ path('admin_order_cancel', {entityId: order.id}) }}" onsubmit="return confirm('{{ 'admin.order.cancel_confirm'|trans|e('js') }}')">
+                    <input type="hidden" name="_token" value="{{ token }}">
+                    <label class="form-label" for="cancel-reason">{{ 'admin.order.reason'|trans }}</label>
+                    <input id="cancel-reason" name="reason" class="form-control form-control-sm mb-2">
+                    <button class="btn btn-outline-danger btn-sm w-100">{{ 'admin.order.cancel'|trans }}</button>
+                </form>
+            {% endif %}
+        </div></div>
+    </div>
+</div>
+{% endblock %}
