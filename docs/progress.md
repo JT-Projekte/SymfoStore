@@ -1,0 +1,39 @@
+# Progress
+
+## Phase 1 – Foundation
+
+### Plan
+- [x] Symfony 7.4 skeleton, module structure, Composer platform PHP 8.3
+- [x] Docker Compose (Caddy, php-fpm, MySQL, Redis, worker, Mailpit for dev), Makefile
+- [x] CI: PHPUnit (PHP 8.3 + MySQL 8.0, PHP 8.4 + MariaDB 10.11), PHPStan level 8, PHP-CS-Fixer, Rector dry-run, `composer audit`, lints, Docker smoke test; Dependabot
+- [x] Shared kernel: `Money` (brick/money), domain events + publisher, UUID v7, timestamps, soft delete, translations base
+- [x] Customer authentication: registration with double opt-in, login/logout, password reset, rate limiting, account pages
+- [x] Admin users with roles and mandatory TOTP 2FA, admin login, CLI `symfostore:admin:create`
+- [x] `ShopSettings` singleton + admin settings page, German tax defaults
+- [x] Catalog: products, variants, categories (closure table), properties, manufacturers, media + async WebP variants; admin CRUD for all
+- [x] Pricing basics (tax classes/rates, prices, price history) and inventory basics (stock items) as needed by the catalog
+- [x] Storefront theme: layout, header with category navigation, footer, home, category listing with filters/sorting/pagination, product page with variant selection, search
+- [x] Demo data (49 products, 266 variants, 16 categories) – `symfostore:demo:load`
+- [x] Docs: README, installation, configuration, extending, ADRs 0000–0008
+
+### Summary
+**Built:** everything listed above. The storefront is bilingual (de at `/`, en at `/en`), uses one
+canonical URL per product (`/{main-category}/{product}`, other paths redirect with 301) and needs no
+third-party requests (self-hosted Inter font, GD-drawn demo images). Listing pages use a read model
+with a fixed number of queries (no N+1). The admin enforces 2FA enrolment before any page can be used.
+
+**Quality:** 50 tests / 290 assertions (unit + functional incl. admin 2FA flow, registration
+double opt-in, password reset, filters, canonical redirects, live variant selection), PHPStan
+level 8 clean, PHP-CS-Fixer and Rector clean, schema validated against migrations.
+
+**Deferred (planned in later phases):**
+- Base price (€/kg, €/l) data on variants and its display → phase 2 (pricing)
+- Add-to-cart in the product buy box → phase 2 (cart)
+- Meta title templates, snippet preview, JSON-LD, sitemaps, slug-change redirects → phase 3 (SEO)
+- Legal pages in footer / privacy link in the registration form → phase 3 (legal)
+- HTML sanitizing of admin-entered descriptions (symfony/html-sanitizer is installed) → phase 3 (security)
+- Audit log of admin changes → phase 3/4
+
+**Known issues:**
+- Local development uses MariaDB 10.4 (below the supported minimum); CI covers MySQL 8.0 and MariaDB 10.11.
+- The Docker stack is verified by CI only (Docker is not used on the maintainer's machine).

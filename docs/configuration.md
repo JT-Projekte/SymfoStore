@@ -1,0 +1,48 @@
+# Configuration
+
+## Infrastructure (`.env.local` / environment variables)
+
+Only infrastructure is configured through the environment. Never commit secrets.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `APP_ENV` | `dev` | `prod` on live systems |
+| `APP_SECRET` | – | Random secret (signing of URLs, CSRF, remember-me) |
+| `DATABASE_URL` | MySQL on 127.0.0.1 | Keep `serverVersion` in sync with the real server |
+| `MAILER_DSN` | `null://null` | e.g. `smtp://user:pass@smtp.example.com:587` |
+| `MESSENGER_TRANSPORT_DSN` | Doctrine | `redis://redis:6379/messages` for Redis |
+| `REDIS_URL` | empty | Optional Redis for cache/sessions (see below) |
+| `ADMIN_PATH` | `admin` | URL segment of the admin; clear the cache after changing it |
+| `DEFAULT_URI` | `http://localhost:8000` | Absolute base URL for mails and CLI |
+| `PRIVATE_STORAGE_DIR` | `var/storage/private` | Downloads, invoices – outside the web root |
+| `TRUSTED_PROXIES` | empty | Reverse proxy / load balancer IPs |
+
+## Shop settings (admin → System → Settings)
+
+Shop name, company address, VAT ID, register data, small-business mode (§ 19 UStG), currency,
+languages, mail sender, LUCID number, products per page. Tax classes and rates are managed under
+System → Tax classes (German defaults 19 %, 7 %, 0 %).
+
+## Optional services
+
+Put overrides into `custom/config/packages/*.yaml` (never touched by updates):
+
+```yaml
+# custom/config/packages/cache.yaml – Redis cache
+framework:
+    cache:
+        app: cache.adapter.redis
+        default_redis_provider: '%env(REDIS_URL)%'
+```
+
+```yaml
+# custom/config/packages/flysystem.yaml – S3-compatible media storage
+flysystem:
+    storages:
+        media.storage:
+            adapter: 'aws'
+            options:
+                client: 'app.s3_client'
+                bucket: 'shop-media'
+            public_url: 'https://shop-media.example.com'
+```
