@@ -62,6 +62,8 @@ when@test:
         dbal:
             # "TEST_TOKEN" is typically set by ParaTest
             dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+            # Messenger uses in-memory transports in tests, so its table is unknown to the schema tool here.
+            schema_filter: '~^(?!messenger_messages$)~'
 
 when@prod:
     doctrine:
