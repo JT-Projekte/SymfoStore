@@ -83,8 +83,8 @@
         <div class="card mb-3"><div class="card-body small">
             <h2 class="h6">{{ 'admin.field.customer'|trans }}</h2>
             <p>{{ order.email }}{% if order.customer %}<br><span class="badge bg-light text-dark">{{ 'admin.order.registered'|trans }}</span>{% endif %}</p>
-            <h3 class="h6">{{ 'order.billing_address'|trans }}</h3><p>{{ order.billingAddress.lines|join('<br>')|raw }}</p>
-            {% if order.requiresShipping %}<h3 class="h6">{{ 'order.shipping_address'|trans }}</h3><p>{{ order.shippingAddress.lines|join('<br>')|raw }}</p>{% endif %}
+            <h3 class="h6">{{ 'order.billing_address'|trans }}</h3><p>{{ order.billingAddress.lines|map(l => l|e)|join('<br>')|raw }}</p>
+            {% if order.requiresShipping %}<h3 class="h6">{{ 'order.shipping_address'|trans }}</h3><p>{{ order.shippingAddress.lines|map(l => l|e)|join('<br>')|raw }}</p>{% endif %}
             {% if order.customerNote %}<h3 class="h6">{{ 'checkout.note'|trans }}</h3><p>{{ order.customerNote }}</p>{% endif %}
             <h3 class="h6">{{ 'admin.order.legal'|trans }}</h3><p>{{ order.acceptedLegalTexts|join(', ') }}{% if order.digitalContentConsentAt %}<br>{{ 'admin.order.digital_consent'|trans({date: order.digitalContentConsentAt|date('d.m.Y H:i:s')}) }}{% endif %}</p>
         </div></div>
@@ -93,7 +93,7 @@
             <h2 class="h6">{{ 'admin.order.payment'|trans }}</h2>
             <p>{{ order.paymentMethodName }}{% if d.payment %}<br>{{ d.payment.amount|money('de') }} · {{ d.payment.state }}{% if d.payment.externalId %}<br><code>{{ d.payment.externalId }}</code>{% endif %}{% endif %}</p>
             {% if d.payment and d.payment.state == 'open' and is_granted('ROLE_SUPPORT') %}
-                <form method="post" action="{{ path('admin_order_confirm_payment', {entityId: order.id}) }}" onsubmit="return confirm('{{ 'admin.order.confirm_payment_confirm'|trans|e('js') }}')">
+                <form method="post" action="{{ path('admin_order_confirm_payment', {entityId: order.id}) }}" data-confirm="{{ 'admin.order.confirm_payment_confirm'|trans }}">
                     <input type="hidden" name="_token" value="{{ token }}"><button class="btn btn-success btn-sm w-100">{{ 'admin.order.confirm_payment'|trans }}</button>
                 </form>
             {% endif %}
@@ -132,7 +132,7 @@
                 <form method="post" action="{{ path('admin_order_mark_returned', {entityId: order.id}) }}"><input type="hidden" name="_token" value="{{ token }}"><button class="btn btn-outline-warning btn-sm w-100">{{ 'admin.order.mark_returned'|trans }}</button></form>
             {% endif %}
             {% if 'cancel' in d.transitions and is_granted('ROLE_SUPPORT') %}
-                <form method="post" action="{{ path('admin_order_cancel', {entityId: order.id}) }}" onsubmit="return confirm('{{ 'admin.order.cancel_confirm'|trans|e('js') }}')">
+                <form method="post" action="{{ path('admin_order_cancel', {entityId: order.id}) }}" data-confirm="{{ 'admin.order.cancel_confirm'|trans }}">
                     <input type="hidden" name="_token" value="{{ token }}">
                     <label class="form-label" for="cancel-reason">{{ 'admin.order.reason'|trans }}</label>
                     <input id="cancel-reason" name="reason" class="form-control form-control-sm mb-2">

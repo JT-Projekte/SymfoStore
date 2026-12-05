@@ -55,6 +55,10 @@ admin:
         publish: Veröffentlichen
         reset_2fa: '2FA zurücksetzen'
         upload: Hochladen
+    audit:
+        create: Angelegt
+        delete: Gelöscht
+        update: Geändert
     confirm:
         reset_2fa: 'Soll die Zwei-Faktor-Authentifizierung dieses Benutzers zurückgesetzt werden? Er muss sie beim nächsten Login neu einrichten.'
     coupon_type:
@@ -64,6 +68,8 @@ admin:
     entity:
         admin_user: Admin-Benutzer
         admin_users: Admin-Benutzer
+        audit_entry: Protokolleintrag
+        audit_log: Änderungsprotokoll
         categories: Kategorien
         category: Kategorie
         coupon: Gutschein
@@ -101,11 +107,14 @@ admin:
         tax_class: Steuerklasse
         tax_classes: Steuerklassen
     field:
+        action: Aktion
         active: Aktiv
+        actor: Benutzer
         alt: Alternativtext
         base_unit: Grundpreis-Einheit
         carrier: Versanddienstleister
         categories: Kategorien
+        changes: 'Änderungen (alt → neu)'
         channel: Kanal
         code: Code
         color: 'Farbe (Hex)'
@@ -125,6 +134,7 @@ admin:
         display_net_prices: 'Nettopreise anzeigen (B2B)'
         ean: EAN
         email: E-Mail
+        entity_type: Objekttyp
         featured: 'Auf Startseite empfehlen'
         filename: Dateiname
         files: Dateien
@@ -137,6 +147,7 @@ admin:
         gateway_configured: Konfiguriert
         height: Höhe
         hits: Aufrufe
+        id: ID
         image: Bild
         items: Artikel
         last_hit_at: 'Letzter Aufruf'
@@ -156,6 +167,7 @@ admin:
         newsletter: Newsletter
         newsletter_opt_in_at: 'Newsletter-Einwilligung am'
         newsletter_opt_in_ip: 'Newsletter-Einwilligung IP'
+        occurred_at: Zeitpunkt
         option_values: Variantenoptionen
         order_number: Nummer
         order_state: Status
@@ -265,6 +277,7 @@ admin:
         submit: Anmelden
     menu:
         admin_users: Admin-Benutzer
+        audit_log: Änderungsprotokoll
         catalog: Katalog
         categories: Kategorien
         coupons: Gutscheine
@@ -372,7 +385,7 @@ admin:
         small_business_help: 'Es wird keine Umsatzsteuer berechnet und auf Rechnungen ein entsprechender Hinweis gedruckt.'
         street: 'Straße und Hausnummer'
         tax_number: Steuernummer
-        template_help: 'Platzhalter: ''{name}'', ''{shop}'', ''{manufacturer}'', ''{category}'', ''{short}''. Ein am Produkt gepflegter Meta-Titel hat Vorrang.'
+        template_help: "Platzhalter: '{name}', '{shop}', '{manufacturer}', '{category}', '{short}'. Ein am Produkt gepflegter Meta-Titel hat Vorrang."
         unpaid_order_cancel_days: 'Unbezahlte Bestellungen stornieren nach (Tagen)'
         vat_id: USt-IdNr.
     stats:

@@ -55,6 +55,10 @@ admin:
         publish: Publish
         reset_2fa: 'Reset 2FA'
         upload: Upload
+    audit:
+        create: Created
+        delete: Deleted
+        update: Updated
     confirm:
         reset_2fa: "Reset this user's two-factor authentication? They will have to set it up again on next login."
     coupon_type:
@@ -64,6 +68,8 @@ admin:
     entity:
         admin_user: 'Admin user'
         admin_users: 'Admin users'
+        audit_entry: 'Log entry'
+        audit_log: 'Audit log'
         categories: Categories
         category: Category
         coupon: Coupon
@@ -101,11 +107,14 @@ admin:
         tax_class: 'Tax class'
         tax_classes: 'Tax classes'
     field:
+        action: Action
         active: Active
+        actor: User
         alt: 'Alt text'
         base_unit: 'Base price unit'
         carrier: Carrier
         categories: Categories
+        changes: 'Changes (old → new)'
         channel: Channel
         code: Code
         color: 'Colour (hex)'
@@ -125,6 +134,7 @@ admin:
         display_net_prices: 'Show net prices (B2B)'
         ean: EAN
         email: Email
+        entity_type: 'Object type'
         featured: 'Feature on home page'
         filename: 'File name'
         files: Files
@@ -137,6 +147,7 @@ admin:
         gateway_configured: Configured
         height: Height
         hits: Hits
+        id: ID
         image: Image
         items: Items
         last_hit_at: 'Last hit'
@@ -156,6 +167,7 @@ admin:
         newsletter: Newsletter
         newsletter_opt_in_at: 'Newsletter consent at'
         newsletter_opt_in_ip: 'Newsletter consent IP'
+        occurred_at: Time
         option_values: 'Variant options'
         order_number: Number
         order_state: Status
@@ -265,6 +277,7 @@ admin:
         submit: 'Sign in'
     menu:
         admin_users: 'Admin users'
+        audit_log: 'Audit log'
         catalog: Catalog
         categories: Categories
         coupons: Coupons
@@ -372,7 +385,7 @@ admin:
         small_business_help: 'No VAT is charged; invoices carry the corresponding note.'
         street: 'Street and number'
         tax_number: 'Tax number'
-        template_help: 'Placeholders: ''{name}'', ''{shop}'', ''{manufacturer}'', ''{category}'', ''{short}''. A meta title set on the product takes precedence.'
+        template_help: "Placeholders: '{name}', '{shop}', '{manufacturer}', '{category}', '{short}'. A meta title set on the product takes precedence."
         unpaid_order_cancel_days: 'Cancel unpaid orders after (days)'
         vat_id: 'VAT ID'
     stats:

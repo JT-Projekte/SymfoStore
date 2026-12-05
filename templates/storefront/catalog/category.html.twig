@@ -14,7 +14,7 @@
     <div class="container-shop mt-4">
         <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ translation.name }}</h1>
         {% if translation.description and listing.page == 1 %}
-            <div class="prose-shop mt-2 max-w-3xl text-muted">{{ translation.description|raw }}</div>
+            <div class="prose-shop mt-2 max-w-3xl text-muted">{{ translation.description|sanitize_html('app.rich_text') }}</div>
         {% endif %}
 
         {% if category.children is not empty %}

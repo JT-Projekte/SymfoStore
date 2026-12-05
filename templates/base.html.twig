@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csp-nonce" content="{{ csp_nonce() }}">
     {% set settings = shop_settings() %}
     <title>{% block title %}{{ settings.shopName }}{% endblock %}</title>
     {% block meta %}
@@ -29,7 +30,7 @@
         <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
     {% endblock %}
     {% block javascripts %}
-        {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% block importmap %}{{ importmap('app', {nonce: csp_nonce()}) }}{% endblock %}
     {% endblock %}
     {% block head_extra %}{% endblock %}
 </head>

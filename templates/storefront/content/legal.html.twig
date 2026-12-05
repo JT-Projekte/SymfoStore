@@ -22,7 +22,7 @@
             </address>
         {% endif %}
 
-        <div class="prose-shop mt-6">{{ content|raw }}</div>
+        <div class="prose-shop mt-6">{{ content|sanitize_html('app.rich_text') }}</div>
 
         {% if shipping_methods is defined %}
             <h2 class="mt-10 text-xl font-semibold">{{ 'legal.shipping_costs'|trans }}</h2>

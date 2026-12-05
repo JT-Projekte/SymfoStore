@@ -32,7 +32,7 @@ trait CheckoutHelperTrait
         self::assertSelectorTextContains('button[name="checkout[place]"]', 'Zahlungspflichtig bestellen');
 
         $form = $crawler->filter('form[name="checkout"]')->form();
-        $values = [
+        $values = $overrides + [
             'checkout[billingAddress][firstName]' => 'Gabi',
             'checkout[billingAddress][lastName]' => 'Gast',
             'checkout[billingAddress][street]' => 'Teststraße 1',
@@ -41,7 +41,7 @@ trait CheckoutHelperTrait
             'checkout[billingAddress][countryCode]' => 'DE',
             'checkout[paymentMethod]' => $payment,
             'checkout[acceptTerms]' => '1',
-        ] + $overrides;
+        ];
         if ($form->has('checkout[email]')) {
             $values += ['checkout[email]' => 'gast@example.com'];
         }

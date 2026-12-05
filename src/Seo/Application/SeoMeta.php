@@ -181,7 +181,8 @@ final readonly class SeoMeta
 
     private function plain(?string $html): string
     {
-        $text = html_entity_decode(strip_tags((string) preg_replace('/<[^>]+>/', ' $0', (string) $html)), \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
+        $html = (string) preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', ' ', (string) $html);
+        $text = html_entity_decode(strip_tags((string) preg_replace('/<[^>]+>/', ' $0', $html)), \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
 
         return trim((string) preg_replace('/\s+/u', ' ', $text));
     }

@@ -6,6 +6,7 @@ namespace App\Admin\UI\Controller;
 
 use App\Admin\Domain\AdminUser;
 use App\Admin\UI\Admin\AdminUserCrudController;
+use App\Admin\UI\Admin\AuditLogCrudController;
 use App\Catalog\UI\Admin\CategoryCrudController;
 use App\Catalog\UI\Admin\ManufacturerCrudController;
 use App\Catalog\UI\Admin\MediaCrudController;
@@ -79,7 +80,7 @@ final class DashboardController extends AbstractDashboardController
 
     public function configureAssets(): Assets
     {
-        return Assets::new()->addCssFile('styles/admin.css');
+        return Assets::new()->addCssFile('styles/admin.css')->addAssetMapperEntry('admin');
     }
 
     public function configureUserMenu(UserInterface $user): UserMenu
@@ -125,6 +126,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(TaxClassCrudController::class, 'admin.menu.tax_classes', 'fa fa-percent')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToRoute('admin.menu.settings', 'fa fa-gear', 'admin_settings')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AdminUserCrudController::class, 'admin.menu.admin_users', 'fa fa-user-shield')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(AuditLogCrudController::class, 'admin.menu.audit_log', 'fa fa-clipboard-list')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToUrl('admin.menu.storefront', 'fa fa-store', '/')->setLinkTarget('_blank');
     }
 }

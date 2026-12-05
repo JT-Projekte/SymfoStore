@@ -1,5 +1,8 @@
 # yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
 parameters:
+    # Additional Content-Security-Policy sources per directive, e.g.
+    # { script-src: ['https://plausible.io'], connect-src: ['https://plausible.io'] }
+    symfostore.csp_extra: {}
 
 services:
     _defaults:

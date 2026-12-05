@@ -63,7 +63,7 @@
         {% if translation.description %}
             <section class="lg:col-span-2" aria-labelledby="product-description">
                 <h2 id="product-description" class="text-xl font-semibold">{{ 'product.description'|trans }}</h2>
-                <div class="prose-shop mt-3">{{ translation.description|raw }}</div>
+                <div class="prose-shop mt-3">{{ translation.description|sanitize_html('app.rich_text') }}</div>
             </section>
         {% endif %}
         {% if product.propertyValues is not empty %}

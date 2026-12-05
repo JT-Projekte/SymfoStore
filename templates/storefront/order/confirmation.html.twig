@@ -54,8 +54,8 @@
             <div class="flex justify-between text-base font-bold"><dt>{{ 'cart.total'|trans }}</dt><dd>{{ order.total|money }}</dd></div>
         </dl>
         <div class="mt-6 grid gap-6 text-sm sm:grid-cols-2">
-            <div><h3 class="font-semibold">{{ 'order.billing_address'|trans }}</h3><p class="mt-1">{{ order.billingAddress.lines|join('<br>')|raw }}</p></div>
-            {% if order.requiresShipping %}<div><h3 class="font-semibold">{{ 'order.shipping_address'|trans }}</h3><p class="mt-1">{{ order.shippingAddress.lines|join('<br>')|raw }}</p></div>{% endif %}
+            <div><h3 class="font-semibold">{{ 'order.billing_address'|trans }}</h3><p class="mt-1">{{ order.billingAddress.lines|map(l => l|e)|join('<br>')|raw }}</p></div>
+            {% if order.requiresShipping %}<div><h3 class="font-semibold">{{ 'order.shipping_address'|trans }}</h3><p class="mt-1">{{ order.shippingAddress.lines|map(l => l|e)|join('<br>')|raw }}</p></div>{% endif %}
         </div>
     </section>
 </div>
