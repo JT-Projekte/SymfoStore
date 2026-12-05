@@ -36,3 +36,4 @@ phpstan.neon
 /custom/*
 !/custom/README.md
 .php-version
+/config/reference.php
