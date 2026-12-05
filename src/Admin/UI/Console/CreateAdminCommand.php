@@ -28,9 +28,12 @@ final readonly class CreateAdminCommand
 
     public function __invoke(
         SymfonyStyle $io,
-        #[Argument('E-mail address')] string $email,
-        #[Argument('Display name')] string $name = 'Administrator',
-        #[Option('Role: admin, shop_manager, support or warehouse')] string $role = 'admin',
+        #[Argument('E-mail address')]
+        string $email,
+        #[Argument('Display name')]
+        string $name = 'Administrator',
+        #[Option('Role: admin, shop_manager, support or warehouse')]
+        string $role = 'admin',
     ): int {
         $adminRole = AdminRole::tryFrom('ROLE_'.strtoupper($role));
         if (null === $adminRole) {
