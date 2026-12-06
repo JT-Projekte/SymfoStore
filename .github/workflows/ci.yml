@@ -124,6 +124,22 @@ jobs:
                   curl -fsS -o /dev/null -w "product %{http_code}\n" http://localhost/t-shirts/basic-t-shirt
                   curl -fsS -o /dev/null -w "admin login %{http_code}\n" http://localhost/admin/login
                   curl -fsS http://localhost/ | grep -q 'Basic T-Shirt\|Unsere Empfehlungen'
+                  curl -fsS http://localhost/robots.txt | grep -q 'Sitemap:'
+                  curl -fsS http://localhost/sitemap.xml | grep -q '<sitemapindex'
+                  curl -fsSI http://localhost/ | grep -qi "content-security-policy: default-src 'self'"
+                  test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/install)" = 404
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  extensions: intl, zip, sodium
+                  tools: composer:v2
+            - name: Go-live browser test (Panther against the stack)
+              env:
+                  PANTHER_EXTERNAL_BASE_URI: http://localhost
+              run: |
+                  composer install --prefer-dist --no-progress --no-scripts
+                  export PATH="$CHROMEWEBDRIVER:$PATH"
+                  vendor/bin/phpunit --group e2e
             - name: Logs on failure
               if: failure()
               run: docker compose -f compose.yaml logs --tail=200

@@ -19,6 +19,11 @@ if ($_SERVER['APP_DEBUG']) {
  * Set SYMFOSTORE_TEST_DB_RESET=1 to force a rebuild.
  */
 (static function (): void {
+    // Browser tests against an external shop (tests/E2E) need no local database.
+    if ('' !== (string) ($_SERVER['PANTHER_EXTERNAL_BASE_URI'] ?? getenv('PANTHER_EXTERNAL_BASE_URI') ?: '')) {
+        return;
+    }
+
     $console = static function (string ...$args): Process {
         $process = new Process([\PHP_BINARY, __DIR__.'/../bin/console', ...$args, '--env=test', '--no-interaction'], dirname(__DIR__), null, null, 600);
         $process->run();

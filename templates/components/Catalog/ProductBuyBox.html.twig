@@ -3,7 +3,7 @@
 {% set price = this.price %}
 {% set available = this.available %}
 {% set locale = app.request.locale %}
-<div {{ attributes }} class="space-y-5" aria-busy="false" data-loading="attr(aria-busy)">
+<div {{ attributes }} class="space-y-5" data-loading="addClass(opacity-60)">
     <div>
         {% if price %}
             <p class="text-3xl font-bold {{ price.compareAt ? 'text-sale' : 'text-ink' }}">
