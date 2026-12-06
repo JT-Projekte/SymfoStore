@@ -7,6 +7,7 @@ namespace App\Order\Infrastructure\Messenger;
 use App\Content\Application\LegalTextProvider;
 use App\Content\Domain\LegalText;
 use App\Content\Domain\LegalTextType;
+use App\Order\Application\DigitalDelivery;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Application\Message\SendOrderMail;
 use App\Order\Domain\CreditNote;
@@ -38,6 +39,7 @@ final readonly class SendOrderMailHandler
         private ShopSettingsProvider $settings,
         private UrlGeneratorInterface $urls,
         private ClockInterface $clock,
+        private DigitalDelivery $digital,
     ) {
     }
 
@@ -67,6 +69,9 @@ final readonly class SendOrderMailHandler
                 }
                 break;
             case SendOrderMail::PAYMENT_RECEIVED:
+                $context['downloads'] = $this->digital->mailDownloads($order);
+                $context['license_keys'] = $this->digital->licenseKeys($order);
+                $context['link_days'] = $this->settings->get()->downloadLinkDays;
                 $invoice = null === $message->documentId ? null : $this->em->find(Invoice::class, Uuid::fromString($message->documentId));
                 if ($invoice instanceof Invoice) {
                     $attachments[] = [$this->invoices->readPdf($invoice), $invoice->getNumber().'.pdf'];

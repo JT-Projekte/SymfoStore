@@ -8,9 +8,7 @@
         {% for item in order.items %}
             <li class="p-3">
                 <div class="flex justify-between gap-4"><span>{{ item.quantity }} × {{ item.name }}</span><span>{{ item.total|money }}</span></div>
-                {% for file in downloads[item.id.toRfc4122] ?? [] %}
-                    <a href="{{ path('account_download', {itemId: item.id, fileId: file.id}) }}" class="mt-1 inline-block text-sm">⬇ {{ 'account.download'|trans({file: file.filename}) }}</a>
-                {% endfor %}
+                {{ include('storefront/order/_digital.html.twig') }}
             </li>
         {% endfor %}
     </ul>

@@ -71,6 +71,9 @@ class OrderItem
     #[ORM\Column(options: ['default' => false])]
     private bool $withdrawalExcluded = false;
 
+    #[ORM\Column(type: 'smallint', options: ['default' => 0])]
+    private int $downloadCount = 0;
+
     public function __construct(
         Order $order,
         ?Uuid $productId,
@@ -142,6 +145,16 @@ class OrderItem
     public function getProductType(): string
     {
         return $this->productType;
+    }
+
+    public function getDownloadCount(): int
+    {
+        return $this->downloadCount;
+    }
+
+    public function recordDownload(): void
+    {
+        ++$this->downloadCount;
     }
 
     public function isDigital(): bool

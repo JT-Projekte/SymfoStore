@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Order\UI\Storefront;
 
-use App\Catalog\Application\ProductFiles;
-use App\Catalog\Domain\ProductFile;
 use App\Customer\Domain\Customer;
+use App\Order\Application\DigitalDelivery;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Domain\CreditNote;
 use App\Order\Domain\Invoice;
@@ -16,7 +15,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
@@ -39,24 +37,17 @@ final class AccountOrderController extends AbstractController
     }
 
     #[Route(path: ['de' => '/konto/bestellungen/{number}', 'en' => '/en/account/orders/{number}'], name: 'account_order', requirements: ['number' => '[A-Za-z0-9-]+'], methods: ['GET'])]
-    public function show(string $number, ShipmentRecorder $shipments, ProductFiles $files): Response
+    public function show(string $number, ShipmentRecorder $shipments, DigitalDelivery $digital): Response
     {
         $order = $this->ownOrder($number);
-        $downloads = [];
-        if ($order->isPaid()) {
-            foreach ($order->getItems() as $item) {
-                if ($item->isDigital() && null !== $item->getProductId()) {
-                    $downloads[$item->getId()->toRfc4122()] = $files->filesOf($item->getProductId());
-                }
-            }
-        }
 
         return $this->render('storefront/customer/account/order.html.twig', [
             'order' => $order,
             'invoice' => $this->invoices->invoiceOf($order),
             'credit_notes' => $this->invoices->creditNotesOf($order),
             'shipments' => $shipments->shipmentsOf($order),
-            'downloads' => $downloads,
+            'downloads' => $digital->downloads($order),
+            'license_keys' => $digital->licenseKeys($order),
         ])->setPrivate();
     }
 
@@ -77,35 +68,6 @@ final class AccountOrderController extends AbstractController
         $response = new Response($this->invoices->readPdf($document));
         $response->headers->set('Content-Type', 'application/pdf');
         $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $document->getNumber().'.pdf'));
-
-        return $response->setPrivate();
-    }
-
-    /**
-     * Download of a purchased digital product (phase 4 adds expiring signed links for guests).
-     */
-    #[Route(path: ['de' => '/konto/download/{itemId}/{fileId}', 'en' => '/en/account/download/{itemId}/{fileId}'], name: 'account_download', methods: ['GET'])]
-    public function download(string $itemId, string $fileId, ProductFiles $files): StreamedResponse
-    {
-        $file = $files->find($fileId);
-        $item = null;
-        foreach ($this->em->getRepository(Order::class)->findBy(['customer' => $this->customer()]) as $order) {
-            if ($order->isPaid() && !$order->isCancelled()) {
-                $item ??= $order->findItem($itemId);
-            }
-        }
-        if (!$file instanceof ProductFile || null === $item || !$item->isDigital() || !$file->getProduct()->getId()->equals($item->getProductId() ?? Uuid::v4())) {
-            throw $this->createNotFoundException();
-        }
-
-        $stream = $files->stream($file);
-        $response = new StreamedResponse(static function () use ($stream): void {
-            fpassthru($stream);
-            fclose($stream);
-        });
-        $response->headers->set('Content-Type', $file->getMimeType());
-        $response->headers->set('Content-Length', (string) $file->getSize());
-        $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $file->getFilename()));
 
         return $response->setPrivate();
     }

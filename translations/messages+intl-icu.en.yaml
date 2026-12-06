@@ -51,6 +51,7 @@ admin:
     action:
         archive: Archive
         create_redirect: 'Create redirect'
+        import_keys: 'Import keys'
         new_version: 'New version'
         publish: Publish
         reset_2fa: 'Reset 2FA'
@@ -80,6 +81,8 @@ admin:
         customers: Customers
         legal_text: 'Legal text'
         legal_texts: 'Legal texts'
+        license_key: 'License key'
+        license_keys: 'License keys'
         manufacturer: Manufacturer
         manufacturers: Manufacturers
         media: 'Media item'
@@ -114,6 +117,7 @@ admin:
         actor: User
         additional_prices: 'Tier and customer group prices'
         alt: 'Alt text'
+        assigned_at: 'Assigned at'
         base_unit: 'Base price unit'
         carrier: Carrier
         categories: Categories
@@ -126,7 +130,7 @@ admin:
         content_milli: 'Content in 1/1000 unit'
         countries: Countries
         country: Country
-        created_at: Created
+        created_at: 'Created at'
         created_by: 'Created by'
         customer: Customer
         customer_group: 'Customer group'
@@ -158,6 +162,7 @@ admin:
         last_login: 'Last login'
         last_name: 'Last name'
         last_seen_at: 'Last seen'
+        license_codes: Keys
         locale: Language
         logo: Logo
         main_category: 'Main category'
@@ -174,6 +179,7 @@ admin:
         newsletter_opt_in_ip: 'Newsletter consent IP'
         occurred_at: Time
         option_values: 'Variant options'
+        order: Order
         order_number: Number
         order_state: Status
         packstation: 'Parcel lockers allowed'
@@ -242,6 +248,7 @@ admin:
         cancelled: 'The order was cancelled.'
         completed: 'The order was completed.'
         invoice_issued: 'The invoice was issued.'
+        keys_imported: '{count} keys imported, {skipped} skipped.'
         legal_text_published: 'The new version was published.'
         media_uploaded: 'Files uploaded.'
         note_added: 'The note was saved.'
@@ -263,6 +270,8 @@ admin:
         from_path: 'Old path without domain, e.g. /old-page.html'
         html_allowed: 'Basic HTML is allowed.'
         legal_text_versions: 'Legal texts are never overwritten: every change creates a new version. Orders store which version was accepted.'
+        license_codes: 'One key per line. Existing keys are skipped.'
+        license_keys: 'Keys are assigned automatically on payment (one per purchased unit, oldest first). Missing keys are noted on the order.'
         main_category: 'Determines the URL and breadcrumbs.'
         media_remove: 'Order by position (0 = cover image). Removing only detaches the image.'
         minor_units: 'Amount in cents, e.g. 5000 = €50.00.'
@@ -295,6 +304,7 @@ admin:
         customers: Customers
         dashboard: Dashboard
         legal_texts: 'Legal texts'
+        license_keys: 'License keys'
         manufacturers: Manufacturers
         media: Media
         not_found_log: '404 log'
@@ -373,6 +383,9 @@ admin:
         currency: Currency
         default_locale: 'Default language'
         display_gross_prices: 'Show gross prices (B2C)'
+        download_limit: 'Downloads per purchased item'
+        download_limit_help: '0 = unlimited'
+        download_link_days: 'Validity of download links in mails (days)'
         enabled_locales: 'Active languages'
         iban: IBAN
         lucid_number: 'LUCID registration number'
@@ -567,6 +580,11 @@ customer:
     verify:
         invalid: 'The confirmation link is invalid.'
         success: 'Thank you! Your email address is confirmed. You can sign in now.'
+download:
+    expired_text: 'This download link has expired or is invalid. Your order confirmation or customer account gives you a new link. Questions: {email}'
+    expired_title: 'Download not available'
+    license_keys: 'License keys'
+    limit_reached: 'The download limit for this item has been reached. Please contact {email}.'
 ean:
     invalid: 'Please enter a valid EAN (8, 12, 13 or 14 digits).'
 email:
@@ -581,6 +599,8 @@ email:
             subject: 'Your order {number} at {shop}'
             text: 'thank you for your order {number} of {date}. We confirm its receipt.'
         digital_consent: 'On {date} you expressly agreed that we begin supplying the digital content before the withdrawal period expires and acknowledged that you thereby lose your right of withdrawal.'
+        digital_hint: 'The download links are valid for {days} days. Afterwards your order confirmation gives you new links.'
+        digital_title: 'Your downloads and licenses'
         greeting: 'Hello {name},'
         legal_attached: 'Attached you find the withdrawal policy, the model withdrawal form and our terms and conditions.'
         payment_received:
@@ -629,6 +649,7 @@ history:
     credit_note_issued: 'Credit note {number} for {amount} issued'
     digital_delivery: 'Digital items provided'
     invoice_issued: 'Invoice {number} issued'
+    license_keys_missing: 'License keys missing: {count} × {sku} – please deliver them'
     mail_sent: 'Email sent: {type}'
     note: 'Note: {note}'
     paid: 'Order paid'

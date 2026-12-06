@@ -51,6 +51,7 @@ admin:
     action:
         archive: Archivieren
         create_redirect: 'Weiterleitung anlegen'
+        import_keys: 'Schlüssel importieren'
         new_version: 'Neue Version'
         publish: Veröffentlichen
         reset_2fa: '2FA zurücksetzen'
@@ -80,6 +81,8 @@ admin:
         customers: Kunden
         legal_text: Rechtstext
         legal_texts: Rechtstexte
+        license_key: Lizenzschlüssel
+        license_keys: Lizenzschlüssel
         manufacturer: Hersteller
         manufacturers: Hersteller
         media: Medium
@@ -114,6 +117,7 @@ admin:
         actor: Benutzer
         additional_prices: 'Staffel- und Kundengruppenpreise'
         alt: Alternativtext
+        assigned_at: 'Zugewiesen am'
         base_unit: Grundpreis-Einheit
         carrier: Versanddienstleister
         categories: Kategorien
@@ -126,7 +130,7 @@ admin:
         content_milli: 'Inhalt in 1/1000 Einheit'
         countries: Länder
         country: Land
-        created_at: Erstellt
+        created_at: 'Angelegt am'
         created_by: 'Erstellt von'
         customer: Kunde
         customer_group: Kundengruppe
@@ -158,6 +162,7 @@ admin:
         last_login: 'Letzter Login'
         last_name: Nachname
         last_seen_at: Zuletzt
+        license_codes: Schlüssel
         locale: Sprache
         logo: Logo
         main_category: Hauptkategorie
@@ -174,6 +179,7 @@ admin:
         newsletter_opt_in_ip: 'Newsletter-Einwilligung IP'
         occurred_at: Zeitpunkt
         option_values: Variantenoptionen
+        order: Bestellung
         order_number: Nummer
         order_state: Status
         packstation: 'Packstation möglich'
@@ -242,6 +248,7 @@ admin:
         cancelled: 'Die Bestellung wurde storniert.'
         completed: 'Die Bestellung wurde abgeschlossen.'
         invoice_issued: 'Die Rechnung wurde erstellt.'
+        keys_imported: '{count} Schlüssel importiert, {skipped} übersprungen.'
         legal_text_published: 'Die neue Version wurde veröffentlicht.'
         media_uploaded: 'Die Dateien wurden hochgeladen.'
         note_added: 'Die Notiz wurde gespeichert.'
@@ -263,6 +270,8 @@ admin:
         from_path: 'Alter Pfad ohne Domain, z. B. /alte-seite.html'
         html_allowed: 'Einfaches HTML ist erlaubt.'
         legal_text_versions: 'Rechtstexte werden nie überschrieben: Jede Änderung erzeugt eine neue Version. Bestellungen speichern, welche Version akzeptiert wurde.'
+        license_codes: 'Ein Schlüssel pro Zeile. Bereits vorhandene Schlüssel werden übersprungen.'
+        license_keys: 'Schlüssel werden bei Zahlungseingang automatisch zugewiesen (einer pro gekaufter Einheit, ältester zuerst). Fehlen Schlüssel, erscheint ein Hinweis in der Bestellung.'
         main_category: 'Bestimmt die URL und die Brotkrumen-Navigation.'
         media_remove: 'Reihenfolge über die Position (0 = Titelbild). Entfernen löst nur die Zuordnung.'
         minor_units: 'Betrag in Cent, z. B. 5000 = 50,00 €.'
@@ -295,6 +304,7 @@ admin:
         customers: Kunden
         dashboard: Dashboard
         legal_texts: Rechtstexte
+        license_keys: Lizenzschlüssel
         manufacturers: Hersteller
         media: Medien
         not_found_log: 404-Protokoll
@@ -373,6 +383,9 @@ admin:
         currency: Währung
         default_locale: Standardsprache
         display_gross_prices: 'Bruttopreise anzeigen (B2C)'
+        download_limit: 'Downloads pro gekauftem Artikel'
+        download_limit_help: '0 = unbegrenzt'
+        download_link_days: 'Gültigkeit der Download-Links in E-Mails (Tage)'
         enabled_locales: 'Aktive Sprachen'
         iban: IBAN
         lucid_number: LUCID-Registrierungsnummer
@@ -567,6 +580,11 @@ customer:
     verify:
         invalid: 'Der Bestätigungslink ist ungültig.'
         success: 'Vielen Dank! Ihre E-Mail-Adresse ist bestätigt. Sie können sich jetzt anmelden.'
+download:
+    expired_text: 'Dieser Download-Link ist abgelaufen oder ungültig. Über Ihre Bestellbestätigung oder Ihr Kundenkonto erhalten Sie einen neuen Link. Bei Fragen: {email}'
+    expired_title: 'Download nicht verfügbar'
+    license_keys: Lizenzschlüssel
+    limit_reached: 'Das Download-Limit für diesen Artikel ist erreicht. Bitte wenden Sie sich an {email}.'
 ean:
     invalid: 'Bitte eine gültige EAN (8, 12, 13 oder 14 Ziffern) eingeben.'
 email:
@@ -581,6 +599,8 @@ email:
             subject: 'Ihre Bestellung {number} bei {shop}'
             text: 'vielen Dank für Ihre Bestellung {number} vom {date}. Hiermit bestätigen wir den Eingang.'
         digital_consent: 'Sie haben am {date} ausdrücklich zugestimmt, dass wir vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Inhalte beginnen, und bestätigt, dass Sie dadurch Ihr Widerrufsrecht verlieren.'
+        digital_hint: 'Die Download-Links sind {days} Tage gültig. Danach erhalten Sie neue Links über Ihre Bestellbestätigung.'
+        digital_title: 'Ihre Downloads und Lizenzen'
         greeting: 'Hallo {name},'
         legal_attached: 'Im Anhang finden Sie die Widerrufsbelehrung, das Muster-Widerrufsformular und unsere AGB.'
         payment_received:
@@ -629,6 +649,7 @@ history:
     credit_note_issued: 'Gutschrift {number} über {amount} erstellt'
     digital_delivery: 'Digitale Artikel bereitgestellt'
     invoice_issued: 'Rechnung {number} erstellt'
+    license_keys_missing: 'Lizenzschlüssel fehlen: {count} × {sku} – bitte nachliefern'
     mail_sent: 'E-Mail gesendet: {type}'
     note: 'Notiz: {note}'
     paid: 'Bestellung bezahlt'

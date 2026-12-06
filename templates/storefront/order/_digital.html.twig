@@ -1,0 +1,11 @@
+{# Downloads and license keys of one order item. Expects: item, downloads, license_keys #}
+{% set item_id = item.id.toRfc4122 %}
+{% for download in downloads[item_id] ?? [] %}
+    <a href="{{ download.url }}" class="mt-1 inline-block text-sm" rel="nofollow">⬇ {{ 'account.download'|trans({file: download.file.filename}) }}</a>
+{% endfor %}
+{% if license_keys[item_id] ?? false %}
+    <p class="mt-2 text-sm font-semibold">{{ 'download.license_keys'|trans }}</p>
+    <ul class="mt-1 space-y-1">
+        {% for code in license_keys[item_id] %}<li><code class="rounded bg-surface px-2 py-1 text-sm">{{ code }}</code></li>{% endfor %}
+    </ul>
+{% endif %}

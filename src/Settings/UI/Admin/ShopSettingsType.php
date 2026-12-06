@@ -54,6 +54,8 @@ final class ShopSettingsType extends AbstractType
             ->add('iban', TextType::class, ['label' => 'admin.settings.iban'] + $optional)
             ->add('bic', TextType::class, ['label' => 'admin.settings.bic'] + $optional)
             ->add('bankName', TextType::class, ['label' => 'admin.settings.bank_name'] + $optional)
+            ->add('downloadLimit', IntegerType::class, ['label' => 'admin.settings.download_limit', 'help' => 'admin.settings.download_limit_help'])
+            ->add('downloadLinkDays', IntegerType::class, ['label' => 'admin.settings.download_link_days'])
             ->add('productTitleTemplate', TextType::class, ['label' => 'admin.settings.product_title_template', 'help' => 'admin.settings.template_help'])
             ->add('productDescriptionTemplate', TextType::class, ['label' => 'admin.settings.product_description_template', 'help' => 'admin.settings.template_help'])
             ->add('categoryTitleTemplate', TextType::class, ['label' => 'admin.settings.category_title_template', 'help' => 'admin.settings.template_help'])

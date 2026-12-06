@@ -147,6 +147,16 @@ class ShopSettings implements Timestampable
     #[Assert\NotBlank]
     public string $categoryTitleTemplate = '{name} | {shop}';
 
+    /** Downloads per purchased digital item; 0 = unlimited. */
+    #[ORM\Column(type: 'smallint', options: ['default' => 10])]
+    #[Assert\Range(min: 0, max: 1000)]
+    public int $downloadLimit = 10;
+
+    /** Validity of download links sent by mail, in days. */
+    #[ORM\Column(type: 'smallint', options: ['default' => 30])]
+    #[Assert\Range(min: 1, max: 365)]
+    public int $downloadLinkDays = 30;
+
     /** Content of /robots.txt; empty = built-in default. */
     #[ORM\Column(type: 'text', nullable: true)]
     public ?string $robotsTxt = null;

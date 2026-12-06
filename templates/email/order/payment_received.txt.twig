@@ -5,5 +5,10 @@
 
 {{ shipment.trackingUrl }}
 {% endif %}
+{% for item in order.items %}{% for download in downloads[item.id.toRfc4122] ?? [] %}
+{{ item.name }}: {{ download.url }}
+{% endfor %}{% for code in license_keys[item.id.toRfc4122] ?? [] %}
+{{ item.name }}: {{ code }}
+{% endfor %}{% endfor %}
 
 {{ orderUrl }}
