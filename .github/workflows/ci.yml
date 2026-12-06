@@ -17,7 +17,7 @@ jobs:
         name: Code quality
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: '8.3'
@@ -79,7 +79,7 @@ jobs:
             DATABASE_URL: mysql://root:root@127.0.0.1:3306/symfostore?serverVersion=${{ matrix.server-version }}&charset=utf8mb4
             APP_SECRET: ci
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: ${{ matrix.php }}
@@ -109,7 +109,7 @@ jobs:
         name: Docker stack smoke test
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - name: Build and start the production stack
               env:
                   SERVER_NAME: ':80'
