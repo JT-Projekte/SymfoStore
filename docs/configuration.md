@@ -65,3 +65,18 @@ flysystem:
                 bucket: 'shop-media'
             public_url: 'https://shop-media.example.com'
 ```
+
+## Search (optional Meilisearch)
+
+Out of the box the shop searches with MySQL full-text search – no extra service needed. For
+typo-tolerant search ("Kermikbecher" finds "Keramikbecher") start Meilisearch and set:
+
+```dotenv
+MEILISEARCH_URL=http://meilisearch:7700   # Docker: docker compose --profile search up -d
+MEILISEARCH_KEY=<master key>
+```
+
+Then build the index once with `bin/console symfostore:search:reindex`. Afterwards products are
+re-indexed automatically in the background when they change. Searches with filters or a price/name
+sort, and every search while Meilisearch is unreachable, use the MySQL search, so the shop never
+loses its search.
