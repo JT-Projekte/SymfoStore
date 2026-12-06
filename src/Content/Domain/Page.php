@@ -32,7 +32,7 @@ class Page implements Timestampable, \Stringable
     private Uuid $id;
 
     #[ORM\Column(length: 10)]
-    #[Assert\Choice([self::PAGE, self::POST])]
+    #[Assert\Choice(choices: [self::PAGE, self::POST])]
     private string $type = self::POST;
 
     #[ORM\Column(length: 5)]

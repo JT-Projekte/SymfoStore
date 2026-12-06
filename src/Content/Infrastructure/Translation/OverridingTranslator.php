@@ -47,7 +47,7 @@ final class OverridingTranslator implements TranslatorInterface, TranslatorBagIn
         if (null === $id) {
             return '';
         }
-        if ((null === $domain || 'messages' === $domain)) {
+        if (null === $domain || 'messages' === $domain) {
             $locale ??= $this->inner->getLocale();
             $message = $this->overrides()[$locale][$id] ?? null;
             if (null !== $message) {

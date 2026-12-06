@@ -19,6 +19,8 @@ use App\Content\UI\Admin\PageCrudController;
 use App\Content\UI\Admin\TranslationOverrideCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
+use App\Integration\UI\Admin\ApiTokenCrudController;
+use App\Integration\UI\Admin\WebhookEndpointCrudController;
 use App\Marketing\UI\Admin\NewsletterSubscriberCrudController;
 use App\Order\UI\Admin\LicenseKeyCrudController;
 use App\Order\UI\Admin\OrderCrudController;
@@ -140,6 +142,8 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToRoute('admin.menu.settings', 'fa fa-gear', 'admin_settings')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AdminUserCrudController::class, 'admin.menu.admin_users', 'fa fa-user-shield')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AuditLogCrudController::class, 'admin.menu.audit_log', 'fa fa-clipboard-list')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(ApiTokenCrudController::class, 'admin.menu.api_tokens', 'fa fa-key')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(WebhookEndpointCrudController::class, 'admin.menu.webhooks', 'fa fa-satellite-dish')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToUrl('admin.menu.storefront', 'fa fa-store', '/')->setLinkTarget('_blank');
     }
 }

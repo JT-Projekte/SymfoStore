@@ -47,7 +47,7 @@ class Promotion implements Timestampable, \Stringable
     private bool $active = true;
 
     #[ORM\Column(length: 12)]
-    #[Assert\Choice([self::PERCENTAGE, self::FIXED])]
+    #[Assert\Choice(choices: [self::PERCENTAGE, self::FIXED])]
     private string $discountType = self::PERCENTAGE;
 
     /** Percentage in basis points (1000 = 10 %) or fixed amount in minor units. */

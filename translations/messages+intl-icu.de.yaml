@@ -58,6 +58,9 @@ admin:
         publish: Veröffentlichen
         reset_2fa: '2FA zurücksetzen'
         upload: Hochladen
+    api:
+        scope_read: Lesen
+        scope_write: 'Lesen und schreiben'
     audit:
         create: Angelegt
         delete: Gelöscht
@@ -71,6 +74,8 @@ admin:
     entity:
         admin_user: Admin-Benutzer
         admin_users: Admin-Benutzer
+        api_token: API-Zugang
+        api_tokens: API-Zugänge
         audit_entry: Protokolleintrag
         audit_log: Änderungsprotokoll
         categories: Kategorien
@@ -121,6 +126,8 @@ admin:
         tax_classes: Steuerklassen
         text_override: 'Eigener Text'
         text_overrides: 'Texte & E-Mails'
+        webhook: Webhook
+        webhooks: Webhooks
     field:
         action: Aktion
         active: Aktiv
@@ -159,6 +166,7 @@ admin:
         ean: EAN
         email: E-Mail
         entity_type: Objekttyp
+        events: Ereignisse
         excerpt: Kurztext
         featured: 'Auf Startseite empfehlen'
         filename: Dateiname
@@ -175,10 +183,14 @@ admin:
         id: ID
         image: Bild
         items: Artikel
+        last_delivery_at: 'Letzte Zustellung'
+        last_error: 'Letzter Fehler'
         last_hit_at: 'Letzter Aufruf'
         last_login: 'Letzter Login'
         last_name: Nachname
         last_seen_at: Zuletzt
+        last_status: 'Letzter Status'
+        last_used_at: 'Zuletzt verwendet'
         license_codes: Schlüssel
         locale: Sprache
         logo: Logo
@@ -221,12 +233,14 @@ admin:
         requested_at: 'Eingegangen am'
         review_reply: 'Öffentliche Antwort'
         roles: Rollen
+        scope: Berechtigung
         seo_snippet: 'Vorschau Suchergebnis'
         shipped: Versendet
         shipping_rates: Preisstaffeln
         shipping_state: Versand
         short_description: Kurzbeschreibung
         show_in_navigation: 'In Navigation anzeigen'
+        signing_secret: Signatur-Secret
         size: 'Größe (Bytes)'
         sku: 'Artikelnummer (SKU)'
         slug: URL-Slug
@@ -240,6 +254,7 @@ admin:
         text: Text
         title: Titel
         to_path: Nach
+        token: Token
         total: Summe
         tracking_number: Sendungsnummer
         tracking_url_template: Tracking-URL
@@ -251,6 +266,7 @@ admin:
         up_to: 'bis (g bzw. Cent)'
         updated_at: Geändert
         upload_images: 'Bilder hochladen'
+        url: URL
         usage_limit: 'Max. Einlösungen'
         used_count: Eingelöst
         valid_from: 'Gültig ab'
@@ -268,6 +284,7 @@ admin:
         withdrawal_excluded: 'Vom Widerruf ausgeschlossen'
         zone: Zone
     flash:
+        api_token_created: 'Neuer API-Zugang – Token jetzt kopieren, er wird nur einmal angezeigt: {token}'
         cancelled: 'Die Bestellung wurde storniert.'
         completed: 'Die Bestellung wurde abgeschlossen.'
         dhl_label_created: 'Das DHL-Label wurde erstellt und die Sendung erfasst.'
@@ -286,6 +303,7 @@ admin:
     help:
         additional_prices: 'Eine Kundengruppe mit eigenen Preisen nutzt nur diese. Innerhalb gilt die Staffel mit der höchsten erreichten Menge.'
         alt: 'Beschreibt das Bild für Screenreader und Suchmaschinen.'
+        api_tokens: 'Zugänge für die REST-API unter /api (z. B. für Warenwirtschaft oder Versanddienstleister). „Lesen“ erlaubt Produkte, Bestand und Bestellungen abzurufen, „Lesen und schreiben“ zusätzlich Bestand und Sendungen zu melden. Dokumentation: /api/docs.jsonopenapi'
         base_price: 'Für Waren nach Gewicht/Volumen (PAngV), z. B. 500 g → Einheit kg, Inhalt 500.'
         code: 'Technischer Name, z. B. farbe oder groesse.'
         compare_at_price: 'Optional. Wird nur angezeigt, wenn er höher als der Preis ist (inkl. Hinweis auf den niedrigsten Preis der letzten 30 Tage).'
@@ -320,6 +338,8 @@ admin:
         up_to: 'Leer = ohne Obergrenze. Die kleinste passende Staffel gilt.'
         variant_option: 'Werte dieser Eigenschaft können Varianten unterscheiden (z. B. Größe, Farbe).'
         variants: 'Jedes Produkt hat mindestens eine Variante. Einfache Produkte haben genau eine Variante ohne Optionen.'
+        webhook_secret: 'Prüfen Sie beim Empfang den Header X-SymfoStore-Signature: sha256=HMAC-SHA256(Rohdaten, Secret).'
+        webhooks: 'Bei den gewählten Ereignissen sendet der Shop die Bestellung als JSON per POST an die URL. Fehlgeschlagene Zustellungen werden dreimal wiederholt.'
         withdrawal_excluded: 'Nur für gesetzliche Ausnahmen (§ 312g Abs. 2 BGB), z. B. nach Kundenspezifikation angefertigte Waren oder versiegelte Hygieneartikel nach Entsiegelung.'
     login:
         email: E-Mail
@@ -328,6 +348,7 @@ admin:
         submit: Anmelden
     menu:
         admin_users: Admin-Benutzer
+        api_tokens: API-Zugänge
         audit_log: Änderungsprotokoll
         catalog: Katalog
         categories: Kategorien
@@ -360,6 +381,7 @@ admin:
         system: System
         tax_classes: Steuerklassen
         text_overrides: 'Texte & E-Mails'
+        webhooks: Webhooks
     order:
         add_note: 'Interne Notiz'
         cancel: Stornieren

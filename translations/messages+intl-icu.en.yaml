@@ -58,6 +58,9 @@ admin:
         publish: Publish
         reset_2fa: 'Reset 2FA'
         upload: Upload
+    api:
+        scope_read: Read
+        scope_write: 'Read and write'
     audit:
         create: Created
         delete: Deleted
@@ -71,6 +74,8 @@ admin:
     entity:
         admin_user: 'Admin user'
         admin_users: 'Admin users'
+        api_token: 'API access'
+        api_tokens: 'API access'
         audit_entry: 'Log entry'
         audit_log: 'Audit log'
         categories: Categories
@@ -121,6 +126,8 @@ admin:
         tax_classes: 'Tax classes'
         text_override: 'Own text'
         text_overrides: 'Texts & e-mails'
+        webhook: Webhook
+        webhooks: Webhooks
     field:
         action: Action
         active: Active
@@ -159,6 +166,7 @@ admin:
         ean: EAN
         email: Email
         entity_type: 'Object type'
+        events: Events
         excerpt: Excerpt
         featured: 'Feature on home page'
         filename: 'File name'
@@ -175,10 +183,14 @@ admin:
         id: ID
         image: Image
         items: Items
+        last_delivery_at: 'Last delivery'
+        last_error: 'Last error'
         last_hit_at: 'Last hit'
         last_login: 'Last login'
         last_name: 'Last name'
         last_seen_at: 'Last seen'
+        last_status: 'Last status'
+        last_used_at: 'Last used'
         license_codes: Keys
         locale: Language
         logo: Logo
@@ -221,12 +233,14 @@ admin:
         requested_at: 'Received at'
         review_reply: 'Public reply'
         roles: Roles
+        scope: Permission
         seo_snippet: 'Search result preview'
         shipped: Shipped
         shipping_rates: 'Price tiers'
         shipping_state: Shipping
         short_description: 'Short description'
         show_in_navigation: 'Show in navigation'
+        signing_secret: 'Signing secret'
         size: 'Size (bytes)'
         sku: SKU
         slug: 'URL slug'
@@ -240,6 +254,7 @@ admin:
         text: Text
         title: Title
         to_path: To
+        token: Token
         total: Total
         tracking_number: 'Tracking number'
         tracking_url_template: 'Tracking URL'
@@ -251,6 +266,7 @@ admin:
         up_to: 'up to (g or cents)'
         updated_at: Updated
         upload_images: 'Upload images'
+        url: URL
         usage_limit: 'Max. redemptions'
         used_count: Redeemed
         valid_from: 'Valid from'
@@ -268,6 +284,7 @@ admin:
         withdrawal_excluded: 'Excluded from withdrawal'
         zone: Zone
     flash:
+        api_token_created: 'New API access – copy the token now, it is shown only once: {token}'
         cancelled: 'The order was cancelled.'
         completed: 'The order was completed.'
         dhl_label_created: 'The DHL label has been created and the shipment recorded.'
@@ -286,6 +303,7 @@ admin:
     help:
         additional_prices: 'A customer group with own prices uses only those. Within them, the tier with the highest reached quantity applies.'
         alt: 'Describes the image for screen readers and search engines.'
+        api_tokens: 'Access for the REST API under /api (e.g. ERP or fulfilment). "Read" allows fetching products, stock and orders; "Read and write" additionally reporting stock and shipments. Documentation: /api/docs.jsonopenapi'
         base_price: 'For goods sold by weight/volume (PAngV), e.g. 500 g → unit kg, content 500.'
         code: 'Technical name, e.g. color or size.'
         compare_at_price: 'Optional. Only shown when higher than the price (with the lowest price of the last 30 days).'
@@ -320,6 +338,8 @@ admin:
         up_to: 'Empty = no upper limit. The smallest matching tier applies.'
         variant_option: 'Values of this property can distinguish variants (e.g. size, colour).'
         variants: 'Every product has at least one variant. Simple products have exactly one variant without options.'
+        webhook_secret: 'Verify the header X-SymfoStore-Signature: sha256=HMAC-SHA256(raw body, secret) when receiving.'
+        webhooks: 'For the selected events the shop POSTs the order as JSON to the URL. Failed deliveries are retried three times.'
         withdrawal_excluded: 'Only for statutory exceptions (§ 312g (2) BGB), e.g. goods made to customer specifications or sealed hygiene products once unsealed.'
     login:
         email: Email
@@ -328,6 +348,7 @@ admin:
         submit: 'Sign in'
     menu:
         admin_users: 'Admin users'
+        api_tokens: 'API access'
         audit_log: 'Audit log'
         catalog: Catalog
         categories: Categories
@@ -360,6 +381,7 @@ admin:
         system: System
         tax_classes: 'Tax classes'
         text_overrides: 'Texts & e-mails'
+        webhooks: Webhooks
     order:
         add_note: 'Internal note'
         cancel: 'Cancel order'
