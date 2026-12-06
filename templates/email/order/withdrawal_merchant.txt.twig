@@ -1,0 +1,3 @@
+{{ 'email.order.withdrawal_merchant.text'|trans({number: order.number, email: order.email, date: return.requestedAt|format_datetime('medium', 'medium', locale: locale), channel: return.channel}, 'messages', locale) }}
+{% for item in return.items %}- {{ item.quantity }} × {{ item.name }} ({{ item.sku }})
+{% endfor %}

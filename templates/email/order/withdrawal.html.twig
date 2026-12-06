@@ -1,0 +1,8 @@
+{% extends 'email/layout.html.twig' %}
+{% block content %}
+    <p>{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}</p>
+    <p>{{ 'email.order.withdrawal.text'|trans({number: order.number, date: return.requestedAt|format_datetime('medium', 'medium', locale: locale)}, 'messages', locale) }}</p>
+    <ul style="padding-left:18px;font-size:14px;">{% for item in return.items %}<li>{{ item.quantity }} × {{ item.name }}</li>{% endfor %}</ul>
+    {% if return.reason %}<p style="font-size:13px;color:#6b7280;">{{ 'withdrawal.reason'|trans({}, 'messages', locale) }}: {{ return.reason }}</p>{% endif %}
+    <p>{{ 'email.order.withdrawal.next_steps'|trans({}, 'messages', locale) }}</p>
+{% endblock %}

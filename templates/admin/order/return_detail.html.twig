@@ -1,0 +1,19 @@
+{% extends '@EasyAdmin/crud/detail.html.twig' %}
+{% set ret = entity.instance %}
+{% block main %}
+    {{ parent() }}
+    <div class="card mt-3"><div class="card-body">
+        <h2 class="h6">{{ 'admin.return.process'|trans }}</h2>
+        <p class="small text-muted">{{ 'admin.return.help'|trans }}</p>
+        <form method="post" action="{{ path('admin_order_return_state', {entityId: ret.id}) }}" class="row g-2">
+            <input type="hidden" name="_token" value="{{ csrf_token('return_action') }}">
+            <div class="col-md-4"><label class="form-label" for="state">{{ 'admin.field.state'|trans }}</label>
+                <select id="state" name="state" class="form-select">
+                    {% for s in ['requested', 'accepted', 'received', 'rejected', 'closed'] %}<option value="{{ s }}" {{ ret.state == s ? 'selected' }}>{{ ('return.state.' ~ s)|trans }}</option>{% endfor %}
+                </select></div>
+            <div class="col-md-6"><label class="form-label" for="note">{{ 'admin.order.reason'|trans }}</label><input id="note" name="note" class="form-control" value="{{ ret.merchantNote }}"></div>
+            <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">{{ 'action.save'|trans }}</button></div>
+        </form>
+        <p class="mt-3 small"><a href="{{ ea_url().setController('App\\Order\\UI\\Admin\\OrderCrudController').setAction('detail').setEntityId(ret.order.id) }}">{{ 'admin.entity.order'|trans }} {{ ret.order.number }} →</a> {{ 'admin.return.refund_hint'|trans }}</p>
+    </div></div>
+{% endblock %}

@@ -16,6 +16,7 @@ final readonly class SendOrderMail implements AsyncMessage
     public const string SHIPPED = 'shipped';
     public const string CANCELLED = 'cancelled';
     public const string REFUNDED = 'refunded';
+    public const string WITHDRAWAL = 'withdrawal';
 
     public function __construct(
         public string $orderId,

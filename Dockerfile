@@ -53,10 +53,11 @@ COPY composer.json composer.lock symfony.lock ./
 RUN set -eux; composer install --no-cache --prefer-dist --no-dev --no-autoloader --no-scripts --no-progress
 
 COPY . ./
+# The class map is not authoritative: merchant code in custom/ is mounted at runtime.
 RUN set -eux; \
     rm -rf var/cache var/log; \
     mkdir -p var/cache var/log var/storage/private public/media/uploads custom; \
-    composer dump-autoload --classmap-authoritative --no-dev; \
+    composer dump-autoload --optimize --no-dev; \
     composer dump-env prod; \
     APP_SECRET=build php bin/console tailwind:build --minify; \
     APP_SECRET=build php bin/console importmap:install; \

@@ -3,9 +3,15 @@
 {% set locale = app.request.locale %}
 {% set cover = product.coverImage %}
 
-{% block title %}{{ translation.metaTitle ?: (translation.name ~ ' | ' ~ shop_settings().shopName) }}{% endblock %}
-{% block meta_description %}{{ translation.metaDescription ?: (translation.shortDescription ?: translation.description)|striptags|u.truncate(155, '…') }}{% endblock %}
+{% block title %}{{ seo_product_title(product, locale) }}{% endblock %}
+{% block meta_description %}{{ seo_product_description(product, locale) }}{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ product_url(product, locale, true) }}">{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_image %}{% if cover %}<meta property="og:image" content="{{ cover.path|imagine_filter('og') }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% endif %}{% endblock %}
+{% block structured_data %}
+    {{ jsonld_product(product, locale, product_url(product, locale, true), cover ? cover.path|imagine_filter('detail_2x') : null)|jsonld }}
+    {{ jsonld_breadcrumbs([{name: 'nav.home'|trans, url: url('home', {_locale: locale})}]|merge(breadcrumbs|map(c => {name: c.name(locale), url: category_url(c, locale, true)}))|merge([{name: translation.name, url: product_url(product, locale, true)}]))|jsonld }}
+{% endblock %}
 {% block preload %}
     {% if cover %}<link rel="preload" as="image" href="{{ cover.path|imagine_filter('detail') }}" imagesrcset="{{ cover.path|imagine_filter('detail') }} 800w, {{ cover.path|imagine_filter('detail_2x') }} 1600w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high">{% endif %}
 {% endblock %}
@@ -57,7 +63,7 @@
         {% if translation.description %}
             <section class="lg:col-span-2" aria-labelledby="product-description">
                 <h2 id="product-description" class="text-xl font-semibold">{{ 'product.description'|trans }}</h2>
-                <div class="prose-shop mt-3">{{ translation.description|raw }}</div>
+                <div class="prose-shop mt-3">{{ translation.description|sanitize_html('app.rich_text') }}</div>
             </section>
         {% endif %}
         {% if product.propertyValues is not empty %}

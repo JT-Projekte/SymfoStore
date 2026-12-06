@@ -67,6 +67,10 @@ class OrderItem
     #[ORM\Column(type: 'integer')]
     private int $shippedQuantity = 0;
 
+    /** Snapshot: the product is excluded from the right of withdrawal (e.g. hygiene goods). */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $withdrawalExcluded = false;
+
     public function __construct(
         Order $order,
         ?Uuid $productId,
@@ -186,6 +190,16 @@ class OrderItem
     public function getWeightGrams(): ?int
     {
         return $this->weightGrams;
+    }
+
+    public function isWithdrawalExcluded(): bool
+    {
+        return $this->withdrawalExcluded;
+    }
+
+    public function markWithdrawalExcluded(): void
+    {
+        $this->withdrawalExcluded = true;
     }
 
     public function getShippedQuantity(): int

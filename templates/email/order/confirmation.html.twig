@@ -20,7 +20,7 @@
     {% if legal is defined and legal.withdrawal is defined %}
         <div style="font-size:12px;color:#374151;border-top:1px solid #e6e8ec;margin-top:16px;padding-top:12px;">
             <strong>{{ legal.withdrawal.title }}</strong>
-            {{ legal.withdrawal.content|raw }}
+            {{ legal.withdrawal.content|sanitize_html('app.rich_text') }}
         </div>
     {% endif %}
 {% endblock %}

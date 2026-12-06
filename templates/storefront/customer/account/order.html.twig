@@ -40,6 +40,10 @@
         </ul>
     {% endif %}
 
-    {% block order_actions %}{% endblock %}
+    {% block order_actions %}
+        {% if not order.cancelled and order.paid %}
+            <p class="mt-6"><a href="{{ path('account_withdrawal', {number: order.number}) }}" class="btn-secondary no-underline">{{ 'withdrawal.footer_link'|trans }}</a></p>
+        {% endif %}
+    {% endblock %}
     <p class="mt-8"><a href="{{ path('account_orders') }}">← {{ 'account.orders'|trans }}</a></p>
 {% endblock %}

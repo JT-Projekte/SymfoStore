@@ -1,0 +1,9 @@
+{% extends 'install/layout.html.twig' %}
+{% block body %}
+    <h1 class="mt-2 text-2xl font-bold">{{ 'install.done_title'|trans }}</h1>
+    <div class="card mt-6 p-6" role="status">
+        <p>{{ 'install.done_text'|trans({email: admin.email}) }}</p>
+        <p class="mt-4"><a class="btn-primary" href="{{ adminUrl }}">{{ 'install.go_to_admin'|trans }}</a></p>
+        <p class="mt-4 text-sm text-muted">{{ 'install.done_hint'|trans }}</p>
+    </div>
+{% endblock %}

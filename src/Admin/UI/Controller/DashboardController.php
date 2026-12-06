@@ -6,6 +6,7 @@ namespace App\Admin\UI\Controller;
 
 use App\Admin\Domain\AdminUser;
 use App\Admin\UI\Admin\AdminUserCrudController;
+use App\Admin\UI\Admin\AuditLogCrudController;
 use App\Catalog\UI\Admin\CategoryCrudController;
 use App\Catalog\UI\Admin\ManufacturerCrudController;
 use App\Catalog\UI\Admin\MediaCrudController;
@@ -16,9 +17,12 @@ use App\Content\UI\Admin\LegalTextCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
 use App\Order\UI\Admin\OrderCrudController;
+use App\Order\UI\Admin\OrderReturnCrudController;
 use App\Payment\UI\Admin\PaymentMethodCrudController;
 use App\Pricing\UI\Admin\CouponCrudController;
 use App\Pricing\UI\Admin\TaxClassCrudController;
+use App\Seo\UI\Admin\NotFoundLogCrudController;
+use App\Seo\UI\Admin\RedirectCrudController;
 use App\Shipping\UI\Admin\ShippingMethodCrudController;
 use App\Shipping\UI\Admin\ShippingZoneCrudController;
 use Doctrine\DBAL\Connection;
@@ -76,7 +80,7 @@ final class DashboardController extends AbstractDashboardController
 
     public function configureAssets(): Assets
     {
-        return Assets::new()->addCssFile('styles/admin.css');
+        return Assets::new()->addCssFile('styles/admin.css')->addAssetMapperEntry('admin');
     }
 
     public function configureUserMenu(UserInterface $user): UserMenu
@@ -95,6 +99,7 @@ final class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('admin.menu.sales')->setPermission('ROLE_BACKOFFICE');
         yield MenuItem::linkTo(OrderCrudController::class, 'admin.menu.orders', 'fa fa-receipt')->setPermission('ROLE_BACKOFFICE');
+        yield MenuItem::linkTo(OrderReturnCrudController::class, 'admin.menu.returns', 'fa fa-rotate-left')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CouponCrudController::class, 'admin.menu.coupons', 'fa fa-ticket')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.catalog')->setPermission('ROLE_SHOP_MANAGER');
@@ -109,6 +114,10 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(CustomerCrudController::class, 'admin.menu.customers', 'fa fa-users')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerGroupCrudController::class, 'admin.menu.customer_groups', 'fa fa-user-group')->setPermission('ROLE_SHOP_MANAGER');
 
+        yield MenuItem::section('admin.menu.seo')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(RedirectCrudController::class, 'admin.menu.redirects', 'fa fa-share')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(NotFoundLogCrudController::class, 'admin.menu.not_found_log', 'fa fa-link-slash')->setPermission('ROLE_SHOP_MANAGER');
+
         yield MenuItem::section('admin.menu.system')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ShippingMethodCrudController::class, 'admin.menu.shipping_methods', 'fa fa-truck')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ShippingZoneCrudController::class, 'admin.menu.shipping_zones', 'fa fa-globe')->setPermission('ROLE_SHOP_MANAGER');
@@ -117,6 +126,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(TaxClassCrudController::class, 'admin.menu.tax_classes', 'fa fa-percent')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToRoute('admin.menu.settings', 'fa fa-gear', 'admin_settings')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AdminUserCrudController::class, 'admin.menu.admin_users', 'fa fa-user-shield')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(AuditLogCrudController::class, 'admin.menu.audit_log', 'fa fa-clipboard-list')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToUrl('admin.menu.storefront', 'fa fa-store', '/')->setLinkTarget('_blank');
     }
 }

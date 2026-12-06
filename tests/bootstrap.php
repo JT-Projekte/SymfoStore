@@ -19,6 +19,11 @@ if ($_SERVER['APP_DEBUG']) {
  * Set SYMFOSTORE_TEST_DB_RESET=1 to force a rebuild.
  */
 (static function (): void {
+    // Browser tests against an external shop (tests/E2E) need no local database.
+    if ('' !== (string) ($_SERVER['PANTHER_EXTERNAL_BASE_URI'] ?? getenv('PANTHER_EXTERNAL_BASE_URI') ?: '')) {
+        return;
+    }
+
     $console = static function (string ...$args): Process {
         $process = new Process([\PHP_BINARY, __DIR__.'/../bin/console', ...$args, '--env=test', '--no-interaction'], dirname(__DIR__), null, null, 600);
         $process->run();
@@ -29,7 +34,9 @@ if ($_SERVER['APP_DEBUG']) {
     $reset = (bool) ($_SERVER['SYMFOSTORE_TEST_DB_RESET'] ?? false);
     if (!$reset) {
         $check = $console('dbal:run-sql', 'SELECT COUNT(*) AS c FROM product');
-        if ($check->isSuccessful() && 1 === preg_match('/^\s*[1-9]\d*\s*$/m', $check->getOutput())) {
+        // Rebuild when the demo data is missing or a new migration exists.
+        if ($check->isSuccessful() && 1 === preg_match('/^\s*[1-9]\d*\s*$/m', $check->getOutput())
+            && $console('doctrine:migrations:up-to-date')->isSuccessful()) {
             return;
         }
     }

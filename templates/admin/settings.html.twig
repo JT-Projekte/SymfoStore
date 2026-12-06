@@ -18,6 +18,8 @@
             {{ form_row(form.minimumOrderValue) }}{{ form_row(form.unpaidOrderCancelDays) }}
             <h2 class="h5 mt-4">{{ 'admin.settings.section_bank'|trans }}</h2>
             {{ form_row(form.bankAccountHolder) }}{{ form_row(form.iban) }}{{ form_row(form.bic) }}{{ form_row(form.bankName) }}
+            <h2 class="h5 mt-4">{{ 'admin.settings.section_seo'|trans }}</h2>
+            {{ form_row(form.productTitleTemplate) }}{{ form_row(form.productDescriptionTemplate) }}{{ form_row(form.categoryTitleTemplate) }}{{ form_row(form.robotsTxt) }}
             <h2 class="h5 mt-4">{{ 'admin.settings.section_mail'|trans }}</h2>
             {{ form_row(form.mailSenderName) }}{{ form_row(form.mailSenderAddress) }}{{ form_row(form.lucidNumber) }}
             {{ form_rest(form) }}

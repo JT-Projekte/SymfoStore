@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Shared\Infrastructure\Scheduler;
 
 use App\Order\Application\Message\CancelUnpaidOrdersMessage;
+use App\Seo\Application\Message\GenerateSitemap;
 use Symfony\Component\Scheduler\Attribute\AsSchedule;
 use Symfony\Component\Scheduler\RecurringMessage;
 use Symfony\Component\Scheduler\Schedule;
@@ -27,6 +28,7 @@ final readonly class ShopSchedule implements ScheduleProviderInterface
         return (new Schedule())
             ->stateful($this->cache)
             ->processOnlyLastMissedRun(true)
-            ->add(RecurringMessage::every('1 hour', new CancelUnpaidOrdersMessage()));
+            ->add(RecurringMessage::every('1 hour', new CancelUnpaidOrdersMessage()))
+            ->add(RecurringMessage::every('1 day', new GenerateSitemap(), from: new \DateTimeImmutable('03:17')));
     }
 }

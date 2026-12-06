@@ -7,6 +7,7 @@ namespace App\Catalog\Infrastructure\Doctrine;
 use App\Catalog\Domain\Category;
 use App\Catalog\Domain\Product;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * Storefront lookups by slug (entity read side of the Catalog module).
@@ -75,5 +76,19 @@ final readonly class CatalogRepository
             ->setParameter('id', $id['id'], 'uuid')
             ->getQuery()
             ->getOneOrNullResult();
+    }
+
+    public function findActiveProduct(Uuid $id): ?Product
+    {
+        $product = $this->em->find(Product::class, $id);
+
+        return $product instanceof Product && $product->isActive() && !$product->isDeleted() ? $product : null;
+    }
+
+    public function findActiveCategory(Uuid $id): ?Category
+    {
+        $category = $this->em->find(Category::class, $id);
+
+        return $category instanceof Category && $category->isActive() ? $category : null;
     }
 }

@@ -9,10 +9,13 @@ use App\Catalog\Application\Query\FilterFacetQuery;
 use App\Catalog\Application\Query\ProductListingQuery;
 use App\Catalog\Domain\Category;
 use App\Catalog\Infrastructure\Doctrine\CatalogRepository;
+use App\Seo\Application\SlugHistoryResolver;
+use App\Seo\Domain\SlugHistory;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Uid\Uuid;
 
 final class CategoryController extends AbstractController
 {
@@ -34,10 +37,16 @@ final class CategoryController extends AbstractController
         ProductListingQuery $listing,
         FilterFacetQuery $facets,
         CatalogUrlGenerator $urls,
+        SlugHistoryResolver $slugHistory,
     ): Response {
         $locale = $request->getLocale();
         $category = $catalog->findActiveCategoryBySlug($categorySlug, $locale);
         if (!$category instanceof Category) {
+            $formerId = $slugHistory->resolve(SlugHistory::CATEGORY, $locale, $categorySlug);
+            $former = $formerId instanceof Uuid ? $catalog->findActiveCategory($formerId) : null;
+            if ($former instanceof Category) {
+                return $this->redirect($urls->categoryUrl($former, $locale).($request->getQueryString() ? '?'.$request->getQueryString() : ''), 301);
+            }
             throw $this->createNotFoundException();
         }
         // Old or fallback-language slug → canonical URL.

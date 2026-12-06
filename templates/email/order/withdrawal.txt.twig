@@ -1,0 +1,8 @@
+{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}
+
+{{ 'email.order.withdrawal.text'|trans({number: order.number, date: return.requestedAt|format_datetime('medium', 'medium', locale: locale)}, 'messages', locale) }}
+
+{% for item in return.items %}- {{ item.quantity }} × {{ item.name }}
+{% endfor %}
+
+{{ 'email.order.withdrawal.next_steps'|trans({}, 'messages', locale) }}

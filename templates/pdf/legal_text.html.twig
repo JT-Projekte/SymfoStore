@@ -3,7 +3,7 @@
 <head><meta charset="UTF-8"><title>{{ title }}</title>{{ include('pdf/_styles.html.twig') }}</head>
 <body>
     <h1>{{ title }}</h1>
-    <div>{{ content|raw }}</div>
+    <div>{{ content|sanitize_html('app.rich_text') }}</div>
     <p class="muted" style="margin-top: 8mm;">{{ shop.companyName }} · {{ shop.street }} · {{ shop.postalCode }} {{ shop.city }} · {{ shop.contactEmail }}</p>
 </body>
 </html>

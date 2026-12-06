@@ -13,6 +13,12 @@ flysystem:
             adapter: 'local'
             options:
                 directory: '%env(resolve:PRIVATE_STORAGE_DIR)%'
+        # Target of symfostore:backup. For off-site backups switch to an S3-compatible
+        # adapter (docs/backup.md).
+        backup.storage:
+            adapter: 'local'
+            options:
+                directory: '%env(resolve:PRIVATE_STORAGE_DIR)%/backups'
 
 when@test:
     flysystem:
@@ -26,3 +32,7 @@ when@test:
                 adapter: 'local'
                 options:
                     directory: '%kernel.project_dir%/var/test/private'
+            backup.storage:
+                adapter: 'local'
+                options:
+                    directory: '%kernel.project_dir%/var/test/private/backups'

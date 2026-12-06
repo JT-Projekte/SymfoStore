@@ -23,6 +23,13 @@
         </testsuite>
     </testsuites>
 
+    <!-- Browser tests against a running shop (tests/E2E), see docs/go-live-checklist.md -->
+    <groups>
+        <exclude>
+            <group>e2e</group>
+        </exclude>
+    </groups>
+
     <source ignoreSuppressionOfDeprecations="true"
             ignoreIndirectDeprecations="true"
             restrictNotices="true"
@@ -40,6 +47,7 @@
     </source>
 
     <extensions>
+        <bootstrap class="Symfony\Component\Panther\ServerExtension" />
         <bootstrap class="DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension" />
     </extensions>
 </phpunit>

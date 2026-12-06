@@ -120,6 +120,7 @@ final class ProductCrudController extends AbstractCrudController
             ->renderAsBadges();
         yield BooleanField::new('active', 'admin.field.active');
         yield BooleanField::new('featured', 'admin.field.featured')->hideOnIndex();
+        yield BooleanField::new('withdrawalExcluded', 'admin.field.withdrawal_excluded')->hideOnIndex()->setHelp('admin.help.withdrawal_excluded');
         yield AssociationField::new('taxClass', 'admin.field.tax_class')->hideOnIndex();
         yield AssociationField::new('manufacturer', 'admin.field.manufacturer')->hideOnIndex();
         yield AssociationField::new('mainCategory', 'admin.field.main_category')->hideOnIndex()
@@ -129,6 +130,7 @@ final class ProductCrudController extends AbstractCrudController
         yield TextField::new('variantCount', 'admin.field.variants')->onlyOnIndex()
             ->formatValue(static fn ($v, Product $p): string => (string) $p->getVariants()->count());
         yield DateTimeField::new('updatedAt', 'admin.field.updated_at')->onlyOnIndex();
+        yield Field::new('id', 'admin.field.seo_snippet')->onlyOnDetail()->setTemplatePath('admin/field/seo_snippet.html.twig');
 
         yield FormField::addTab('admin.tab.texts');
         yield CollectionField::new('translations', 'admin.field.translations')

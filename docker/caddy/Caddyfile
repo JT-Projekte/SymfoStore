@@ -10,12 +10,14 @@
 	@static path /assets/* /media/cache/* /bundles/*
 	header @static Cache-Control "public, max-age=31536000, immutable"
 
+	# Defaults for static files; PHP responses bring their own (incl. CSP), "?" keeps them.
+	# No access log is configured: no IP addresses are written to disk.
 	header {
 		-Server
-		X-Content-Type-Options nosniff
-		Referrer-Policy strict-origin-when-cross-origin
-		X-Frame-Options SAMEORIGIN
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		?X-Content-Type-Options nosniff
+		?Referrer-Policy strict-origin-when-cross-origin
+		?X-Frame-Options DENY
+		?Permissions-Policy "camera=(), microphone=(), geolocation=()"
 	}
 
 	# Generated image variants missing on disk are created by PHP (LiipImagine).

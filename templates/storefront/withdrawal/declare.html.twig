@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'withdrawal.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<div class="container-shop max-w-2xl py-10">
+    <h1 class="text-2xl font-bold">{{ 'withdrawal.declare_title'|trans({number: order.number}) }}</h1>
+    {% if not within_period %}<p class="mt-3 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">{{ 'withdrawal.period_notice'|trans }}</p>{% endif %}
+    {% if error %}<p class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{{ error|trans }}</p>{% endif %}
+
+    {% if items is empty %}
+        <p class="mt-6 rounded-lg bg-surface p-6">{{ 'withdrawal.nothing_withdrawable'|trans }}</p>
+    {% else %}
+        <form method="post" class="card mt-6 p-6">
+            <fieldset>
+                <legend class="font-semibold">{{ 'withdrawal.items'|trans }}</legend>
+                <ul class="mt-3 space-y-3">
+                    {% for item in items %}
+                        <li class="flex items-center justify-between gap-4">
+                            <label for="qty-{{ item.id }}" class="text-sm">{{ item.name }} <span class="text-muted">({{ 'withdrawal.ordered'|trans({count: item.quantity}) }})</span></label>
+                            <input id="qty-{{ item.id }}" type="number" name="quantities[{{ item.id }}]" min="0" max="{{ item.quantity }}" value="{{ item.quantity }}" class="form-input w-24">
+                        </li>
+                    {% endfor %}
+                </ul>
+            </fieldset>
+            <div class="mt-4">
+                <label for="reason" class="form-label">{{ 'withdrawal.reason'|trans }}</label>
+                <textarea id="reason" name="reason" rows="3" class="form-input" maxlength="2000"></textarea>
+                <p class="form-help">{{ 'withdrawal.reason_help'|trans }}</p>
+            </div>
+            <input type="hidden" name="_token" value="{{ csrf_token('withdrawal') }}">
+            {# EU Directive 2023/2673: the confirmation button must clearly express the withdrawal. #}
+            <button type="submit" class="btn-primary btn-lg mt-6">{{ 'withdrawal.confirm_button'|trans }}</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -13,6 +13,7 @@ use App\Order\Domain\Event\OrderPartiallyShipped;
 use App\Order\Domain\Event\OrderPlaced;
 use App\Order\Domain\Event\OrderRefunded;
 use App\Order\Domain\Event\OrderShipped;
+use App\Order\Domain\Event\ReturnRequested;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Messenger\MessageBusInterface;
 
@@ -66,5 +67,11 @@ final readonly class OrderMailTrigger
     public function onRefunded(OrderRefunded $event): void
     {
         $this->bus->dispatch(new SendOrderMail($event->orderId, SendOrderMail::REFUNDED, $event->creditNoteId));
+    }
+
+    #[AsEventListener]
+    public function onReturnRequested(ReturnRequested $event): void
+    {
+        $this->bus->dispatch(new SendOrderMail($event->orderId, SendOrderMail::WITHDRAWAL, $event->returnId));
     }
 }

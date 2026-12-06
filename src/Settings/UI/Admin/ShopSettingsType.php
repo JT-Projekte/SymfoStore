@@ -12,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\CurrencyType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -52,7 +53,11 @@ final class ShopSettingsType extends AbstractType
             ->add('bankAccountHolder', TextType::class, ['label' => 'admin.settings.bank_account_holder'] + $optional)
             ->add('iban', TextType::class, ['label' => 'admin.settings.iban'] + $optional)
             ->add('bic', TextType::class, ['label' => 'admin.settings.bic'] + $optional)
-            ->add('bankName', TextType::class, ['label' => 'admin.settings.bank_name'] + $optional);
+            ->add('bankName', TextType::class, ['label' => 'admin.settings.bank_name'] + $optional)
+            ->add('productTitleTemplate', TextType::class, ['label' => 'admin.settings.product_title_template', 'help' => 'admin.settings.template_help'])
+            ->add('productDescriptionTemplate', TextType::class, ['label' => 'admin.settings.product_description_template', 'help' => 'admin.settings.template_help'])
+            ->add('categoryTitleTemplate', TextType::class, ['label' => 'admin.settings.category_title_template', 'help' => 'admin.settings.template_help'])
+            ->add('robotsTxt', TextareaType::class, ['label' => 'admin.settings.robots_txt', 'help' => 'admin.settings.robots_txt_help', 'attr' => ['rows' => 8]] + $optional);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -4,6 +4,7 @@
 {% block title %}{{ shop_settings().shopName }} – {{ 'home.title'|trans }}{% endblock %}
 {% block meta_description %}{{ 'home.meta_description'|trans({shop: shop_settings().shopName}) }}{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ url('home') }}">{% endblock %}
+{% block structured_data %}{% for node in jsonld_site(app.request.locale) %}{{ node|jsonld }}{% endfor %}{% endblock %}
 
 {% block body %}
     <section class="bg-surface">

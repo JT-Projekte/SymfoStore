@@ -1,0 +1,29 @@
+name: Load test
+
+# Manual: Actions → Load test → Run workflow. Starts the production stack with demo
+# data and runs k6/checkout.js (100 browsing + 50 checking-out users).
+
+on:
+    workflow_dispatch:
+
+jobs:
+    k6:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - name: Start the production stack with demo data
+              env:
+                  SERVER_NAME: ':80'
+                  LOAD_DEMO_DATA: '1'
+                  APP_SECRET: load-test
+                  IMAGES_PREFIX: ''
+              run: docker compose -f compose.yaml up -d --build --wait --wait-timeout 600
+            - uses: grafana/setup-k6-action@v1
+            - uses: grafana/run-k6-action@v1
+              env:
+                  BASE_URL: http://localhost
+              with:
+                  path: k6/checkout.js
+            - name: Logs on failure
+              if: failure()
+              run: docker compose -f compose.yaml logs --tail=300

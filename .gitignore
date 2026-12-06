@@ -37,3 +37,4 @@ phpstan.neon
 !/custom/README.md
 .php-version
 /config/reference.php
+/drivers/
