@@ -101,7 +101,9 @@ final class PricingTest extends WebTestCase
             \assert($item instanceof OrderItem);
             $discounts[$item->getSku()] = $item->getDiscount()->amount();
         }
-        self::assertSame(['MUG-CLASSIC' => 378, 'BAG-TOTE' => 0], $discounts + ['BAG-TOTE' => 0]);
+        $discounts += ['BAG-TOTE' => 0];
+        ksort($discounts); // item order differs between MySQL and MariaDB
+        self::assertSame(['BAG-TOTE' => 0, 'MUG-CLASSIC' => 378], $discounts);
         self::assertSame(5770 - 378 + $order->getShippingTotal()->amount(), $order->getTotal()->amount());
     }
 
