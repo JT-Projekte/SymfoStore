@@ -635,6 +635,43 @@ home:
     meta_description: 'Willkommen bei {shop} – entdecken Sie unser Sortiment.'
     newest: 'Neu im Shop'
     title: Online-Shop
+install:
+    admin: 'Erster Administrator'
+    admin_email: 'E-Mail-Adresse (Login)'
+    admin_name: Name
+    admin_password: Passwort
+    admin_password_repeat: 'Passwort wiederholen'
+    company_name: 'Firma (für Impressum und Rechnungen)'
+    contact_email: Kontakt-E-Mail-Adresse
+    database: Datenbank
+    database_intro: 'Geben Sie die Zugangsdaten Ihrer MySQL- oder MariaDB-Datenbank ein. Sie werden in der Datei .env.local gespeichert.'
+    database_manual: 'Die Datenbank ist nicht erreichbar und die Datei .env.local kann nicht geschrieben werden. Tragen Sie DATABASE_URL dort manuell ein (siehe docs/installation.md).'
+    database_ok: 'Die Datenbankverbindung funktioniert.'
+    db_host: Server
+    db_name: Datenbankname
+    db_password: Passwort
+    db_port: Port
+    db_save: 'Verbindung prüfen und speichern'
+    db_user: Benutzer
+    demo_data: 'Demo-Katalog installieren (zum Ausprobieren, später löschbar)'
+    done_hint: 'Prüfen Sie als Nächstes unter System → Einstellungen Ihre Firmendaten und unter Rechtstexte Ihre AGB, Widerrufsbelehrung und Datenschutzerklärung.'
+    done_text: 'Ihr Shop ist eingerichtet. Melden Sie sich als {email} im Adminbereich an.'
+    done_title: 'Installation abgeschlossen'
+    error:
+        csrf: 'Die Sitzung ist abgelaufen. Bitte erneut absenden.'
+        password_mismatch: 'Die Passwörter stimmen nicht überein.'
+    go_to_admin: 'Zum Adminbereich'
+    intro: 'Willkommen! In drei Schritten ist Ihr Shop eingerichtet.'
+    missing: Fehlt
+    ok: Erfüllt
+    password_help: 'Mindestens 12 Zeichen. Beim ersten Login richten Sie zusätzlich die Zwei-Faktor-Anmeldung ein.'
+    requirements: Systemvoraussetzungen
+    shop: 'Shop und Administrator'
+    shop_name: 'Name des Shops'
+    small_business: 'Kleinunternehmer nach § 19 UStG (keine Umsatzsteuer)'
+    submit: 'Shop installieren'
+    title: Installation
+    token_required: 'Der Installer ist geschützt. Rufen Sie /install?token=… mit dem Wert aus INSTALL_TOKEN auf.'
 legal:
     email: E-Mail
     free_shipping_from: '{method}: versandkostenfrei ab {amount}'
@@ -673,6 +710,9 @@ listing:
         newest: 'Neueste zuerst'
         price_asc: 'Preis aufsteigend'
         price_desc: 'Preis absteigend'
+maintenance:
+    text: 'Der Shop wird gerade gewartet. Bitte versuchen Sie es in wenigen Minuten erneut.'
+    title: 'Wir sind gleich zurück'
 money:
     invalid: 'Bitte einen gültigen Betrag eingeben, z. B. 19,99.'
 nav:

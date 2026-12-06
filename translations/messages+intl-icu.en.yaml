@@ -635,6 +635,43 @@ home:
     meta_description: 'Welcome to {shop} – discover our range.'
     newest: 'New arrivals'
     title: 'Online shop'
+install:
+    admin: 'First administrator'
+    admin_email: 'E-mail address (login)'
+    admin_name: Name
+    admin_password: Password
+    admin_password_repeat: 'Repeat password'
+    company_name: 'Company (imprint and invoices)'
+    contact_email: 'Contact e-mail address'
+    database: Database
+    database_intro: 'Enter the credentials of your MySQL or MariaDB database. They are stored in the file .env.local.'
+    database_manual: 'The database is not reachable and .env.local cannot be written. Add DATABASE_URL there manually (see docs/installation.md).'
+    database_ok: 'The database connection works.'
+    db_host: Host
+    db_name: 'Database name'
+    db_password: Password
+    db_port: Port
+    db_save: 'Test and save connection'
+    db_user: User
+    demo_data: 'Install the demo catalog (to try things out, can be deleted later)'
+    done_hint: 'Next, check your company data under System → Settings and your terms, withdrawal policy and privacy policy under Legal texts.'
+    done_text: 'Your shop is set up. Log in to the admin as {email}.'
+    done_title: 'Installation complete'
+    error:
+        csrf: 'The session has expired. Please submit again.'
+        password_mismatch: 'The passwords do not match.'
+    go_to_admin: 'Go to the admin'
+    intro: 'Welcome! Your shop is set up in three steps.'
+    missing: Missing
+    ok: Met
+    password_help: 'At least 12 characters. On first login you also set up two-factor authentication.'
+    requirements: 'System requirements'
+    shop: 'Shop and administrator'
+    shop_name: 'Shop name'
+    small_business: 'Small business according to § 19 UStG (no VAT)'
+    submit: 'Install shop'
+    title: Installation
+    token_required: 'The installer is protected. Open /install?token=… with the value of INSTALL_TOKEN.'
 legal:
     email: Email
     free_shipping_from: '{method}: free shipping from {amount}'
@@ -673,6 +710,9 @@ listing:
         newest: 'Newest first'
         price_asc: 'Price: low to high'
         price_desc: 'Price: high to low'
+maintenance:
+    text: 'The shop is undergoing maintenance. Please try again in a few minutes.'
+    title: 'We will be right back'
 money:
     invalid: 'Please enter a valid amount, e.g. 19.99.'
 nav:

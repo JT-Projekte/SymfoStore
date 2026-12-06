@@ -26,7 +26,8 @@ if [ "$1" = 'php-fpm' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 
     # Only the php-fpm container migrates; workers wait for it via depends_on.
     if [ "$1" = 'php-fpm' ] && [ "${RUN_MIGRATIONS:-1}" = '1' ]; then
-        php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+        # Migrations + new defaults; on a fresh database this only points to /install.
+        php bin/console symfostore:install --upgrade-only --no-interaction
         if [ "${LOAD_DEMO_DATA:-0}" = '1' ]; then
             php bin/console symfostore:demo:load --if-empty --no-interaction
         fi
