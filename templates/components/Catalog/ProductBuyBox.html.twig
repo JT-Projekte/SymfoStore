@@ -86,6 +86,9 @@
                 {{ 'stock.unavailable'|trans }}
             {% endif %}
         </p>
+        {% if this.product.type.requiresShipping %}
+            <p class="text-sm text-muted">{{ delivery_time(this.product, available is null or available > 0) }}</p>
+        {% endif %}
 
         {% block add_to_cart %}
             {{ include('components/Catalog/_add_to_cart.html.twig', {variant: variant, available: available}, ignore_missing = true) }}

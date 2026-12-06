@@ -22,6 +22,7 @@ account:
     profile: 'Persönliche Daten'
     title: 'Mein Konto'
     welcome: 'Hallo {name}, schön, dass Sie da sind.'
+    wishlist: Merkzettel
 action:
     back: Zurück
     cancel: Abbrechen
@@ -105,6 +106,8 @@ admin:
         redirects: Weiterleitungen
         return: Widerruf/Retoure
         returns: 'Widerrufe & Retouren'
+        review: Bewertung
+        reviews: Bewertungen
         shipping_method: Versandart
         shipping_methods: Versandarten
         shipping_zone: Versandzone
@@ -132,11 +135,14 @@ admin:
         country: Land
         created_at: 'Angelegt am'
         created_by: 'Erstellt von'
+        cross_selling: 'Passend dazu (Cross-Selling)'
         customer: Kunde
         customer_group: Kundengruppe
         customer_label: 'Text für Kunden'
         default: Standard
         deletion_requested_at: 'Löschung beantragt am'
+        delivery_days_max: 'Lieferzeit bis (Werktage)'
+        delivery_days_min: 'Lieferzeit von (Werktage)'
         delivery_time: 'Lieferzeit / Hinweis'
         description: Beschreibung
         display_net_prices: 'Nettopreise anzeigen (B2B)'
@@ -202,6 +208,7 @@ admin:
         rate_percent: 'Steuersatz (%)'
         referer: Herkunft
         requested_at: 'Eingegangen am'
+        review_reply: 'Öffentliche Antwort'
         roles: Rollen
         seo_snippet: 'Vorschau Suchergebnis'
         shipped: Versendet
@@ -267,6 +274,8 @@ admin:
         compare_at_price: 'Optional. Wird nur angezeigt, wenn er höher als der Preis ist (inkl. Hinweis auf den niedrigsten Preis der letzten 30 Tage).'
         coupon_code: 'Großbuchstaben, Ziffern, - und _.'
         coupon_value: 'Prozent in Basispunkten (1000 = 10 %) oder Festbetrag in Cent.'
+        cross_selling: 'Leer = andere Artikel der Hauptkategorie.'
+        delivery_days: 'Leer = Standard aus den Einstellungen.'
         from_path: 'Alter Pfad ohne Domain, z. B. /alte-seite.html'
         html_allowed: 'Einfaches HTML ist erlaubt.'
         legal_text_versions: 'Rechtstexte werden nie überschrieben: Jede Änderung erzeugt eine neue Version. Bestellungen speichern, welche Version akzeptiert wurde.'
@@ -282,6 +291,7 @@ admin:
         promotion_label: 'Erscheint im Warenkorb, z. B. „10 % auf Geschirr“.'
         promotions: 'Automatische Rabatte ohne Gutscheincode, z. B. „10 % auf alle Kerzen“. Mehrere aktive Aktionen addieren sich; ein Gutschein wird danach angewendet.'
         redirects: 'Umbenannte Produkte und Kategorien werden automatisch weitergeleitet. Hier pflegen Sie zusätzliche Weiterleitungen, z. B. URLs aus einem früheren Shopsystem.'
+        review_reply: 'Wird unter der Bewertung angezeigt.'
         slug: 'Wird automatisch aus dem Namen erzeugt, wenn leer.'
         to_path: 'Neuer Pfad (z. B. /kleidung) oder vollständige URL.'
         tracking_url: 'Mit Platzhalter {tracking}. Leer = Standard des Versanddienstleisters.'
@@ -316,6 +326,7 @@ admin:
         properties: Eigenschaften
         redirects: Weiterleitungen
         returns: 'Widerrufe & Retouren'
+        reviews: Bewertungen
         sales: Verkauf
         seo: SEO
         settings: Einstellungen
@@ -382,6 +393,9 @@ admin:
         country: Land
         currency: Währung
         default_locale: Standardsprache
+        delivery_days_help: 'Wird auf der Produktseite angezeigt, sofern am Artikel nichts anderes hinterlegt ist.'
+        delivery_days_max: 'Standard-Lieferzeit bis (Werktage)'
+        delivery_days_min: 'Standard-Lieferzeit von (Werktage)'
         display_gross_prices: 'Bruttopreise anzeigen (B2C)'
         download_limit: 'Downloads pro gekauftem Artikel'
         download_limit_help: '0 = unbegrenzt'
@@ -580,6 +594,10 @@ customer:
     verify:
         invalid: 'Der Bestätigungslink ist ungültig.'
         success: 'Vielen Dank! Ihre E-Mail-Adresse ist bestätigt. Sie können sich jetzt anmelden.'
+delivery:
+    days: '{min, plural, =0 {Lieferzeit: sofort versandbereit} other {Lieferzeit: #–{max} Werktage}}'
+    instant: 'Sofort verfügbar nach Zahlungseingang'
+    out_of_stock: 'Derzeit nicht lieferbar'
 download:
     expired_text: 'Dieser Download-Link ist abgelaufen oder ungültig. Über Ihre Bestellbestätigung oder Ihr Kundenkonto erhalten Sie einen neuen Link. Bei Fragen: {email}'
     expired_title: 'Download nicht verfügbar'
@@ -629,6 +647,17 @@ email:
         ignore: 'Falls Sie das nicht waren, können Sie diese E-Mail ignorieren. Ihr Passwort bleibt unverändert.'
         subject: 'Passwort zurücksetzen – {shop}'
         text: 'Sie haben angefordert, Ihr Passwort zurückzusetzen. Klicken Sie auf den folgenden Button, um ein neues Passwort festzulegen.'
+    stock:
+        available:
+            button: 'Zum Artikel'
+            once: 'Dies ist eine einmalige Benachrichtigung. Ihre E-Mail-Adresse haben wir danach gelöscht.'
+            subject: '{product} ist wieder verfügbar'
+            text: 'Gute Nachricht: „{product}“ ist wieder verfügbar.'
+        confirm:
+            button: 'E-Mail-Adresse bestätigen'
+            ignore: 'Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail – Ihre Adresse wird nach 7 Tagen gelöscht.'
+            subject: 'Bitte bestätigen: Verfügbarkeits-Benachrichtigung'
+            text: 'Sie möchten benachrichtigt werden, sobald „{product}“ wieder verfügbar ist. Bitte bestätigen Sie Ihre E-Mail-Adresse:'
     verify:
         button: 'E-Mail-Adresse bestätigen'
         greeting: 'Hallo,'
@@ -888,6 +917,7 @@ product:
     gallery: Produktbilder
     image_n: 'Bild {n} anzeigen'
     properties: Eigenschaften
+    related: 'Passend dazu'
     sku: Artikelnummer
     type:
         digital: Digital
@@ -900,6 +930,29 @@ return:
         received: 'Ware erhalten'
         rejected: Abgelehnt
         requested: Eingegangen
+review:
+    already_written: 'Für diesen Artikel haben Sie bereits eine Bewertung abgegeben.'
+    author_help: 'Wird öffentlich neben Ihrer Bewertung angezeigt.'
+    author_name: 'Angezeigter Name'
+    body: 'Ihre Erfahrung'
+    moderation_note: 'Bewertungen werden vor der Veröffentlichung geprüft.'
+    none: 'Noch keine Bewertungen.'
+    out_of_5: 'von 5 Sternen ({count, plural, one {# Bewertung} other {# Bewertungen}})'
+    rating: 'Ihre Bewertung'
+    reply: 'Antwort von {shop}'
+    stars: '{count, plural, one {# Stern} other {# Sterne}}'
+    state:
+        approved: Veröffentlicht
+        pending: 'Zu prüfen'
+        rejected: Abgelehnt
+    submit: 'Bewertung absenden'
+    thanks: 'Danke für Ihre Bewertung! Sie erscheint nach der Prüfung.'
+    title: 'Überschrift (optional)'
+    title_section: Kundenbewertungen
+    verification_note: 'So prüfen wir Bewertungen: Bewerten können nur Kundinnen und Kunden, die den Artikel bei uns gekauft und bezahlt haben – die Prüfung erfolgt anhand der Bestellung. Positive wie negative Bewertungen werden gleichermaßen veröffentlicht, sofern sie nicht gegen Gesetze verstoßen.'
+    verified: 'Verifizierter Kauf'
+    write: Bewerten
+    write_for: '{name} bewerten'
 search:
     label: Suche
     no_results: 'Für „{term}“ wurden keine Produkte gefunden.'
@@ -921,8 +974,22 @@ slug:
 stock:
     available: 'Sofort lieferbar'
     instant_download: 'Sofort als Download verfügbar'
+    notify_check_mail: 'Fast geschafft: Bitte bestätigen Sie den Link in der E-Mail an {email}.'
+    notify_confirmed: 'Danke! Wir benachrichtigen Sie, sobald der Artikel wieder verfügbar ist.'
+    notify_invalid_email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'
+    notify_invalid_link: 'Dieser Bestätigungslink ist ungültig oder abgelaufen.'
+    notify_privacy: 'Wir senden Ihnen einmalig eine E-Mail, sobald der Artikel wieder lieferbar ist – nach Bestätigung Ihrer Adresse. Danach wird sie gelöscht (<a href="{privacy}">Datenschutz</a>).'
+    notify_submit: Benachrichtigen
+    notify_title: 'Benachrichtigen, wenn verfügbar'
     only_n_left: '{count, plural, one {Nur noch # Stück verfügbar} other {Nur noch # Stück verfügbar}}'
     unavailable: 'Derzeit nicht verfügbar'
+wishlist:
+    added: 'Der Artikel wurde auf Ihren Merkzettel gesetzt.'
+    empty: 'Ihr Merkzettel ist leer.'
+    login_required: 'Bitte melden Sie sich an, um Ihren Merkzettel zu nutzen.'
+    remove: '{name} entfernen'
+    removed: 'Der Artikel wurde vom Merkzettel entfernt.'
+    toggle: 'Auf den Merkzettel'
 withdrawal:
     account_hint: 'Sie haben ein Kundenkonto? Sie können den Widerruf auch direkt in Ihren Bestellungen erklären:'
     confirm_button: 'Widerruf bestätigen'

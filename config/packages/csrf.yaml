@@ -10,3 +10,5 @@ framework:
             - authenticate
             - logout
             - cart
+            - wishlist
+            - stock_notify

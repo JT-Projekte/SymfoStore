@@ -147,6 +147,15 @@ class ShopSettings implements Timestampable
     #[Assert\NotBlank]
     public string $categoryTitleTemplate = '{name} | {shop}';
 
+    /** Default delivery time of physical goods in working days (PAngV/§ 312d BGB info). */
+    #[ORM\Column(type: 'smallint', options: ['default' => 1])]
+    #[Assert\Range(min: 0, max: 120)]
+    public int $deliveryDaysMin = 1;
+
+    #[ORM\Column(type: 'smallint', options: ['default' => 3])]
+    #[Assert\Range(min: 0, max: 120)]
+    public int $deliveryDaysMax = 3;
+
     /** Downloads per purchased digital item; 0 = unlimited. */
     #[ORM\Column(type: 'smallint', options: ['default' => 10])]
     #[Assert\Range(min: 0, max: 1000)]

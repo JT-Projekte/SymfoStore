@@ -74,6 +74,19 @@ class Product implements Translatable, Timestampable, SoftDeletable, \Stringable
     private Collection $media;
 
     /** Filterable attributes of the product as a whole (material, fit, …). */
+    /** Delivery time in working days; null = shop default (physical goods only). */
+    #[ORM\Column(type: 'smallint', nullable: true)]
+    private ?int $deliveryDaysMin = null;
+
+    #[ORM\Column(type: 'smallint', nullable: true)]
+    private ?int $deliveryDaysMax = null;
+
+    /** @var Collection<int, Product> Shown as "Passend dazu" on the product page. */
+    #[ORM\ManyToMany(targetEntity: self::class)]
+    #[ORM\JoinTable(name: 'product_cross_selling')]
+    #[ORM\InverseJoinColumn(name: 'related_product_id', onDelete: 'CASCADE')]
+    private Collection $crossSelling;
+
     /** @var Collection<int, PropertyValue> */
     #[ORM\ManyToMany(targetEntity: PropertyValue::class)]
     #[ORM\JoinTable(name: 'product_property_value')]
@@ -92,6 +105,47 @@ class Product implements Translatable, Timestampable, SoftDeletable, \Stringable
         $this->variants = new ArrayCollection();
         $this->media = new ArrayCollection();
         $this->propertyValues = new ArrayCollection();
+        $this->crossSelling = new ArrayCollection();
+    }
+
+    public function getDeliveryDaysMin(): ?int
+    {
+        return $this->deliveryDaysMin;
+    }
+
+    public function setDeliveryDaysMin(?int $days): void
+    {
+        $this->deliveryDaysMin = $days;
+    }
+
+    public function getDeliveryDaysMax(): ?int
+    {
+        return $this->deliveryDaysMax;
+    }
+
+    public function setDeliveryDaysMax(?int $days): void
+    {
+        $this->deliveryDaysMax = $days;
+    }
+
+    /**
+     * @return Collection<int, Product>
+     */
+    public function getCrossSelling(): Collection
+    {
+        return $this->crossSelling;
+    }
+
+    public function addCrossSelling(self $product): void
+    {
+        if ($product !== $this && !$this->crossSelling->contains($product)) {
+            $this->crossSelling->add($product);
+        }
+    }
+
+    public function removeCrossSelling(self $product): void
+    {
+        $this->crossSelling->removeElement($product);
     }
 
     public function getId(): Uuid

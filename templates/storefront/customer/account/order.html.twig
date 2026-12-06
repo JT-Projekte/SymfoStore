@@ -9,6 +9,9 @@
             <li class="p-3">
                 <div class="flex justify-between gap-4"><span>{{ item.quantity }} × {{ item.name }}</span><span>{{ item.total|money }}</span></div>
                 {{ include('storefront/order/_digital.html.twig') }}
+                {% if order.paid and not order.cancelled and item.productId and item.id.toRfc4122 not in reviewed %}
+                    <a href="{{ path('account_review', {itemId: item.id}) }}" class="mt-1 inline-block text-sm">{{ 'review.write'|trans }}</a>
+                {% endif %}
             </li>
         {% endfor %}
     </ul>

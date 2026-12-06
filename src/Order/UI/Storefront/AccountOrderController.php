@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Order\UI\Storefront;
 
+use App\Catalog\Domain\Review;
 use App\Customer\Domain\Customer;
 use App\Order\Application\DigitalDelivery;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Domain\CreditNote;
 use App\Order\Domain\Invoice;
 use App\Order\Domain\Order;
+use App\Order\Domain\OrderItem;
 use App\Shipping\Application\ShipmentRecorder;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -48,6 +50,10 @@ final class AccountOrderController extends AbstractController
             'shipments' => $shipments->shipmentsOf($order),
             'downloads' => $digital->downloads($order),
             'license_keys' => $digital->licenseKeys($order),
+            'reviewed' => array_map(
+                static fn (Review $r): string => $r->getOrderItemId()->toRfc4122(),
+                $this->em->getRepository(Review::class)->findBy(['orderItemId' => array_map(static fn (OrderItem $i): Uuid => $i->getId(), $order->getItems()->toArray())]),
+            ),
         ])->setPrivate();
     }
 

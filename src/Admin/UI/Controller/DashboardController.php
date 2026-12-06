@@ -13,6 +13,7 @@ use App\Catalog\UI\Admin\MediaCrudController;
 use App\Catalog\UI\Admin\ProductCrudController;
 use App\Catalog\UI\Admin\ProductFileCrudController;
 use App\Catalog\UI\Admin\PropertyCrudController;
+use App\Catalog\UI\Admin\ReviewCrudController;
 use App\Content\UI\Admin\LegalTextCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
@@ -113,6 +114,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(ManufacturerCrudController::class, 'admin.menu.manufacturers', 'fa fa-industry')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(MediaCrudController::class, 'admin.menu.media', 'fa fa-images')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ProductFileCrudController::class, 'admin.menu.product_files', 'fa fa-file-arrow-down')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(ReviewCrudController::class, 'admin.menu.reviews', 'fa fa-star')->setPermission('ROLE_SUPPORT');
 
         yield MenuItem::section('admin.menu.customers')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerCrudController::class, 'admin.menu.customers', 'fa fa-users')->setPermission('ROLE_SUPPORT');

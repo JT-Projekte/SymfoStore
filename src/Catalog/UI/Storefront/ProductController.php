@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Catalog\UI\Storefront;
 
+use App\Catalog\Application\Query\ProductCard;
+use App\Catalog\Application\Query\ProductListingCriteria;
+use App\Catalog\Application\Query\ProductListingQuery;
+use App\Catalog\Domain\Category;
 use App\Catalog\Domain\Product;
 use App\Catalog\Infrastructure\Doctrine\CatalogRepository;
 use App\Seo\Application\SlugHistoryResolver;
@@ -23,7 +27,7 @@ final class ProductController extends AbstractController
         methods: ['GET'],
         priority: -100,
     )]
-    public function __invoke(Request $request, string $categorySlug, string $productSlug, CatalogRepository $catalog, CatalogUrlGenerator $urls, SlugHistoryResolver $slugHistory): Response
+    public function __invoke(Request $request, string $categorySlug, string $productSlug, CatalogRepository $catalog, CatalogUrlGenerator $urls, SlugHistoryResolver $slugHistory, ProductListingQuery $listing): Response
     {
         $locale = $request->getLocale();
         $product = $catalog->findActiveProductBySlug($productSlug, $locale);
@@ -55,8 +59,31 @@ final class ProductController extends AbstractController
             'translation' => $product->translation($locale),
             'breadcrumbs' => $product->getMainCategory()?->getPath() ?? [],
             'preselectedVariant' => $request->query->getString('variant') ?: null,
+            'related' => $this->related($product, $locale, $listing),
         ]);
 
         return $response->setPublic()->setMaxAge(0)->setSharedMaxAge(300);
+    }
+
+    /**
+     * Cross-selling products, or other products of the main category as a fallback.
+     *
+     * @return list<ProductCard>
+     */
+    private function related(Product $product, string $locale, ProductListingQuery $listing): array
+    {
+        $ids = \array_slice(array_map(static fn (Product $p): string => $p->getId()->toRfc4122(), $product->getCrossSelling()->toArray()), 0, 8);
+        if ([] !== $ids) {
+            return $listing->cardsByIds(array_values($ids), $locale);
+        }
+        if (!$product->getMainCategory() instanceof Category) {
+            return [];
+        }
+        $criteria = new ProductListingCriteria($locale);
+        $criteria->categoryIds = [$product->getMainCategory()->getId()->toBinary()];
+        $criteria->perPage = 5;
+        $self = $product->getId()->toRfc4122();
+
+        return \array_slice(array_values(array_filter($listing->find($criteria)->items, static fn (ProductCard $c): bool => $c->id !== $self)), 0, 4);
     }
 }

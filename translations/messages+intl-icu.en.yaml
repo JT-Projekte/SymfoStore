@@ -22,6 +22,7 @@ account:
     profile: 'Personal details'
     title: 'My account'
     welcome: 'Hello {name}, good to see you.'
+    wishlist: Wishlist
 action:
     back: Back
     cancel: Cancel
@@ -105,6 +106,8 @@ admin:
         redirects: Redirects
         return: Withdrawal/return
         returns: 'Withdrawals & returns'
+        review: Review
+        reviews: Reviews
         shipping_method: 'Shipping method'
         shipping_methods: 'Shipping methods'
         shipping_zone: 'Shipping zone'
@@ -132,11 +135,14 @@ admin:
         country: Country
         created_at: 'Created at'
         created_by: 'Created by'
+        cross_selling: 'Goes well with (cross-selling)'
         customer: Customer
         customer_group: 'Customer group'
         customer_label: 'Label for customers'
         default: Default
         deletion_requested_at: 'Deletion requested at'
+        delivery_days_max: 'Delivery time to (working days)'
+        delivery_days_min: 'Delivery time from (working days)'
         delivery_time: 'Delivery time / note'
         description: Description
         display_net_prices: 'Show net prices (B2B)'
@@ -202,6 +208,7 @@ admin:
         rate_percent: 'Rate (%)'
         referer: Referrer
         requested_at: 'Received at'
+        review_reply: 'Public reply'
         roles: Roles
         seo_snippet: 'Search result preview'
         shipped: Shipped
@@ -267,6 +274,8 @@ admin:
         compare_at_price: 'Optional. Only shown when higher than the price (with the lowest price of the last 30 days).'
         coupon_code: 'Uppercase letters, digits, - and _.'
         coupon_value: 'Percent in basis points (1000 = 10 %) or fixed amount in cents.'
+        cross_selling: 'Empty = other items of the main category.'
+        delivery_days: 'Empty = default from the settings.'
         from_path: 'Old path without domain, e.g. /old-page.html'
         html_allowed: 'Basic HTML is allowed.'
         legal_text_versions: 'Legal texts are never overwritten: every change creates a new version. Orders store which version was accepted.'
@@ -282,6 +291,7 @@ admin:
         promotion_label: 'Shown in the cart, e.g. "10 % on tableware".'
         promotions: 'Automatic discounts without a coupon code, e.g. "10 % on all candles". Several active promotions add up; a coupon is applied afterwards.'
         redirects: 'Renamed products and categories are redirected automatically. Maintain additional redirects here, e.g. URLs from a previous shop system.'
+        review_reply: 'Shown below the review.'
         slug: 'Generated from the name when left empty.'
         to_path: 'New path (e.g. /en/clothing) or full URL.'
         tracking_url: 'With a {tracking} placeholder. Empty = carrier default.'
@@ -316,6 +326,7 @@ admin:
         properties: Properties
         redirects: Redirects
         returns: 'Withdrawals & returns'
+        reviews: Reviews
         sales: Sales
         seo: SEO
         settings: Settings
@@ -382,6 +393,9 @@ admin:
         country: Country
         currency: Currency
         default_locale: 'Default language'
+        delivery_days_help: 'Shown on the product page unless the item has its own value.'
+        delivery_days_max: 'Default delivery time to (working days)'
+        delivery_days_min: 'Default delivery time from (working days)'
         display_gross_prices: 'Show gross prices (B2C)'
         download_limit: 'Downloads per purchased item'
         download_limit_help: '0 = unlimited'
@@ -580,6 +594,10 @@ customer:
     verify:
         invalid: 'The confirmation link is invalid.'
         success: 'Thank you! Your email address is confirmed. You can sign in now.'
+delivery:
+    days: '{min, plural, =0 {Delivery: ready to ship} other {Delivery: #–{max} working days}}'
+    instant: 'Available immediately after payment'
+    out_of_stock: 'Currently not available'
 download:
     expired_text: 'This download link has expired or is invalid. Your order confirmation or customer account gives you a new link. Questions: {email}'
     expired_title: 'Download not available'
@@ -629,6 +647,17 @@ email:
         ignore: 'If this was not you, you can ignore this email. Your password stays unchanged.'
         subject: 'Reset your password – {shop}'
         text: 'You asked to reset your password. Click the button below to set a new password.'
+    stock:
+        available:
+            button: 'View item'
+            once: 'This is a one-time notification. We have deleted your e-mail address.'
+            subject: '{product} is back in stock'
+            text: 'Good news: "{product}" is available again.'
+        confirm:
+            button: 'Confirm e-mail address'
+            ignore: 'If you did not request this, ignore this e-mail – your address is deleted after 7 days.'
+            subject: 'Please confirm: back-in-stock notification'
+            text: 'You would like to be notified as soon as "{product}" is available again. Please confirm your e-mail address:'
     verify:
         button: 'Confirm email address'
         greeting: 'Hello,'
@@ -888,6 +917,7 @@ product:
     gallery: 'Product images'
     image_n: 'Show image {n}'
     properties: Details
+    related: 'Goes well with'
     sku: SKU
     type:
         digital: Digital
@@ -900,6 +930,29 @@ return:
         received: 'Goods received'
         rejected: Rejected
         requested: Received
+review:
+    already_written: 'You have already reviewed this item.'
+    author_help: 'Shown publicly next to your review.'
+    author_name: 'Display name'
+    body: 'Your experience'
+    moderation_note: 'Reviews are checked before they are published.'
+    none: 'No reviews yet.'
+    out_of_5: 'out of 5 stars ({count, plural, one {# review} other {# reviews}})'
+    rating: 'Your rating'
+    reply: 'Reply from {shop}'
+    stars: '{count, plural, one {# star} other {# stars}}'
+    state:
+        approved: Published
+        pending: 'To check'
+        rejected: Rejected
+    submit: 'Submit review'
+    thanks: 'Thank you for your review! It will appear after it has been checked.'
+    title: 'Headline (optional)'
+    title_section: 'Customer reviews'
+    verification_note: 'How we verify reviews: only customers who bought and paid for the item with us can review it – verified against the order. Positive and negative reviews are published alike unless they break the law.'
+    verified: 'Verified purchase'
+    write: 'Write a review'
+    write_for: 'Review {name}'
 search:
     label: Search
     no_results: 'No products found for “{term}”.'
@@ -921,8 +974,22 @@ slug:
 stock:
     available: 'In stock'
     instant_download: 'Available as instant download'
+    notify_check_mail: 'Almost done: please confirm the link in the e-mail sent to {email}.'
+    notify_confirmed: 'Thank you! We will notify you as soon as the item is available again.'
+    notify_invalid_email: 'Please enter a valid e-mail address.'
+    notify_invalid_link: 'This confirmation link is invalid or has expired.'
+    notify_privacy: 'We send you one e-mail as soon as the item is back in stock – after you confirm your address. Then it is deleted (<a href="{privacy}">privacy</a>).'
+    notify_submit: 'Notify me'
+    notify_title: 'Notify me when available'
     only_n_left: '{count, plural, one {Only # left} other {Only # left}}'
     unavailable: 'Currently unavailable'
+wishlist:
+    added: 'The item has been added to your wishlist.'
+    empty: 'Your wishlist is empty.'
+    login_required: 'Please log in to use your wishlist.'
+    remove: 'Remove {name}'
+    removed: 'The item has been removed from your wishlist.'
+    toggle: 'Add to wishlist'
 withdrawal:
     account_hint: 'Have a customer account? You can also declare the withdrawal directly in your orders:'
     confirm_button: 'Confirm withdrawal'
