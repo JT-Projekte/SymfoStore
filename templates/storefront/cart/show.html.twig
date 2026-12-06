@@ -27,7 +27,7 @@
                             <div class="flex min-w-0 flex-1 flex-col gap-1">
                                 <a href="{{ product_url(line.variant.product, locale) }}" class="font-medium text-ink no-underline hover:underline">{{ line.name }}</a>
                                 {% if line.variantLabel %}<p class="text-sm text-muted">{{ line.variantLabel }}</p>{% endif %}
-                                <p class="text-sm text-muted">{{ 'cart.unit_price'|trans }}: {{ line.unitPrice|money }}{% if line.basePrice %} · {{ 'price.base_price'|trans({price: line.basePrice.price|money, unit: line.basePrice.unit.symbol}) }}{% endif %}</p>
+                                <p class="text-sm text-muted">{{ 'cart.unit_price'|trans }}: {{ display_price(line.unitPrice, line.taxRate)|money }}{% if line.basePrice %} · {{ 'price.base_price'|trans({price: line.basePrice.price|money, unit: line.basePrice.unit.symbol}) }}{% endif %}</p>
                                 {% if not line.available %}<p class="text-sm text-sale" role="alert">{{ 'cart.error.only_n_available'|trans({count: line.available ?? 0}) }}</p>{% endif %}
                                 <form action="{{ path('cart_update', {itemId: line.itemId}) }}" method="post" class="mt-auto flex flex-wrap items-center gap-2" data-controller="auto-submit" data-action="change->auto-submit#submit">
                                     <input type="hidden" name="_token" value="{{ csrf_token('cart') }}" data-controller="csrf-protection">
@@ -37,7 +37,7 @@
                                     <button type="submit" name="remove" value="1" class="text-sm text-muted underline hover:text-sale">{{ 'cart.remove'|trans }}<span class="sr-only">: {{ line.name }}</span></button>
                                 </form>
                             </div>
-                            <p class="shrink-0 font-semibold">{{ line.total|money }}</p>
+                            <p class="shrink-0 font-semibold">{{ display_price(line.total, line.taxRate)|money }}</p>
                         </li>
                     {% endfor %}
                 </ul>

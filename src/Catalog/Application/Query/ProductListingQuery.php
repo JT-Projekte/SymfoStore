@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Catalog\Application\Query;
 
 use App\Inventory\Application\StockQuery;
-use App\Pricing\Application\PriceQuery;
+use App\Pricing\Application\PriceResolver;
+use App\Pricing\Application\PricingContext;
+use App\Settings\Application\ShopSettingsProvider;
 use App\Shared\Domain\Money;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
@@ -21,8 +23,10 @@ final readonly class ProductListingQuery
 {
     public function __construct(
         private Connection $connection,
-        private PriceQuery $priceQuery,
+        private PriceResolver $priceResolver,
         private StockQuery $stockQuery,
+        private PricingContext $pricingContext,
+        private ShopSettingsProvider $settings,
     ) {
     }
 
@@ -60,9 +64,9 @@ final readonly class ProductListingQuery
             ? 'MATCH(t.name, t.short_description, t.description) AGAINST (:term IN BOOLEAN MODE) + MATCH(tf.name, tf.short_description, tf.description) AGAINST (:term IN BOOLEAN MODE)'
             : '0';
 
-        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, manufacturer: string|null, category_slug: string|null}> $rows */
+        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, manufacturer: string|null, category_slug: string|null}> $rows */
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT p.id, p.type, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
+            'SELECT p.id, p.type, p.tax_class_id, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
                     COALESCE(t.short_description, tf.short_description) AS short_description,
                     m.name AS manufacturer,
                     (SELECT COALESCE(ct.slug, ctf.slug)
@@ -100,9 +104,9 @@ final readonly class ProductListingQuery
         $params['only'] = array_map(static fn (string $id): string => Uuid::fromString($id)->toBinary(), $productIds);
         $types['only'] = ArrayParameterType::BINARY;
 
-        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, manufacturer: string|null, category_slug: string|null}> $rows */
+        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, manufacturer: string|null, category_slug: string|null}> $rows */
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT p.id, p.type, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
+            'SELECT p.id, p.type, p.tax_class_id, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
                     COALESCE(t.short_description, tf.short_description) AS short_description, m.name AS manufacturer,
                     (SELECT COALESCE(ct.slug, ctf.slug) FROM category c
                   LEFT JOIN category_translation ct ON ct.category_id = c.id AND ct.locale = :locale
@@ -184,7 +188,7 @@ final readonly class ProductListingQuery
     }
 
     /**
-     * @param list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, manufacturer: string|null, category_slug: string|null}> $rows
+     * @param list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, manufacturer: string|null, category_slug: string|null}> $rows
      *
      * @return list<ProductCard>
      */
@@ -222,8 +226,9 @@ final readonly class ProductListingQuery
             $variantUuids[] = $uuid;
             $variantsByProduct[$row['product_id']][] = $uuid->toRfc4122();
         }
-        $prices = $this->priceQuery->defaultPricesForVariants($variantUuids);
+        $prices = $this->priceResolver->resolve($variantUuids, $this->pricingContext->groupId());
         $stock = $this->stockQuery->availableForVariants($variantUuids);
+        $taxRates = $this->taxRatesByClass();
 
         $cards = [];
         foreach ($rows as $row) {
@@ -260,10 +265,28 @@ final readonly class ProductListingQuery
                 inStock: $inStock,
                 manufacturer: $row['manufacturer'],
                 type: $row['type'],
+                taxRate: null === $row['tax_class_id'] ? 0 : ($taxRates[$row['tax_class_id']] ?? 0),
             );
         }
 
         return $cards;
+    }
+
+    /**
+     * @return array<string, int> binary tax class id => rate in basis points for the shop country
+     */
+    private function taxRatesByClass(): array
+    {
+        $settings = $this->settings->get();
+        if ($settings->smallBusiness) {
+            return [];
+        }
+        $rates = [];
+        foreach ($this->connection->fetchAllAssociative('SELECT tax_class_id, rate_basis_points FROM tax_rate WHERE country_code = ?', [$settings->countryCode]) as $row) {
+            $rates[(string) $row['tax_class_id']] = (int) $row['rate_basis_points'];
+        }
+
+        return $rates;
     }
 
     /**

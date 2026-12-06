@@ -36,6 +36,7 @@ final readonly class OrderWorkflow
         private StockReservations $stock,
         private ShipmentRecorder $shipments,
         private ClockInterface $clock,
+        private DigitalDelivery $digital,
     ) {
     }
 
@@ -59,6 +60,7 @@ final readonly class OrderWorkflow
         $order->markPaidAt($now);
         $order->log(OrderHistoryEntry::TYPE_STATE, 'history.paid', $now, $author);
         $order->record(new OrderPaid($order->getId()->toRfc4122(), $order->getNumber()));
+        $this->digital->assignLicenseKeys($order);
 
         $this->orderStateMachine->apply($order, 'process');
         $order->log(OrderHistoryEntry::TYPE_STATE, 'history.processing', $now, $author);

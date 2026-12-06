@@ -10,6 +10,7 @@ use App\Order\Domain\Order;
 use App\Payment\Application\PaymentProcessor;
 use App\Shipping\Application\ShipmentRecorder;
 use App\Shipping\Domain\Carrier;
+use App\Shipping\Infrastructure\Dhl\DhlParcelClient;
 use Twig\Attribute\AsTwigFunction;
 
 final readonly class OrderAdminExtension
@@ -19,6 +20,7 @@ final readonly class OrderAdminExtension
         private PaymentProcessor $payments,
         private InvoiceIssuer $invoices,
         private ShipmentRecorder $shipments,
+        private DhlParcelClient $dhl,
     ) {
     }
 
@@ -35,6 +37,7 @@ final readonly class OrderAdminExtension
             'shipments' => $this->shipments->shipmentsOf($order),
             'transitions' => $this->workflow->enabledTransitions($order),
             'can_ship' => $this->workflow->canShip($order),
+            'dhl_configured' => $this->dhl->isConfigured(),
             'carriers' => Carrier::cases(),
         ];
     }

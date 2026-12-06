@@ -15,7 +15,7 @@
             {{ form_row(form.vatId) }}{{ form_row(form.taxNumber) }}{{ form_row(form.smallBusiness) }}{{ form_row(form.displayGrossPrices) }}{{ form_row(form.currency) }}
             <h2 class="h5 mt-4">{{ 'admin.settings.section_shop'|trans }}</h2>
             {{ form_row(form.defaultLocale) }}{{ form_row(form.enabledLocales) }}{{ form_row(form.productsPerPage) }}
-            {{ form_row(form.minimumOrderValue) }}{{ form_row(form.unpaidOrderCancelDays) }}
+            {{ form_row(form.minimumOrderValue) }}{{ form_row(form.unpaidOrderCancelDays) }}{{ form_row(form.deliveryDaysMin) }}{{ form_row(form.deliveryDaysMax) }}{{ form_row(form.einvoiceZugferd) }}{{ form_row(form.downloadLimit) }}{{ form_row(form.downloadLinkDays) }}
             <h2 class="h5 mt-4">{{ 'admin.settings.section_bank'|trans }}</h2>
             {{ form_row(form.bankAccountHolder) }}{{ form_row(form.iban) }}{{ form_row(form.bic) }}{{ form_row(form.bankName) }}
             <h2 class="h5 mt-4">{{ 'admin.settings.section_seo'|trans }}</h2>

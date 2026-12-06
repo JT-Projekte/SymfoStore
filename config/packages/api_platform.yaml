@@ -1,0 +1,26 @@
+# REST API for ERP/PIM/fulfilment integrations (docs/api.md). Resources are DTOs in
+# src/Integration/Api – no entity is exposed directly.
+api_platform:
+    title: SymfoStore API
+    description: 'Products, stock and orders. Authenticate with "Authorization: Bearer <token>" (admin → System → API tokens).'
+    version: 1.0.0
+    mapping:
+        paths: ['%kernel.project_dir%/src/Integration/Api']
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+    docs_formats:
+        jsonopenapi: ['application/vnd.openapi+json']
+        jsonld: ['application/ld+json']
+    doctrine:
+        enabled: false
+    enable_swagger_ui: false
+    enable_re_doc: false
+    enable_entrypoint: true
+    defaults:
+        stateless: true
+        pagination_items_per_page: 50
+        pagination_maximum_items_per_page: 200
+        pagination_client_items_per_page: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']

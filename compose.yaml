@@ -7,6 +7,8 @@ x-app-env: &app-env
     DATABASE_URL: mysql://${MYSQL_USER:-symfostore}:${MYSQL_PASSWORD:-symfostore}@database:3306/${MYSQL_DATABASE:-symfostore}?serverVersion=8.0.36&charset=utf8mb4
     MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN:-doctrine://default?auto_setup=0}
     REDIS_URL: redis://redis:6379
+    MEILISEARCH_URL: ${MEILISEARCH_URL:-}
+    MEILISEARCH_KEY: ${MEILISEARCH_KEY:-}
     MAILER_DSN: ${MAILER_DSN:-null://null}
     DEFAULT_URI: ${DEFAULT_URI:-https://localhost}
     ADMIN_PATH: ${ADMIN_PATH:-admin}
@@ -99,10 +101,24 @@ services:
         volumes:
             - redis_data:/data
 
+    # Optional typo-tolerant search: docker compose --profile search up -d,
+    # then MEILISEARCH_URL=http://meilisearch:7700 and bin/console symfostore:search:reindex.
+    meilisearch:
+        image: getmeili/meilisearch:v1.12
+        restart: unless-stopped
+        profiles: [search]
+        environment:
+            MEILI_MASTER_KEY: ${MEILISEARCH_KEY:-change-me-to-a-long-random-key}
+            MEILI_ENV: production
+            MEILI_NO_ANALYTICS: 'true'
+        volumes:
+            - meilisearch_data:/meili_data
+
 volumes:
     media:
     private_storage:
     database_data:
     redis_data:
+    meilisearch_data:
     caddy_data:
     caddy_config:

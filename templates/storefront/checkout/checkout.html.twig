@@ -61,7 +61,7 @@
                 {% for line in totals.lines %}
                     <li class="flex justify-between gap-3 py-2">
                         <span>{{ line.quantity }} × {{ line.name }}{% if line.variantLabel %}<br><span class="text-muted">{{ line.variantLabel }}</span>{% endif %}</span>
-                        <span class="whitespace-nowrap">{{ line.total|money }}</span>
+                        <span class="whitespace-nowrap">{{ display_price(line.total, line.taxRate)|money }}</span>
                     </li>
                 {% endfor %}
             </ul>

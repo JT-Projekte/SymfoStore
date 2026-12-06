@@ -32,6 +32,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\BooleanFilter;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\ChoiceFilter;
@@ -121,6 +122,9 @@ final class ProductCrudController extends AbstractCrudController
         yield BooleanField::new('active', 'admin.field.active');
         yield BooleanField::new('featured', 'admin.field.featured')->hideOnIndex();
         yield BooleanField::new('withdrawalExcluded', 'admin.field.withdrawal_excluded')->hideOnIndex()->setHelp('admin.help.withdrawal_excluded');
+        yield IntegerField::new('deliveryDaysMin', 'admin.field.delivery_days_min')->hideOnIndex()->setHelp('admin.help.delivery_days');
+        yield IntegerField::new('deliveryDaysMax', 'admin.field.delivery_days_max')->hideOnIndex();
+        yield AssociationField::new('crossSelling', 'admin.field.cross_selling')->hideOnIndex()->setHelp('admin.help.cross_selling')->autocomplete();
         yield AssociationField::new('taxClass', 'admin.field.tax_class')->hideOnIndex();
         yield AssociationField::new('manufacturer', 'admin.field.manufacturer')->hideOnIndex();
         yield AssociationField::new('mainCategory', 'admin.field.main_category')->hideOnIndex()

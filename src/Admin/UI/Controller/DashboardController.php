@@ -13,13 +13,21 @@ use App\Catalog\UI\Admin\MediaCrudController;
 use App\Catalog\UI\Admin\ProductCrudController;
 use App\Catalog\UI\Admin\ProductFileCrudController;
 use App\Catalog\UI\Admin\PropertyCrudController;
+use App\Catalog\UI\Admin\ReviewCrudController;
 use App\Content\UI\Admin\LegalTextCrudController;
+use App\Content\UI\Admin\PageCrudController;
+use App\Content\UI\Admin\TranslationOverrideCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
+use App\Integration\UI\Admin\ApiTokenCrudController;
+use App\Integration\UI\Admin\WebhookEndpointCrudController;
+use App\Marketing\UI\Admin\NewsletterSubscriberCrudController;
+use App\Order\UI\Admin\LicenseKeyCrudController;
 use App\Order\UI\Admin\OrderCrudController;
 use App\Order\UI\Admin\OrderReturnCrudController;
 use App\Payment\UI\Admin\PaymentMethodCrudController;
 use App\Pricing\UI\Admin\CouponCrudController;
+use App\Pricing\UI\Admin\PromotionCrudController;
 use App\Pricing\UI\Admin\TaxClassCrudController;
 use App\Seo\UI\Admin\NotFoundLogCrudController;
 use App\Seo\UI\Admin\RedirectCrudController;
@@ -100,7 +108,10 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::section('admin.menu.sales')->setPermission('ROLE_BACKOFFICE');
         yield MenuItem::linkTo(OrderCrudController::class, 'admin.menu.orders', 'fa fa-receipt')->setPermission('ROLE_BACKOFFICE');
         yield MenuItem::linkTo(OrderReturnCrudController::class, 'admin.menu.returns', 'fa fa-rotate-left')->setPermission('ROLE_SUPPORT');
+        yield MenuItem::linkTo(LicenseKeyCrudController::class, 'admin.menu.license_keys', 'fa fa-key')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(CouponCrudController::class, 'admin.menu.coupons', 'fa fa-ticket')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(PromotionCrudController::class, 'admin.menu.promotions', 'fa fa-tags')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(NewsletterSubscriberCrudController::class, 'admin.menu.newsletter', 'fa fa-envelope-open-text')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.catalog')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ProductCrudController::class, 'admin.menu.products', 'fa fa-shirt')->setPermission('ROLE_SHOP_MANAGER');
@@ -109,10 +120,13 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(ManufacturerCrudController::class, 'admin.menu.manufacturers', 'fa fa-industry')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(MediaCrudController::class, 'admin.menu.media', 'fa fa-images')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ProductFileCrudController::class, 'admin.menu.product_files', 'fa fa-file-arrow-down')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(ReviewCrudController::class, 'admin.menu.reviews', 'fa fa-star')->setPermission('ROLE_SUPPORT');
 
         yield MenuItem::section('admin.menu.customers')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerCrudController::class, 'admin.menu.customers', 'fa fa-users')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerGroupCrudController::class, 'admin.menu.customer_groups', 'fa fa-user-group')->setPermission('ROLE_SHOP_MANAGER');
+
+        yield MenuItem::linkTo(PageCrudController::class, 'admin.menu.pages', 'fa fa-newspaper')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.seo')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(RedirectCrudController::class, 'admin.menu.redirects', 'fa fa-share')->setPermission('ROLE_SHOP_MANAGER');
@@ -123,10 +137,13 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(ShippingZoneCrudController::class, 'admin.menu.shipping_zones', 'fa fa-globe')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(PaymentMethodCrudController::class, 'admin.menu.payment_methods', 'fa fa-credit-card')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(LegalTextCrudController::class, 'admin.menu.legal_texts', 'fa fa-scale-balanced')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(TranslationOverrideCrudController::class, 'admin.menu.text_overrides', 'fa fa-language')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(TaxClassCrudController::class, 'admin.menu.tax_classes', 'fa fa-percent')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToRoute('admin.menu.settings', 'fa fa-gear', 'admin_settings')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AdminUserCrudController::class, 'admin.menu.admin_users', 'fa fa-user-shield')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AuditLogCrudController::class, 'admin.menu.audit_log', 'fa fa-clipboard-list')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(ApiTokenCrudController::class, 'admin.menu.api_tokens', 'fa fa-key')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(WebhookEndpointCrudController::class, 'admin.menu.webhooks', 'fa fa-satellite-dish')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToUrl('admin.menu.storefront', 'fa fa-store', '/')->setLinkTarget('_blank');
     }
 }

@@ -11,7 +11,9 @@ use App\Catalog\Domain\PropertyValue;
 use App\Inventory\Application\StockQuery;
 use App\Pricing\Application\BasePrice;
 use App\Pricing\Application\LowestPriceQuery;
-use App\Pricing\Application\PriceQuery;
+use App\Pricing\Application\PriceResolver;
+use App\Pricing\Application\PricingContext;
+use App\Pricing\Application\TaxResolver;
 use App\Shared\Domain\Money;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -38,7 +40,7 @@ final class ProductBuyBox
 
     private ?Product $product = null;
 
-    /** @var array<string, array{amount: Money, compareAt: ?Money}>|null */
+    /** @var array<string, array{amount: Money, compareAt: ?Money, tiers: list<array{minQuantity: int, amount: Money}>}>|null */
     private ?array $prices = null;
 
     /** @var array<string, int|null>|null */
@@ -46,7 +48,9 @@ final class ProductBuyBox
 
     public function __construct(
         private readonly EntityManagerInterface $em,
-        private readonly PriceQuery $priceQuery,
+        private readonly PriceResolver $priceResolver,
+        private readonly PricingContext $pricingContext,
+        private readonly TaxResolver $taxes,
         private readonly StockQuery $stockQuery,
         private readonly RequestStack $requestStack,
         private readonly LowestPriceQuery $lowestPrices,
@@ -156,13 +160,21 @@ final class ProductBuyBox
     }
 
     /**
-     * @return array{amount: Money, compareAt: ?Money}|null
+     * @return array{amount: Money, compareAt: ?Money, tiers: list<array{minQuantity: int, amount: Money}>}|null
      */
     public function getPrice(): ?array
     {
         $variant = $this->getSelectedVariant();
 
         return $variant instanceof ProductVariant ? $this->prices()[$variant->getId()->toRfc4122()] ?? null : (null);
+    }
+
+    /**
+     * Tax rate in basis points (net price display for B2B groups).
+     */
+    public function getTaxRate(): int
+    {
+        return $this->taxes->rateFor($this->getProduct()->getTaxClass());
     }
 
     /**
@@ -249,11 +261,11 @@ final class ProductBuyBox
     }
 
     /**
-     * @return array<string, array{amount: Money, compareAt: ?Money}>
+     * @return array<string, array{amount: Money, compareAt: ?Money, tiers: list<array{minQuantity: int, amount: Money}>}>
      */
     private function prices(): array
     {
-        return $this->prices ??= $this->priceQuery->defaultPricesForVariants(array_map(static fn (ProductVariant $v): Uuid => $v->getId(), $this->getVariants()));
+        return $this->prices ??= $this->priceResolver->resolve(array_map(static fn (ProductVariant $v): Uuid => $v->getId(), $this->getVariants()), $this->pricingContext->groupId());
     }
 
     /**

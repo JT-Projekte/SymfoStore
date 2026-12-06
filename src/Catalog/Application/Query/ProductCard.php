@@ -25,6 +25,8 @@ final readonly class ProductCard
         public bool $inStock,
         public ?string $manufacturer,
         public string $type,
+        /** Tax rate in basis points (for net price display). */
+        public int $taxRate = 0,
     ) {
     }
 }

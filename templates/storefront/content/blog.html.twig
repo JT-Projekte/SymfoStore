@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+{% import 'storefront/_macros.html.twig' as m %}
+{% block title %}{{ 'blog.title'|trans }}{% if page > 1 %} – {{ 'pagination.page'|trans({page: page}) }}{% endif %} | {{ shop_settings().shopName }}{% endblock %}
+{% block meta_description %}{{ 'blog.meta_description'|trans({shop: shop_settings().shopName}) }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ url('blog_index') }}{% if page > 1 %}?page={{ page }}{% endif %}">{% endblock %}
+{% block body %}
+<div class="container-shop py-10">
+    <h1 class="text-3xl font-bold">{{ 'blog.title'|trans }}</h1>
+    {% if posts is empty %}
+        <p class="mt-6 text-muted">{{ 'blog.empty'|trans }}</p>
+    {% else %}
+        <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {% for post in posts %}
+                <article class="flex flex-col">
+                    {% if post.image %}
+                        <a href="{{ path('blog_post', {slug: post.slug}) }}" class="block aspect-[3/2] overflow-hidden rounded-xl bg-surface" tabindex="-1" aria-hidden="true">{{ m.image(post.image.path, '', 'card', 480, '(min-width: 1024px) 33vw, 100vw') }}</a>
+                    {% endif %}
+                    <p class="mt-3 text-sm text-muted"><time datetime="{{ post.publishedAt|date('Y-m-d') }}">{{ post.publishedAt|format_date('long') }}</time></p>
+                    <h2 class="mt-1 text-lg font-semibold"><a href="{{ path('blog_post', {slug: post.slug}) }}" class="text-ink">{{ post.title }}</a></h2>
+                    {% if post.excerpt %}<p class="mt-2 text-muted">{{ post.excerpt }}</p>{% endif %}
+                </article>
+            {% endfor %}
+        </div>
+        {% if pages > 1 %}
+            <nav class="mt-10 flex gap-4" aria-label="{{ 'pagination.label'|trans }}">
+                {% if page > 1 %}<a href="{{ path('blog_index', page > 2 ? {page: page - 1} : {}) }}" rel="prev">{{ 'pagination.previous'|trans }}</a>{% endif %}
+                {% if page < pages %}<a href="{{ path('blog_index', {page: page + 1}) }}" rel="next">{{ 'pagination.next'|trans }}</a>{% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

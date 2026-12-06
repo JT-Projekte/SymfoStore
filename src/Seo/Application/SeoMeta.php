@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Seo\Application;
 
+use App\Catalog\Application\ReviewQuery;
 use App\Catalog\Domain\Category;
 use App\Catalog\Domain\Manufacturer;
 use App\Catalog\Domain\Product;
 use App\Catalog\Domain\ProductVariant;
+use App\Catalog\Domain\Review;
 use App\Inventory\Application\StockQuery;
 use App\Pricing\Application\PriceQuery;
 use App\Settings\Application\ShopSettingsProvider;
@@ -25,6 +27,7 @@ final readonly class SeoMeta
         private PriceQuery $prices,
         private StockQuery $stock,
         private UrlGeneratorInterface $urls,
+        private ReviewQuery $reviews,
     ) {
     }
 
@@ -129,7 +132,20 @@ final readonly class SeoMeta
             $data['offers'] = $offers[0];
         }
 
-        return array_filter($data, static fn (string|array|null $v): bool => null !== $v && '' !== $v);
+        $summary = $this->reviews->summary($product);
+        if (null !== $summary) {
+            $data['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => $summary['average'], 'reviewCount' => $summary['count'], 'bestRating' => 5, 'worstRating' => 1];
+            $data['review'] = array_map(static fn (Review $r): array => array_filter([
+                '@type' => 'Review',
+                'reviewRating' => ['@type' => 'Rating', 'ratingValue' => $r->getRating(), 'bestRating' => 5],
+                'author' => ['@type' => 'Person', 'name' => $r->getAuthorName()],
+                'name' => $r->getTitle(),
+                'reviewBody' => $r->getBody(),
+                'datePublished' => $r->getCreatedAt()->format('Y-m-d'),
+            ], static fn (mixed $v): bool => null !== $v), $this->reviews->latest($product, 5));
+        }
+
+        return array_filter($data, static fn (mixed $v): bool => null !== $v && '' !== $v);
     }
 
     /**

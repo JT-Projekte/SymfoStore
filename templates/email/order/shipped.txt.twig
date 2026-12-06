@@ -1,6 +1,7 @@
 {{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}
 
-{{ 'email.order.shipped.text'|trans({number: order.number}, 'messages', locale) }}
+{% if shipment and shipment.carrier.value == 'pickup' %}{{ 'email.order.shipped.pickup_text'|trans({number: order.number}, 'messages', locale) }}
+{{ shop_settings().companyName }}, {{ shop_settings().fullAddress }}{% else %}{{ 'email.order.shipped.text'|trans({number: order.number}, 'messages', locale) }}{% endif %}
 {% if shipment is defined and shipment and shipment.trackingUrl %}
 
 {{ shipment.trackingUrl }}

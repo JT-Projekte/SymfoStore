@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added – Phase 4 (Growth)
+- Customer-group and tier prices, net display for B2B groups, automatic promotions.
+- Signed expiring download links, download limits, license-key pools.
+- Delivery times, cross-selling, wishlist, back-in-stock alerts, moderated reviews of verified buyers.
+- Optional Meilisearch search with MySQL fallback.
+- Newsletter with double opt-in (Brevo/Mailchimp sync), Google Merchant and idealo feeds.
+- Return requests from the account, store pickup, DHL labels.
+- XRechnung and ZUGFeRD e-invoices.
+- Blog and content pages, editable shop and e-mail texts.
+- REST API (API Platform) and signed webhooks.
+
+### Fixed – Phase 4
+- Catalog pages were never publicly cacheable (session accessed on every request).
+
 ### Added – Phase 3 (Go-live readiness)
 - Withdrawal button „Vertrag widerrufen“ (§ 356a BGB) for guests and customers, receipt confirmation
   mail, merchant notification, returns back office; per-product withdrawal exclusion.

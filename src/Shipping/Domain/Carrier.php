@@ -13,6 +13,8 @@ enum Carrier: string
     case Gls = 'gls';
     case Ups = 'ups';
     case Other = 'other';
+    /** Collection in the shop ("Abholung") – no parcel. */
+    case Pickup = 'pickup';
 
     public function label(): string
     {
@@ -24,6 +26,7 @@ enum Carrier: string
             self::Gls => 'GLS',
             self::Ups => 'UPS',
             self::Other => 'Sonstige',
+            self::Pickup => 'Abholung',
         };
     }
 
@@ -35,7 +38,7 @@ enum Carrier: string
             self::Hermes => 'https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation/#{tracking}',
             self::Gls => 'https://gls-group.com/DE/de/paketverfolgung?match={tracking}',
             self::Ups => 'https://www.ups.com/track?tracknum={tracking}',
-            self::Other => null,
+            self::Other, self::Pickup => null,
         };
     }
 }
