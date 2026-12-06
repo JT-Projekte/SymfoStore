@@ -133,11 +133,13 @@ jobs:
                   php-version: '8.3'
                   extensions: intl, zip, sodium
                   tools: composer:v2
+            - uses: ramsey/composer-install@v3
+              with:
+                  composer-options: '--no-scripts'
             - name: Go-live browser test (Panther against the stack)
               env:
                   PANTHER_EXTERNAL_BASE_URI: http://localhost
               run: |
-                  composer install --prefer-dist --no-progress --no-scripts
                   export PATH="$CHROMEWEBDRIVER:$PATH"
                   vendor/bin/phpunit --group e2e
             - name: Logs on failure
