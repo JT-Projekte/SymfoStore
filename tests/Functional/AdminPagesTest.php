@@ -54,7 +54,7 @@ final class AdminPagesTest extends WebTestCase
         $token = $this->em()->getRepository(ApiToken::class)->findOneBy(['name' => 'Warenwirtschaft']);
         self::assertInstanceOf(ApiToken::class, $token);
         self::assertSame(ApiToken::hash($m[0]), (new \ReflectionProperty(ApiToken::class, 'tokenHash'))->getValue($token));
-        self::assertStringStartsWith($token->getPrefix(), $m[0]);
+        self::assertSame($token->getPrefix(), substr($m[0], 0, 12));
 
         $client->request('GET', '/api/orders', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$m[0], 'HTTP_ACCEPT' => 'application/json']);
         self::assertResponseIsSuccessful();
