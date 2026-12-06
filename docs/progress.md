@@ -129,3 +129,19 @@ authoritative class map that would not load merchant code from `custom/`.
 - On the development machine every PHP request through the Symfony CLI server takes ~6 s (also a plain
   `<?php echo 1;`), while `php -S` answers in < 0.5 s – an environment issue of Symfony CLI/php-cgi on
   Windows, not of the shop.
+
+## Phase 4 – Growth
+
+### Plan
+Ordered by value for a typical German small shop; each block is committed separately.
+- [ ] Pricing: customer-group and tier prices in the price resolver, net display for B2B groups, rule-based cart promotions (percentage/fixed per category or cart, buy X get Y), coupon conditions
+- [ ] Digital goods: signed, expiring download links (guests too), download limits, license key pools assigned on payment
+- [ ] Catalog extras: delivery time per product/variant, cross-selling (related/accessories), wishlist, back-in-stock notification (double opt-in), product reviews (verified buyers, moderation, JSON-LD rating)
+- [ ] Search: `SearchEngine` interface with the MySQL implementation and a Meilisearch adapter (indexing via Messenger)
+- [ ] Marketing: newsletter double opt-in (consent log) with Brevo/Mailchimp sync, product feeds (Google Merchant Center XML, idealo CSV)
+- [ ] After-sales: customer return requests (RMA) in the account, store pickup shipping method, DHL parcel label adapter (Parcel DE API)
+- [ ] E-invoicing: ZUGFeRD/Factur-X (PDF/A-3 + XML) and XRechnung (UBL/CII) for B2B
+- [ ] Content: blog/CMS pages, editable mail templates in the admin
+- [ ] i18n: French as third locale, generalised hreflang/sitemaps for any enabled locale
+- [ ] Integration: REST API (API Platform, token auth) for products/stock/orders, outgoing signed webhooks
+- [ ] Tests, docs, phase summary; final report
