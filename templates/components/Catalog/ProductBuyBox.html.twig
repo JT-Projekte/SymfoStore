@@ -7,14 +7,25 @@
     <div>
         {% if price %}
             <p class="text-3xl font-bold {{ price.compareAt ? 'text-sale' : 'text-ink' }}">
-                <span class="sr-only">{{ 'price.current'|trans }}: </span>{{ price.amount|money }}
+                <span class="sr-only">{{ 'price.current'|trans }}: </span>{{ display_price(price.amount, this.taxRate)|money }}
             </p>
             {% if price.compareAt %}
                 <p class="mt-1 text-sm text-muted">
-                    {{ 'price.compare_at_label'|trans }}: <span class="line-through">{{ price.compareAt|money }}</span>
+                    {{ 'price.compare_at_label'|trans }}: <span class="line-through">{{ display_price(price.compareAt, this.taxRate)|money }}</span>
                     {% set lowest = this.lowestPrice %}
                     {% if lowest %}<br>{{ 'price.lowest_30_days'|trans({price: lowest|money}) }}{% endif %}
                 </p>
+            {% endif %}
+            {% if price.tiers %}
+                <table class="mt-3 text-sm">
+                    <caption class="sr-only">{{ 'price.tiers'|trans }}</caption>
+                    <thead class="sr-only"><tr><th scope="col">{{ 'price.tier_quantity'|trans }}</th><th scope="col">{{ 'price.tier_price'|trans }}</th></tr></thead>
+                    <tbody>
+                        {% for tier in price.tiers %}
+                            <tr><td class="pr-4 text-muted">{{ 'price.tier_from'|trans({count: tier.minQuantity}) }}</td><td class="font-semibold">{{ display_price(tier.amount, this.taxRate)|money }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             {% endif %}
             {% set basePrice = this.basePrice %}
             {% if basePrice %}
@@ -22,7 +33,7 @@
             {% endif %}
             {% block price_notes %}
                 <p class="mt-1 text-xs text-muted">
-                    {{ (shop_settings().smallBusiness ? 'price.small_business_note' : 'price.incl_vat')|trans }}
+                    {{ (shop_settings().smallBusiness ? 'price.small_business_note' : (net_prices() ? 'price.excl_vat' : 'price.incl_vat'))|trans }}
                     {% if this.product.type.requiresShipping %}<a href="{{ path('legal_shipping_payment') }}" class="text-muted underline" data-turbo-frame="_top">{{ 'price.plus_shipping'|trans }}</a>{% endif %}
                 </p>
             {% endblock %}
@@ -75,6 +86,9 @@
                 {{ 'stock.unavailable'|trans }}
             {% endif %}
         </p>
+        {% if this.product.type.requiresShipping %}
+            <p class="text-sm text-muted">{{ delivery_time(this.product, available is null or available > 0) }}</p>
+        {% endif %}
 
         {% block add_to_cart %}
             {{ include('components/Catalog/_add_to_cart.html.twig', {variant: variant, available: available}, ignore_missing = true) }}

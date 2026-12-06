@@ -155,19 +155,18 @@ final readonly class PlaceOrder
                     $items[] = $item;
                     $quantities[$variant->getId()->toRfc4122()] = ($quantities[$variant->getId()->toRfc4122()] ?? 0) + $line->quantity;
                 }
-                $ratios = array_values(array_map(static fn (CartLine $l): int => max(1, $l->total->amount()), $totals->lines));
-                if ($totals->discount->isPositive() && [] !== $ratios) {
-                    $parts = $totals->discount->allocate($ratios);
-                    foreach ($items as $i => $item) {
-                        $item->allocateDiscount($parts[$i]);
+                // Same per-line allocation as the totals (promotions only on their eligible lines).
+                foreach ($items as $i => $item) {
+                    if (isset($totals->lineDiscounts[$i]) && $totals->lineDiscounts[$i]->isPositive()) {
+                        $item->allocateDiscount($totals->lineDiscounts[$i]);
                     }
                 }
-                $order->setTotals($totals->subtotal, $totals->discount, $totals->discount->isPositive() || $totals->freeShippingCoupon ? $totals->couponCode : null, $shipping->price, $totals->total, $totals->grossPerRate, $totals->taxes);
+                $order->setTotals($totals->subtotal, $totals->discount, ($totals->couponDiscount?->isPositive() ?? false) || $totals->freeShippingCoupon ? $totals->couponCode : null, $shipping->price, $totals->total, $totals->grossPerRate, $totals->taxes);
 
                 $this->em->persist($order);
                 $this->stock->reserve($order->getId(), $quantities);
 
-                if (null !== $totals->couponCode && ($totals->discount->isPositive() || $totals->freeShippingCoupon)) {
+                if (null !== $totals->couponCode && (($totals->couponDiscount?->isPositive() ?? false) || $totals->freeShippingCoupon)) {
                     $coupon = $this->coupons->find($totals->couponCode);
                     if ($coupon instanceof Coupon) {
                         $this->coupons->redeem($coupon, $order->getId(), $email);

@@ -1,0 +1,8 @@
+{% extends 'email/layout.html.twig' %}
+{% block content %}
+    <p>{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}</p>
+    <p>{{ 'email.order.return_requested.text'|trans({number: order.number}, 'messages', locale) }}</p>
+    <ul style="padding-left:18px;font-size:14px;">{% for item in return.items %}<li>{{ item.quantity }} × {{ item.name }}</li>{% endfor %}</ul>
+    <p>{{ 'email.order.return_requested.next_steps'|trans({}, 'messages', locale) }}</p>
+    <p style="font-size:13px;"><a href="{{ orderUrl }}">{{ 'email.order.view'|trans({}, 'messages', locale) }}</a></p>
+{% endblock %}

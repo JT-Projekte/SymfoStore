@@ -147,6 +147,29 @@ class ShopSettings implements Timestampable
     #[Assert\NotBlank]
     public string $categoryTitleTemplate = '{name} | {shop}';
 
+    /** Default delivery time of physical goods in working days (PAngV/§ 312d BGB info). */
+    #[ORM\Column(type: 'smallint', options: ['default' => 1])]
+    #[Assert\Range(min: 0, max: 120)]
+    public int $deliveryDaysMin = 1;
+
+    #[ORM\Column(type: 'smallint', options: ['default' => 3])]
+    #[Assert\Range(min: 0, max: 120)]
+    public int $deliveryDaysMax = 3;
+
+    /** Downloads per purchased digital item; 0 = unlimited. */
+    #[ORM\Column(type: 'smallint', options: ['default' => 10])]
+    #[Assert\Range(min: 0, max: 1000)]
+    public int $downloadLimit = 10;
+
+    /** Validity of download links sent by mail, in days. */
+    #[ORM\Column(type: 'smallint', options: ['default' => 30])]
+    #[Assert\Range(min: 1, max: 365)]
+    public int $downloadLinkDays = 30;
+
+    /** Send invoices as ZUGFeRD/Factur-X PDF (PDF/A-3 with EN 16931 XML) instead of a plain PDF. */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $einvoiceZugferd = false;
+
     /** Content of /robots.txt; empty = built-in default. */
     #[ORM\Column(type: 'text', nullable: true)]
     public ?string $robotsTxt = null;

@@ -1,7 +1,10 @@
 <dl class="mt-4 space-y-2 text-sm">
     <div class="flex justify-between"><dt>{{ 'cart.subtotal'|trans }}</dt><dd>{{ totals.subtotal|money }}</dd></div>
-    {% if totals.discount.positive %}
-        <div class="flex justify-between text-success"><dt>{{ 'cart.discount'|trans }} ({{ totals.couponCode }})</dt><dd>−{{ totals.discount|money }}</dd></div>
+    {% for promotion in totals.promotions %}
+        <div class="flex justify-between text-success"><dt>{{ promotion.label }}</dt><dd>−{{ promotion.amount|money }}</dd></div>
+    {% endfor %}
+    {% if totals.couponDiscount and totals.couponDiscount.positive %}
+        <div class="flex justify-between text-success"><dt>{{ 'cart.discount'|trans }} ({{ totals.couponCode }})</dt><dd>−{{ totals.couponDiscount|money }}</dd></div>
     {% endif %}
     <div class="flex justify-between">
         <dt>{{ 'cart.shipping'|trans }}{% if totals.shipping and totals.shipping.code != 'digital' %} <span class="text-muted">({{ totals.shipping.name }})</span>{% endif %}</dt>

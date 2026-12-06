@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'newsletter.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<div class="container-shop max-w-xl py-10">
+    <h1 class="text-2xl font-bold">{{ 'newsletter.title'|trans }}</h1>
+    {% if error %}
+        <p class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{{ error|trans }}</p>
+    {% else %}
+        <p class="mt-3" role="status">{{ message|trans(parameters) }}</p>
+    {% endif %}
+</div>
+{% endblock %}

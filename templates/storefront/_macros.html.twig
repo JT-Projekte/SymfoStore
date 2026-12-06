@@ -13,12 +13,14 @@
     {% endif %}
 {% endmacro %}
 
-{% macro price(price, compareAt = null, from = false, lowest30 = null) %}
+{# taxRate (basis points) enables the net display for B2B customer groups. #}
+{% macro price(price, compareAt = null, from = false, lowest30 = null, taxRate = 0) %}
     <span class="font-semibold {{ compareAt ? 'text-sale' : 'text-ink' }}">
         {%- if from %}{{ 'price.from'|trans }} {% endif -%}
-        {{ price|money }}
+        {{ display_price(price, taxRate)|money }}
     </span>
     {% if compareAt %}
-        <span class="ml-1 text-sm text-muted line-through" aria-label="{{ 'price.compare_at_label'|trans }}">{{ compareAt|money }}</span>
+        <span class="ml-1 text-sm text-muted line-through" aria-label="{{ 'price.compare_at_label'|trans }}">{{ display_price(compareAt, taxRate)|money }}</span>
     {% endif %}
+    {% if net_prices() %}<span class="ml-1 text-xs text-muted">{{ 'price.excl_vat'|trans }}</span>{% endif %}
 {% endmacro %}

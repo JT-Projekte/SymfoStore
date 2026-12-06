@@ -129,3 +129,52 @@ authoritative class map that would not load merchant code from `custom/`.
 - On the development machine every PHP request through the Symfony CLI server takes ~6 s (also a plain
   `<?php echo 1;`), while `php -S` answers in < 0.5 s – an environment issue of Symfony CLI/php-cgi on
   Windows, not of the shop.
+
+## Phase 4 – Growth
+
+### Plan
+Ordered by value for a typical German small shop; each block is committed separately.
+- [x] Pricing: customer-group and tier prices in the price resolver, net display for B2B groups, rule-based cart promotions (percentage/fixed per category or cart, buy X get Y), coupon conditions
+- [x] Digital goods: signed, expiring download links (guests too), download limits, license key pools assigned on payment
+- [x] Catalog extras: delivery time per product/variant, cross-selling (related/accessories), wishlist, back-in-stock notification (double opt-in), product reviews (verified buyers, moderation, JSON-LD rating)
+- [x] Search: `SearchEngine` interface with the MySQL implementation and a Meilisearch adapter (indexing via Messenger)
+- [x] Marketing: newsletter double opt-in (consent log) with Brevo/Mailchimp sync, product feeds (Google Merchant Center XML, idealo CSV)
+- [x] After-sales: customer return requests (RMA) in the account, store pickup shipping method, DHL parcel label adapter (Parcel DE API)
+- [x] E-invoicing: ZUGFeRD/Factur-X (PDF/A-3 + XML) and XRechnung (UBL/CII) for B2B
+- [x] Content: blog/CMS pages, editable mail templates in the admin
+- [ ] ~~i18n: French~~ (deferred, ADR 0013) as third locale, generalised hreflang/sitemaps for any enabled locale
+- [x] Integration: REST API (API Platform, token auth) for products/stock/orders, outgoing signed webhooks
+- [x] Tests, docs, phase summary; final report
+
+### Summary
+**Built:**
+- **Pricing:** customer-group and tier prices, net display for B2B groups, automatic promotions
+  (percentage/fixed, categories, group, minimum value, time window) with exact per-rate tax.
+- **Digital goods:** signed expiring download links (guests included), download limits, license-key
+  pools with atomic assignment on payment.
+- **Catalog:** delivery times, cross-selling, wishlist, back-in-stock alerts (double opt-in), reviews
+  for verified buyers with moderation and rating rich snippets.
+- **Search:** optional Meilisearch with automatic MySQL fallback and async indexing.
+- **Marketing:** newsletter with double opt-in and consent record, Brevo/Mailchimp sync; Google
+  Merchant and idealo feeds.
+- **After-sales:** return requests (RMA) from the account, store pickup, DHL labels (Parcel DE API).
+- **E-invoicing:** XRechnung 3 XML and ZUGFeRD PDF/A-3 (EN 16931).
+- **Content:** blog and content pages; editable shop and e-mail texts per language.
+- **Integration:** REST API (API Platform, bearer tokens) for products, stock, orders and shipments;
+  signed outgoing webhooks with retries.
+
+**Quality:** 133 tests / 1349 assertions + 2 browser tests, PHPStan level 8, CS-Fixer and Rector
+clean, no deprecations, schema in sync with migrations. ADR 0013, docs/api.md, configuration docs.
+
+**Fixed along the way:** catalog pages were never publicly cacheable (session touched by flashes,
+the header login check and the admin 2FA subscriber); ICU messages mixing a plural selector with the
+same plain argument failed silently; the store-pickup default lacked a rate on fresh installations.
+
+**Deferred:** French locale, express checkout, multiple stock locations, one-click updates,
+buy-X-get-Y promotions, credit notes as e-invoice (reasons in ADR 0013).
+
+**Known issues:**
+- Real calls to Brevo, Mailchimp, Meilisearch and DHL are implemented against their documented APIs
+  and covered with mocked HTTP responses; they could not be run against the live services.
+- On the development machine VS Code forwards 127.0.0.1:3306 (Ports view), which hides the local
+  MariaDB for anything connecting to 127.0.0.1 – tests ran with `DATABASE_URL` pointing to `[::1]`.

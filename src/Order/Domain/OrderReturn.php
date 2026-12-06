@@ -17,6 +17,7 @@ use Symfony\Component\Uid\Uuid;
 class OrderReturn
 {
     public const string TYPE_WITHDRAWAL = 'withdrawal';
+    public const string TYPE_RETURN = 'return';
     public const string STATE_REQUESTED = 'requested';
     public const string STATE_ACCEPTED = 'accepted';
     public const string STATE_RECEIVED = 'received';

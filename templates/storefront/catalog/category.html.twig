@@ -3,7 +3,7 @@
 {% set translation = category.translation(locale) %}
 
 {% block title %}{{ seo_category_title(category, locale) }}{% if listing.page > 1 %} – {{ 'pagination.page'|trans({page: listing.page}) }}{% endif %}{% endblock %}
-{% block meta_description %}{{ translation.metaDescription ?: translation.description|striptags|u.truncate(155, '…') }}{% endblock %}
+{% block meta_description %}{{ translation.metaDescription ?: translation.description|sanitize_html('app.rich_text')|striptags|u.truncate(155, '…') }}{% endblock %}
 {% block canonical %}
     <link rel="canonical" href="{{ category_url(category, locale, true) }}{% if listing.page > 1 and not noindex %}?page={{ listing.page }}{% endif %}">
 {% endblock %}

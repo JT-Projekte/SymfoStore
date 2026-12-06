@@ -26,7 +26,7 @@ jobs:
                   coverage: none
             - name: Validate composer.json
               run: composer validate --strict --no-check-publish
-            - uses: ramsey/composer-install@v3
+            - uses: ramsey/composer-install@v4
             - name: Security audit
               run: composer audit
             - name: Coding standards
@@ -86,7 +86,7 @@ jobs:
                   extensions: intl, pdo_mysql, gd, zip, sodium
                   tools: composer:v2
                   coverage: ${{ matrix.coverage }}
-            - uses: ramsey/composer-install@v3
+            - uses: ramsey/composer-install@v4
             - name: Build assets
               run: bin/console tailwind:build --env=test
             - name: Migrations from an empty database + schema validation
@@ -133,7 +133,7 @@ jobs:
                   php-version: '8.3'
                   extensions: intl, zip, sodium
                   tools: composer:v2
-            - uses: ramsey/composer-install@v3
+            - uses: ramsey/composer-install@v4
               with:
                   composer-options: '--no-scripts'
             - name: Go-live browser test (Panther against the stack)
