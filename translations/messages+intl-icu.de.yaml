@@ -94,6 +94,8 @@ admin:
         product_file: Download-Datei
         product_files: Download-Dateien
         products: Produkte
+        promotion: Aktion
+        promotions: Aktionen
         properties: Eigenschaften
         property: Eigenschaft
         redirect: Weiterleitung
@@ -110,6 +112,7 @@ admin:
         action: Aktion
         active: Aktiv
         actor: Benutzer
+        additional_prices: 'Staffel- und Kundengruppenpreise'
         alt: Alternativtext
         base_unit: Grundpreis-Einheit
         carrier: Versanddienstleister
@@ -127,6 +130,7 @@ admin:
         created_by: 'Erstellt von'
         customer: Kunde
         customer_group: Kundengruppe
+        customer_label: 'Text für Kunden'
         default: Standard
         deletion_requested_at: 'Löschung beantragt am'
         delivery_time: 'Lieferzeit / Hinweis'
@@ -163,6 +167,7 @@ admin:
         meta_title: Meta-Titel
         mime_type: Dateityp
         min_order_value: 'Mindestbestellwert (Cent)'
+        min_quantity: 'ab Menge'
         name: Name
         newsletter: Newsletter
         newsletter_opt_in_at: 'Newsletter-Einwilligung am'
@@ -248,6 +253,7 @@ admin:
         shipped: 'Der Versand wurde erfasst.'
         totp_reset: 'Die Zwei-Faktor-Authentifizierung wurde zurückgesetzt.'
     help:
+        additional_prices: 'Eine Kundengruppe mit eigenen Preisen nutzt nur diese. Innerhalb gilt die Staffel mit der höchsten erreichten Menge.'
         alt: 'Beschreibt das Bild für Screenreader und Suchmaschinen.'
         base_price: 'Für Waren nach Gewicht/Volumen (PAngV), z. B. 500 g → Einheit kg, Inhalt 500.'
         code: 'Technischer Name, z. B. farbe oder groesse.'
@@ -262,6 +268,10 @@ admin:
         minor_units: 'Betrag in Cent, z. B. 5000 = 50,00 €.'
         not_found_log: 'Aufgerufene Seiten, die nicht gefunden wurden – ohne IP-Adressen. Häufige Einträge sollten Sie weiterleiten.'
         payment_methods: 'Zahlungsarten ohne Zugangsdaten (siehe .env.local) werden an der Kasse ausgeblendet.'
+        promotion_categories: 'Leer = ganzer Warenkorb. Unterkategorien sind eingeschlossen.'
+        promotion_group: 'Leer = alle Kunden.'
+        promotion_label: 'Erscheint im Warenkorb, z. B. „10 % auf Geschirr“.'
+        promotions: 'Automatische Rabatte ohne Gutscheincode, z. B. „10 % auf alle Kerzen“. Mehrere aktive Aktionen addieren sich; ein Gutschein wird danach angewendet.'
         redirects: 'Umbenannte Produkte und Kategorien werden automatisch weitergeleitet. Hier pflegen Sie zusätzliche Weiterleitungen, z. B. URLs aus einem früheren Shopsystem.'
         slug: 'Wird automatisch aus dem Namen erzeugt, wenn leer.'
         to_path: 'Neuer Pfad (z. B. /kleidung) oder vollständige URL.'
@@ -292,6 +302,7 @@ admin:
         payment_methods: Zahlungsarten
         product_files: Download-Dateien
         products: Produkte
+        promotions: Aktionen
         properties: Eigenschaften
         redirects: Weiterleitungen
         returns: 'Widerrufe & Retouren'
@@ -325,6 +336,11 @@ admin:
         ship: 'Versand erfassen'
         ship_button: Versenden
         timeline: Verlauf
+    price:
+        all_customers: 'Alle Kunden'
+    promotion:
+        fixed: 'Fester Betrag'
+        percentage: Prozent
     property_type:
         color: Farbe
         text: Text
@@ -831,6 +847,7 @@ price:
     base_price_content: 'Inhalt: {content} {unit} ({price} / 1 {unit})'
     compare_at_label: Statt
     current: 'Aktueller Preis'
+    excl_vat: 'zzgl. MwSt.'
     from: ab
     incl_vat: 'inkl. MwSt.'
     lowest_30_days: 'Niedrigster Preis der letzten 30 Tage: {price}'
@@ -839,6 +856,10 @@ price:
     sale_badge: Sale
     shipping_info_link: 'Versandkosten und Zahlungsarten'
     small_business_note: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'
+    tier_from: 'ab {count} Stück'
+    tier_price: Stückpreis
+    tier_quantity: Menge
+    tiers: Staffelpreise
     vat_note_footer: 'Alle Preise inkl. gesetzlicher MwSt. zzgl. Versandkosten.'
 product:
     combination_unavailable: 'Diese Kombination ist leider nicht verfügbar.'

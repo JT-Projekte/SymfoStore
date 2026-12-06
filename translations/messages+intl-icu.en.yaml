@@ -94,6 +94,8 @@ admin:
         product_file: 'Download file'
         product_files: 'Download files'
         products: Products
+        promotion: Promotion
+        promotions: Promotions
         properties: Properties
         property: Property
         redirect: Redirect
@@ -110,6 +112,7 @@ admin:
         action: Action
         active: Active
         actor: User
+        additional_prices: 'Tier and customer group prices'
         alt: 'Alt text'
         base_unit: 'Base price unit'
         carrier: Carrier
@@ -127,6 +130,7 @@ admin:
         created_by: 'Created by'
         customer: Customer
         customer_group: 'Customer group'
+        customer_label: 'Label for customers'
         default: Default
         deletion_requested_at: 'Deletion requested at'
         delivery_time: 'Delivery time / note'
@@ -163,6 +167,7 @@ admin:
         meta_title: 'Meta title'
         mime_type: 'File type'
         min_order_value: 'Minimum order value (cents)'
+        min_quantity: 'From quantity'
         name: Name
         newsletter: Newsletter
         newsletter_opt_in_at: 'Newsletter consent at'
@@ -248,6 +253,7 @@ admin:
         shipped: 'The shipment was recorded.'
         totp_reset: 'Two-factor authentication has been reset.'
     help:
+        additional_prices: 'A customer group with own prices uses only those. Within them, the tier with the highest reached quantity applies.'
         alt: 'Describes the image for screen readers and search engines.'
         base_price: 'For goods sold by weight/volume (PAngV), e.g. 500 g → unit kg, content 500.'
         code: 'Technical name, e.g. color or size.'
@@ -262,6 +268,10 @@ admin:
         minor_units: 'Amount in cents, e.g. 5000 = €50.00.'
         not_found_log: 'Requested pages that were not found – without IP addresses. Frequent entries should be redirected.'
         payment_methods: 'Payment methods without credentials (see .env.local) are hidden at checkout.'
+        promotion_categories: 'Empty = whole cart. Subcategories are included.'
+        promotion_group: 'Empty = all customers.'
+        promotion_label: 'Shown in the cart, e.g. "10 % on tableware".'
+        promotions: 'Automatic discounts without a coupon code, e.g. "10 % on all candles". Several active promotions add up; a coupon is applied afterwards.'
         redirects: 'Renamed products and categories are redirected automatically. Maintain additional redirects here, e.g. URLs from a previous shop system.'
         slug: 'Generated from the name when left empty.'
         to_path: 'New path (e.g. /en/clothing) or full URL.'
@@ -292,6 +302,7 @@ admin:
         payment_methods: 'Payment methods'
         product_files: 'Download files'
         products: Products
+        promotions: Promotions
         properties: Properties
         redirects: Redirects
         returns: 'Withdrawals & returns'
@@ -325,6 +336,11 @@ admin:
         ship: 'Record shipment'
         ship_button: Ship
         timeline: Timeline
+    price:
+        all_customers: 'All customers'
+    promotion:
+        fixed: 'Fixed amount'
+        percentage: Percentage
     property_type:
         color: Colour
         text: Text
@@ -831,6 +847,7 @@ price:
     base_price_content: 'Content: {content} {unit} ({price} / 1 {unit})'
     compare_at_label: Was
     current: 'Current price'
+    excl_vat: 'excl. VAT'
     from: from
     incl_vat: 'incl. VAT'
     lowest_30_days: 'Lowest price in the last 30 days: {price}'
@@ -839,6 +856,10 @@ price:
     sale_badge: Sale
     shipping_info_link: 'Shipping costs and payment methods'
     small_business_note: 'No VAT is charged according to § 19 UStG (small business).'
+    tier_from: 'from {count} pcs.'
+    tier_price: 'Unit price'
+    tier_quantity: Quantity
+    tiers: 'Tier prices'
     vat_note_footer: 'All prices include VAT, plus shipping.'
 product:
     combination_unavailable: 'This combination is not available.'

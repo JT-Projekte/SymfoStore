@@ -13,11 +13,13 @@ use App\Shipping\Application\ShippingOption;
 final readonly class CartTotals
 {
     /**
-     * @param list<CartLine>       $lines
-     * @param array<int, Money>    $taxes           tax amount per rate (basis points)
-     * @param array<int, Money>    $grossPerRate    taxable gross amount per rate incl. shipping share
-     * @param list<ShippingOption> $shippingOptions
-     * @param list<string>         $errors          translation keys that block ordering
+     * @param list<CartLine>                            $lines
+     * @param array<int, Money>                         $taxes           tax amount per rate (basis points)
+     * @param array<int, Money>                         $grossPerRate    taxable gross amount per rate incl. shipping share
+     * @param list<ShippingOption>                      $shippingOptions
+     * @param list<string>                              $errors          translation keys that block ordering
+     * @param list<Money>                               $lineDiscounts   discount per line (promotions + coupon), same order as $lines
+     * @param list<array{label: string, amount: Money}> $promotions      automatic promotions applied
      */
     public function __construct(
         public array $lines,
@@ -36,6 +38,9 @@ final readonly class CartTotals
         public bool $requiresShipping,
         public ?Money $minimumOrderValue,
         public array $errors,
+        public array $lineDiscounts = [],
+        public array $promotions = [],
+        public ?Money $couponDiscount = null,
     ) {
     }
 

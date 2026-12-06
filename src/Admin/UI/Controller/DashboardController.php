@@ -20,6 +20,7 @@ use App\Order\UI\Admin\OrderCrudController;
 use App\Order\UI\Admin\OrderReturnCrudController;
 use App\Payment\UI\Admin\PaymentMethodCrudController;
 use App\Pricing\UI\Admin\CouponCrudController;
+use App\Pricing\UI\Admin\PromotionCrudController;
 use App\Pricing\UI\Admin\TaxClassCrudController;
 use App\Seo\UI\Admin\NotFoundLogCrudController;
 use App\Seo\UI\Admin\RedirectCrudController;
@@ -101,6 +102,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(OrderCrudController::class, 'admin.menu.orders', 'fa fa-receipt')->setPermission('ROLE_BACKOFFICE');
         yield MenuItem::linkTo(OrderReturnCrudController::class, 'admin.menu.returns', 'fa fa-rotate-left')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CouponCrudController::class, 'admin.menu.coupons', 'fa fa-ticket')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(PromotionCrudController::class, 'admin.menu.promotions', 'fa fa-tags')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.catalog')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ProductCrudController::class, 'admin.menu.products', 'fa fa-shirt')->setPermission('ROLE_SHOP_MANAGER');
