@@ -109,7 +109,9 @@ final class CatalogExtrasTest extends WebTestCase
         $this->checkout($client);
         $this->consumeAsync();
         $order = $this->lastOrder();
-        $itemId = $order->getItems()->first()?->getId()->toRfc4122();
+        $item = $order->getItems()->first();
+        self::assertNotFalse($item);
+        $itemId = $item->getId()->toRfc4122();
 
         // Unpaid → no review possible.
         $client->request('GET', '/konto/bestellungen/'.$order->getNumber());
@@ -130,7 +132,7 @@ final class CatalogExtrasTest extends WebTestCase
         $client->submit($crawler->filter('main form')->form(['rating' => '4', 'title' => 'Schöner Becher', 'body' => 'Liegt gut in der Hand und hält den Kaffee warm.']));
         self::assertResponseRedirects('/konto/bestellungen/'.$order->getNumber());
 
-        $review = $this->em()->getRepository(Review::class)->findOneBy(['orderItemId' => $order->getItems()->first()?->getId()]);
+        $review = $this->em()->getRepository(Review::class)->findOneBy(['orderItemId' => $item->getId()]);
         self::assertInstanceOf(Review::class, $review);
         self::assertSame(Review::PENDING, $review->getStatus());
         self::assertSame('Max M.', $review->getAuthorName());
