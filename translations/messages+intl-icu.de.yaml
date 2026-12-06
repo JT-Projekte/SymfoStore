@@ -416,6 +416,8 @@ admin:
         download_limit: 'Downloads pro gekauftem Artikel'
         download_limit_help: '0 = unbegrenzt'
         download_link_days: 'Gültigkeit der Download-Links in E-Mails (Tage)'
+        einvoice_zugferd: 'Rechnungen als E-Rechnung (ZUGFeRD) versenden'
+        einvoice_zugferd_help: 'Die Rechnungs-PDF enthält dann zusätzlich die strukturierten Daten nach EN 16931 (PDF/A-3). Für Geschäftskunden ab 2025 empfohlen; XRechnung (XML) ist zusätzlich in der Bestellung abrufbar.'
         enabled_locales: 'Aktive Sprachen'
         iban: IBAN
         lucid_number: LUCID-Registrierungsnummer

@@ -8,6 +8,7 @@ use App\Content\Application\LegalTextProvider;
 use App\Content\Domain\LegalText;
 use App\Content\Domain\LegalTextType;
 use App\Order\Application\DigitalDelivery;
+use App\Order\Application\EInvoice;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Application\Message\SendOrderMail;
 use App\Order\Domain\CreditNote;
@@ -22,6 +23,7 @@ use App\Shared\Application\Pdf\PdfRendererInterface;
 use App\Shipping\Domain\Shipment;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Uid\Uuid;
@@ -40,6 +42,8 @@ final readonly class SendOrderMailHandler
         private UrlGeneratorInterface $urls,
         private ClockInterface $clock,
         private DigitalDelivery $digital,
+        private EInvoice $einvoice,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -75,7 +79,7 @@ final readonly class SendOrderMailHandler
                 $context['link_days'] = $this->settings->get()->downloadLinkDays;
                 $invoice = null === $message->documentId ? null : $this->em->find(Invoice::class, Uuid::fromString($message->documentId));
                 if ($invoice instanceof Invoice) {
-                    $attachments[] = [$this->invoices->readPdf($invoice), $invoice->getNumber().'.pdf'];
+                    $attachments[] = [$this->invoicePdf($invoice), $invoice->getNumber().'.pdf'];
                     $context['invoice'] = $invoice;
                 }
                 break;
@@ -116,6 +120,22 @@ final readonly class SendOrderMailHandler
 
         $order->log(OrderHistoryEntry::TYPE_MAIL, 'history.mail_sent', $this->clock->now(), 'system', ['type' => $mailType]);
         $this->em->flush();
+    }
+
+    /**
+     * ZUGFeRD PDF when enabled – falls back to the plain PDF so the mail is never lost.
+     */
+    private function invoicePdf(Invoice $invoice): string
+    {
+        if ($this->settings->get()->einvoiceZugferd) {
+            try {
+                return $this->einvoice->zugferdPdf($invoice);
+            } catch (\Throwable $e) {
+                $this->logger->error('ZUGFeRD generation failed, sending the plain PDF.', ['invoice' => $invoice->getNumber(), 'exception' => $e]);
+            }
+        }
+
+        return $this->invoices->readPdf($invoice);
     }
 
     private function legalPdf(string $title, string $content, string $locale): string

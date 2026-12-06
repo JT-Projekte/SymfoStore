@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Order\UI\Admin;
 
 use App\Admin\Domain\AdminUser;
+use App\Order\Application\EInvoice;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Application\OrderWorkflow;
 use App\Order\Domain\CreditNote;
@@ -302,6 +303,21 @@ final class OrderCrudController extends AbstractCrudController
         $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_INLINE, $document->getNumber().'.pdf'));
 
         return $response;
+    }
+
+    #[AdminRoute(path: '/document/{documentId}/xrechnung', name: 'xrechnung', options: ['methods' => ['GET']])]
+    public function xrechnung(Request $request, EInvoice $einvoice): Response
+    {
+        $id = (string) $request->attributes->get('documentId');
+        $invoice = Uuid::isValid($id) ? $this->em->find(Invoice::class, Uuid::fromString($id)) : null;
+        if (!$invoice instanceof Invoice) {
+            throw $this->createNotFoundException();
+        }
+
+        return new Response($einvoice->xrechnung($invoice), 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+            'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $invoice->getNumber().'-xrechnung.xml'),
+        ]);
     }
 
     /**

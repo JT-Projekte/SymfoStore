@@ -56,6 +56,7 @@ final class ShopSettingsType extends AbstractType
             ->add('bankName', TextType::class, ['label' => 'admin.settings.bank_name'] + $optional)
             ->add('deliveryDaysMin', IntegerType::class, ['label' => 'admin.settings.delivery_days_min'])
             ->add('deliveryDaysMax', IntegerType::class, ['label' => 'admin.settings.delivery_days_max', 'help' => 'admin.settings.delivery_days_help'])
+            ->add('einvoiceZugferd', CheckboxType::class, ['label' => 'admin.settings.einvoice_zugferd', 'help' => 'admin.settings.einvoice_zugferd_help'] + $optional)
             ->add('downloadLimit', IntegerType::class, ['label' => 'admin.settings.download_limit', 'help' => 'admin.settings.download_limit_help'])
             ->add('downloadLinkDays', IntegerType::class, ['label' => 'admin.settings.download_link_days'])
             ->add('productTitleTemplate', TextType::class, ['label' => 'admin.settings.product_title_template', 'help' => 'admin.settings.template_help'])

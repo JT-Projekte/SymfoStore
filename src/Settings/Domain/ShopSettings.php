@@ -166,6 +166,10 @@ class ShopSettings implements Timestampable
     #[Assert\Range(min: 1, max: 365)]
     public int $downloadLinkDays = 30;
 
+    /** Send invoices as ZUGFeRD/Factur-X PDF (PDF/A-3 with EN 16931 XML) instead of a plain PDF. */
+    #[ORM\Column(options: ['default' => false])]
+    public bool $einvoiceZugferd = false;
+
     /** Content of /robots.txt; empty = built-in default. */
     #[ORM\Column(type: 'text', nullable: true)]
     public ?string $robotsTxt = null;

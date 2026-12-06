@@ -57,8 +57,10 @@ final readonly class ShopDefaults
         }
 
         $this->installShipping();
-        $this->installPickup();
         $this->installPaymentMethods();
+        $this->em->flush();
+        // Needs the persisted shipping zones of a fresh installation.
+        $this->installPickup();
         $this->em->flush();
         $this->legalTexts->install();
         $this->em->flush();

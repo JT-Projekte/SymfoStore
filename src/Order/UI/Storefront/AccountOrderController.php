@@ -7,6 +7,7 @@ namespace App\Order\UI\Storefront;
 use App\Catalog\Domain\Review;
 use App\Customer\Domain\Customer;
 use App\Order\Application\DigitalDelivery;
+use App\Order\Application\EInvoice;
 use App\Order\Application\InvoiceIssuer;
 use App\Order\Domain\CreditNote;
 use App\Order\Domain\Invoice;
@@ -76,6 +77,24 @@ final class AccountOrderController extends AbstractController
         $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $document->getNumber().'.pdf'));
 
         return $response->setPrivate();
+    }
+
+    /**
+     * XRechnung (EN 16931 CII XML) of an own invoice, e.g. for accounting software.
+     */
+    #[Route(path: ['de' => '/konto/dokument/{id}/xrechnung', 'en' => '/en/account/document/{id}/xrechnung'], name: 'account_document_xrechnung', methods: ['GET'])]
+    public function xrechnung(string $id, EInvoice $einvoice): Response
+    {
+        $invoice = Uuid::isValid($id) ? $this->em->find(Invoice::class, Uuid::fromString($id)) : null;
+        if (!$invoice instanceof Invoice || $invoice->getOrder()->getCustomer() !== $this->customer()) {
+            throw $this->createNotFoundException();
+        }
+
+        return new Response($einvoice->xrechnung($invoice), 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+            'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $invoice->getNumber().'-xrechnung.xml'),
+            'Cache-Control' => 'private',
+        ]);
     }
 
     private function ownOrder(string $number): Order

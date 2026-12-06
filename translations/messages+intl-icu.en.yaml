@@ -416,6 +416,8 @@ admin:
         download_limit: 'Downloads per purchased item'
         download_limit_help: '0 = unlimited'
         download_link_days: 'Validity of download links in mails (days)'
+        einvoice_zugferd: 'Send invoices as e-invoice (ZUGFeRD)'
+        einvoice_zugferd_help: 'The invoice PDF then also contains the structured EN 16931 data (PDF/A-3). Recommended for business customers since 2025; XRechnung (XML) is also available on the order.'
         enabled_locales: 'Active languages'
         iban: IBAN
         lucid_number: 'LUCID registration number'

@@ -119,7 +119,7 @@
         <div class="card mb-3"><div class="card-body small">
             <h2 class="h6">{{ 'admin.order.documents'|trans }}</h2>
             <ul class="list-unstyled">
-                {% if d.invoice %}<li><a href="{{ path('admin_order_document', {documentId: d.invoice.id}) }}" target="_blank">{{ 'pdf.invoice'|trans }} {{ d.invoice.number }}</a></li>{% endif %}
+                {% if d.invoice %}<li><a href="{{ path('admin_order_document', {documentId: d.invoice.id}) }}" target="_blank">{{ 'pdf.invoice'|trans }} {{ d.invoice.number }}</a> · <a href="{{ path('admin_order_xrechnung', {documentId: d.invoice.id}) }}">XRechnung (XML)</a></li>{% endif %}
                 {% for note in d.credit_notes %}<li><a href="{{ path('admin_order_document', {documentId: note.id}) }}" target="_blank">{{ 'pdf.credit_note'|trans }} {{ note.number }}</a></li>{% endfor %}
             </ul>
             {% if not d.invoice and order.paid %}
