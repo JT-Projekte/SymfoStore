@@ -105,3 +105,19 @@ Disable the provider's own double opt-in for API sign-ups – it already happene
 
 Feeds are regenerated at most hourly (HTTP cache). Set `FEED_TOKEN` to require `?token=…`.
 Shipping costs are configured in the respective merchant portal.
+
+## DHL labels (optional)
+
+With a DHL business customer account the admin creates parcel labels directly from the order
+(„DHL-Label erstellen und versenden“): the shipment is recorded with its tracking number, the
+customer receives the shipping mail and the label PDF stays available on the order.
+
+| Variable | Purpose |
+|---|---|
+| `DHL_API_KEY` | API key of your app in the DHL developer portal |
+| `DHL_USERNAME`, `DHL_PASSWORD` | Business customer portal (GKP) user for the API |
+| `DHL_BILLING_NUMBER` | 14-digit billing number (EKP + procedure 01 + participation) |
+| `DHL_SANDBOX` | `1` = sandbox (default), `0` = live |
+
+Packstation addresses („Packstation 123“ with the post number in the address addition) are
+supported. Store pickup: enable the shipping method „Abholung im Laden“ under System → Shipping.

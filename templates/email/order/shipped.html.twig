@@ -1,7 +1,13 @@
 {% extends 'email/layout.html.twig' %}
 {% block content %}
     <p>{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}</p>
-    <p>{{ 'email.order.shipped.text'|trans({number: order.number}, 'messages', locale) }}</p>
+    {% if shipment and shipment.carrier.value == 'pickup' %}
+        <p>{{ 'email.order.shipped.pickup_text'|trans({number: order.number}, 'messages', locale) }}</p>
+        {% set shop = shop_settings() %}
+        <p><strong>{{ shop.companyName }}</strong><br>{{ shop.street }}<br>{{ shop.postalCode }} {{ shop.city }}</p>
+    {% else %}
+        <p>{{ 'email.order.shipped.text'|trans({number: order.number}, 'messages', locale) }}</p>
+    {% endif %}
     {% if shipment %}
         <ul style="padding-left:18px;font-size:14px;">
             {% for item in shipment.items %}<li>{{ item.quantity }} × {{ item.name }}</li>{% endfor %}

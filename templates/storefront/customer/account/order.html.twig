@@ -15,6 +15,9 @@
             </li>
         {% endfor %}
     </ul>
+    {% if order.paid and not order.cancelled and order.items|filter(i => not i.digital and i.shippedQuantity > 0)|length > 0 %}
+        <p class="mt-3 text-sm"><a href="{{ path('account_return_request', {number: order.number}) }}">{{ 'return.request_link'|trans }}</a></p>
+    {% endif %}
     <dl class="mt-3 space-y-1 text-sm">
         {% if order.discountTotal.positive %}<div class="flex justify-between"><dt>{{ 'cart.discount'|trans }}</dt><dd>−{{ order.discountTotal|money }}</dd></div>{% endif %}
         <div class="flex justify-between"><dt>{{ 'cart.shipping'|trans }}</dt><dd>{{ order.shippingTotal|money }}</dd></div>

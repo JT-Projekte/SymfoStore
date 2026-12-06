@@ -56,6 +56,7 @@ final readonly class SendOrderMailHandler
             'payment' => $this->payments->latestPayment($order),
         ];
         $attachments = [];
+        $mailType = $message->type;
 
         switch ($message->type) {
             case SendOrderMail::CONFIRMATION:
@@ -94,15 +95,18 @@ final readonly class SendOrderMailHandler
                     return;
                 }
                 $context['return'] = $return;
+                if (OrderReturn::TYPE_RETURN === $return->getType()) {
+                    $mailType = 'return_requested';
+                }
                 // The merchant is notified as well (receipt of the declaration must be handled promptly).
-                $this->mailer->send($this->settings->get()->contactEmail, 'email.order.withdrawal_merchant.subject', 'order/withdrawal_merchant', $context, $this->settings->get()->defaultLocale, ['number' => $order->getNumber()]);
+                $this->mailer->send($this->settings->get()->contactEmail, 'email.order.'.$mailType.'_merchant.subject', 'order/withdrawal_merchant', $context, $this->settings->get()->defaultLocale, ['number' => $order->getNumber()]);
                 break;
         }
 
         $this->mailer->send(
             $order->getEmail(),
-            'email.order.'.$message->type.'.subject',
-            'order/'.$message->type,
+            'email.order.'.$mailType.'.subject',
+            'order/'.$mailType,
             $context,
             $locale,
             ['number' => $order->getNumber()],
@@ -110,7 +114,7 @@ final readonly class SendOrderMailHandler
             $order->getBillingAddress()->fullName(),
         );
 
-        $order->log(OrderHistoryEntry::TYPE_MAIL, 'history.mail_sent', $this->clock->now(), 'system', ['type' => $message->type]);
+        $order->log(OrderHistoryEntry::TYPE_MAIL, 'history.mail_sent', $this->clock->now(), 'system', ['type' => $mailType]);
         $this->em->flush();
     }
 

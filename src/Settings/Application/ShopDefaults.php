@@ -57,6 +57,7 @@ final readonly class ShopDefaults
         }
 
         $this->installShipping();
+        $this->installPickup();
         $this->installPaymentMethods();
         $this->em->flush();
         $this->legalTexts->install();
@@ -95,6 +96,27 @@ final readonly class ShopDefaults
         $express->addTranslation(new ShippingMethodTranslation('en', 'Express', 'Next business day for orders placed by 1 pm'));
         $express->addRate(new ShippingRate($germany, 1290, 31500, RateBasis::Weight));
         $this->em->persist($express);
+    }
+
+    /**
+     * "Abholung im Laden" – inactive until the merchant enables it (also added to existing shops).
+     */
+    private function installPickup(): void
+    {
+        if (null !== $this->em->getRepository(ShippingMethod::class)->findOneBy(['code' => 'pickup'])) {
+            return;
+        }
+        $germany = $this->em->getRepository(ShippingZone::class)->findOneBy(['name' => 'Deutschland']);
+        $pickup = new ShippingMethod('pickup');
+        $pickup->setCarrier(Carrier::Pickup);
+        $pickup->setPosition(9);
+        $pickup->setActive(false);
+        $pickup->addTranslation(new ShippingMethodTranslation('de', 'Abholung im Laden', 'Kostenlos – wir benachrichtigen Sie, sobald Ihre Bestellung abholbereit ist.'));
+        $pickup->addTranslation(new ShippingMethodTranslation('en', 'Collect in store', 'Free – we notify you as soon as your order is ready for collection.'));
+        if ($germany instanceof ShippingZone) {
+            $pickup->addRate(new ShippingRate($germany, 0, null, RateBasis::Weight));
+        }
+        $this->em->persist($pickup);
     }
 
     private function installPaymentMethods(): void

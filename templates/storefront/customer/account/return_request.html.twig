@@ -1,0 +1,36 @@
+{% extends 'storefront/customer/account/_layout.html.twig' %}
+{% block title %}{{ 'return.request_title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ 'return.request_heading'|trans({number: order.number}) }}{% endblock %}
+{% block content %}
+    <p class="text-sm text-muted">{{ 'return.request_intro'|trans }} <a href="{{ path('withdrawal_start') }}">{{ 'withdrawal.footer_link'|trans }}</a></p>
+    {% if error %}<p class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{{ error|trans }}</p>{% endif %}
+    {% if items is empty %}
+        <p class="mt-6 rounded-lg bg-surface p-6">{{ 'return.nothing_returnable'|trans }}</p>
+    {% else %}
+        <form method="post" class="mt-6 space-y-5">
+            <fieldset>
+                <legend class="font-semibold">{{ 'withdrawal.items'|trans }}</legend>
+                <ul class="mt-2 space-y-2">
+                    {% for item in items %}
+                        <li class="flex items-center justify-between gap-4">
+                            <label for="qty-{{ item.id }}" class="text-sm">{{ item.name }} <span class="text-muted">({{ 'return.shipped'|trans({count: item.shippedQuantity}) }})</span></label>
+                            <input id="qty-{{ item.id }}" type="number" name="quantities[{{ item.id }}]" min="0" max="{{ item.shippedQuantity }}" value="0" class="form-input w-24">
+                        </li>
+                    {% endfor %}
+                </ul>
+            </fieldset>
+            <div>
+                <label for="reason" class="form-label">{{ 'return.reason'|trans }}</label>
+                <select id="reason" name="reason" class="form-input" required>
+                    {% for reason in reasons %}<option value="{{ reason }}">{{ ('return.reason_' ~ reason)|trans }}</option>{% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="comment" class="form-label">{{ 'return.comment'|trans }}</label>
+                <textarea id="comment" name="comment" rows="3" class="form-input" maxlength="2000"></textarea>
+            </div>
+            <input type="hidden" name="_token" value="{{ csrf_token('return_request') }}">
+            <button type="submit" class="btn-primary">{{ 'return.submit'|trans }}</button>
+        </form>
+    {% endif %}
+{% endblock %}

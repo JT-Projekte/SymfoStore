@@ -263,6 +263,7 @@ admin:
     flash:
         cancelled: 'Die Bestellung wurde storniert.'
         completed: 'Die Bestellung wurde abgeschlossen.'
+        dhl_label_created: 'Das DHL-Label wurde erstellt und die Sendung erfasst.'
         invoice_issued: 'Die Rechnung wurde erstellt.'
         keys_imported: '{count} Schlüssel importiert, {skipped} übersprungen.'
         legal_text_published: 'Die neue Version wurde veröffentlicht.'
@@ -353,10 +354,14 @@ admin:
         complete: 'Als zugestellt abschließen'
         confirm_payment: 'Zahlungseingang bestätigen'
         confirm_payment_confirm: 'Zahlungseingang wirklich bestätigen?'
+        dhl_label: 'DHL-Label erstellen und versenden'
+        dhl_label_help: 'Erstellt ein DHL-Paketlabel für alle offenen Artikel, erfasst die Sendung und informiert den Kunden.'
+        dhl_not_configured: 'DHL ist nicht eingerichtet (DHL_API_KEY, DHL_USERNAME, DHL_PASSWORD, DHL_BILLING_NUMBER).'
         digital_consent: 'Zustimmung digitale Inhalte: {date}'
         documents: Dokumente
         internal: intern
         issue_invoice: 'Rechnung erstellen'
+        label_pdf: 'Label (PDF)'
         legal: 'Akzeptierte Rechtstexte'
         mark_returned: 'Retoure erfassen'
         payment: Zahlung
@@ -645,7 +650,15 @@ email:
             amount: 'Erstattungsbetrag: {amount} (Gutschrift {credit_note}, im Anhang).'
             subject: 'Erstattung zu Ihrer Bestellung {number}'
             text: 'wir haben Ihnen zu Ihrer Bestellung {number} einen Betrag erstattet.'
+        return_requested:
+            next_steps: 'Wir prüfen Ihr Anliegen und senden Ihnen die nächsten Schritte (z. B. ein Rücksendeetikett) in Kürze zu. Ihre gesetzlichen Gewährleistungsrechte bleiben unberührt.'
+            subject: 'Ihre Retoure zur Bestellung {number}'
+            text: 'wir haben Ihre Retouren-Anmeldung zur Bestellung {number} erhalten. Betroffen sind:'
+        return_requested_merchant:
+            subject: 'Retoure angemeldet – Bestellung {number}'
+            text: 'Zur Bestellung {number} ({email}) wurde am {date} eine Retoure angemeldet (Kanal: {channel}).'
         shipped:
+            pickup_text: 'Ihre Bestellung {number} liegt zur Abholung für Sie bereit:'
             subject: 'Ihre Bestellung {number} ist unterwegs'
             text: 'gute Nachrichten: Ihre Bestellung {number} wurde versendet.'
             track: 'Sendung verfolgen'
@@ -706,6 +719,7 @@ history:
     placed: 'Bestellung aufgegeben ({total})'
     processing: 'In Bearbeitung'
     refunded: '{amount} erstattet ({reason}, Referenz {reference})'
+    return_requested: 'Retoure angemeldet ({reason})'
     returned: 'Retoure erhalten'
     shipped: 'Versendet {tracking}'
     withdrawal_declared: 'Widerruf erklärt ({items} Positionen)'
@@ -959,12 +973,28 @@ product:
         physical: Physisch
         service: Dienstleistung
 return:
+    comment: Beschreibung
+    error:
+        reason: 'Bitte wählen Sie einen Grund.'
+    nothing_returnable: 'Für diese Bestellung gibt es (noch) keine versendeten Artikel.'
+    reason: Grund
+    reason_damaged: 'Beim Transport beschädigt'
+    reason_defect: 'Artikel ist defekt'
+    reason_other: Sonstiges
+    reason_wrong_item: 'Falscher Artikel geliefert'
+    request_heading: 'Retoure für Bestellung {number}'
+    request_intro: 'Melden Sie hier defekte, beschädigte oder falsch gelieferte Artikel. Sie möchten den Vertrag widerrufen? Nutzen Sie dafür:'
+    request_link: 'Artikel reklamieren oder zurücksenden'
+    request_title: 'Retoure anmelden'
+    requested: 'Ihre Retoure wurde angemeldet. Wir melden uns per E-Mail mit den nächsten Schritten.'
+    shipped: '{count} geliefert'
     state:
         accepted: Angenommen
         closed: Abgeschlossen
         received: 'Ware erhalten'
         rejected: Abgelehnt
         requested: Eingegangen
+    submit: 'Retoure anmelden'
 review:
     already_written: 'Für diesen Artikel haben Sie bereits eine Bewertung abgegeben.'
     author_help: 'Wird öffentlich neben Ihrer Bewertung angezeigt.'
@@ -999,6 +1029,8 @@ seo:
 shipping:
     digital_delivery: 'Digitale Lieferung (Download)'
     free: kostenlos
+    pickup_address: Abholadresse
+    pickup_at: 'Abholung bei: {address}'
     state:
         delivered: Zugestellt
         partially_shipped: 'Teilweise versendet'

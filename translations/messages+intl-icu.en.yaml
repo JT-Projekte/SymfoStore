@@ -263,6 +263,7 @@ admin:
     flash:
         cancelled: 'The order was cancelled.'
         completed: 'The order was completed.'
+        dhl_label_created: 'The DHL label has been created and the shipment recorded.'
         invoice_issued: 'The invoice was issued.'
         keys_imported: '{count} keys imported, {skipped} skipped.'
         legal_text_published: 'The new version was published.'
@@ -353,10 +354,14 @@ admin:
         complete: 'Complete as delivered'
         confirm_payment: 'Confirm payment received'
         confirm_payment_confirm: 'Really confirm the payment?'
+        dhl_label: 'Create DHL label and ship'
+        dhl_label_help: 'Creates a DHL parcel label for all open items, records the shipment and informs the customer.'
+        dhl_not_configured: 'DHL is not set up (DHL_API_KEY, DHL_USERNAME, DHL_PASSWORD, DHL_BILLING_NUMBER).'
         digital_consent: 'Digital content consent: {date}'
         documents: Documents
         internal: internal
         issue_invoice: 'Issue invoice'
+        label_pdf: 'Label (PDF)'
         legal: 'Accepted legal texts'
         mark_returned: 'Record return'
         payment: Payment
@@ -645,7 +650,15 @@ email:
             amount: 'Refunded amount: {amount} (credit note {credit_note}, attached).'
             subject: 'Refund for your order {number}'
             text: 'we have refunded an amount for your order {number}.'
+        return_requested:
+            next_steps: 'We will review your request and send you the next steps (e.g. a return label) shortly. Your statutory warranty rights remain unaffected.'
+            subject: 'Your return for order {number}'
+            text: 'we have received your return request for order {number}. It covers:'
+        return_requested_merchant:
+            subject: 'Return registered – order {number}'
+            text: 'A return was registered for order {number} ({email}) on {date} (channel: {channel}).'
         shipped:
+            pickup_text: 'Your order {number} is ready for collection at:'
             subject: 'Your order {number} is on its way'
             text: 'good news: your order {number} has been shipped.'
             track: 'Track parcel'
@@ -706,6 +719,7 @@ history:
     placed: 'Order placed ({total})'
     processing: Processing
     refunded: '{amount} refunded ({reason}, reference {reference})'
+    return_requested: 'Return registered ({reason})'
     returned: 'Return received'
     shipped: 'Shipped {tracking}'
     withdrawal_declared: 'Withdrawal declared ({items} lines)'
@@ -959,12 +973,28 @@ product:
         physical: Physical
         service: Service
 return:
+    comment: Description
+    error:
+        reason: 'Please choose a reason.'
+    nothing_returnable: 'This order has no shipped items (yet).'
+    reason: Reason
+    reason_damaged: 'Damaged in transit'
+    reason_defect: 'Item is defective'
+    reason_other: Other
+    reason_wrong_item: 'Wrong item delivered'
+    request_heading: 'Return for order {number}'
+    request_intro: 'Report defective, damaged or wrongly delivered items here. Do you want to withdraw from the contract? Use:'
+    request_link: 'Report a problem or return items'
+    request_title: 'Register a return'
+    requested: 'Your return has been registered. We will e-mail you the next steps.'
+    shipped: '{count} delivered'
     state:
         accepted: Accepted
         closed: Closed
         received: 'Goods received'
         rejected: Rejected
         requested: Received
+    submit: 'Register return'
 review:
     already_written: 'You have already reviewed this item.'
     author_help: 'Shown publicly next to your review.'
@@ -999,6 +1029,8 @@ seo:
 shipping:
     digital_delivery: 'Digital delivery (download)'
     free: free
+    pickup_address: 'Collection address'
+    pickup_at: 'Collect at: {address}'
     state:
         delivered: Delivered
         partially_shipped: 'Partially shipped'

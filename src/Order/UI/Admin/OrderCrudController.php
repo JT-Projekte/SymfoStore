@@ -15,7 +15,10 @@ use App\Order\Domain\PaymentState;
 use App\Order\Domain\ShippingState;
 use App\Payment\Application\PaymentProcessor;
 use App\Shared\Domain\Money;
+use App\Shipping\Application\ShipmentRecorder;
 use App\Shipping\Domain\Carrier;
+use App\Shipping\Domain\Shipment;
+use App\Shipping\Infrastructure\Dhl\DhlParcelClient;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
@@ -32,6 +35,8 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\ChoiceFilter;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\DateTimeFilter;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
+use League\Flysystem\FilesystemOperator;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -54,6 +59,7 @@ final class OrderCrudController extends AbstractCrudController
         private readonly PaymentProcessor $payments,
         private readonly InvoiceIssuer $invoices,
         private readonly AdminUrlGenerator $urls,
+        private readonly ShipmentRecorder $shipmentRecorder,
     ) {
     }
 
@@ -144,6 +150,58 @@ final class OrderCrudController extends AbstractCrudController
             $tracking = trim(mb_substr($request->request->getString('tracking'), 0, 100));
             $this->workflow->ship($order, $quantities, $carrier, '' === $tracking ? null : $tracking, $this->author());
         }, 'admin.flash.shipped');
+    }
+
+    /**
+     * Creates a DHL label for all open items, records the shipment (tracking mail) and keeps
+     * the label PDF in the private storage.
+     *
+     * @param AdminContext<Order> $context
+     */
+    #[AdminRoute(path: '/{entityId}/dhl-label', name: 'dhl_label', options: ['methods' => ['POST']])]
+    #[IsGranted('ROLE_WAREHOUSE')]
+    public function dhlLabel(AdminContext $context, Request $request, DhlParcelClient $dhl, #[Target('private.storage')] FilesystemOperator $storage): RedirectResponse
+    {
+        return $this->act($context, $request, function (Order $order) use ($dhl, $storage): void {
+            if (!$dhl->isConfigured()) {
+                throw new \DomainException('admin.order.dhl_not_configured');
+            }
+            $quantities = [];
+            $weight = 0;
+            foreach ($order->getItems() as $item) {
+                if (!$item->isDigital() && $item->getOpenQuantity() > 0) {
+                    $quantities[$item->getId()->toRfc4122()] = $item->getOpenQuantity();
+                    $weight += ($item->getWeightGrams() ?? 0) * $item->getOpenQuantity();
+                }
+            }
+            if ([] === $quantities) {
+                throw new \DomainException('order.error.nothing_to_ship');
+            }
+            $result = $dhl->createShipment($order->getNumber(), $order->getShippingAddress(), $order->getEmail(), 0 === $weight ? 1000 : $weight + 200);
+            $storage->write('labels/'.$result['trackingNumber'].'.pdf', $result['label']);
+            $this->workflow->ship($order, $quantities, Carrier::Dhl, $result['trackingNumber'], $this->author());
+        }, 'admin.flash.dhl_label_created');
+    }
+
+    /**
+     * @param AdminContext<Order> $context
+     */
+    #[AdminRoute(path: '/{entityId}/label/{tracking}', name: 'dhl_label_download', options: ['requirements' => ['tracking' => '[0-9A-Za-z]{8,40}']])]
+    #[IsGranted('ROLE_WAREHOUSE')]
+    public function dhlLabelDownload(AdminContext $context, string $tracking, #[Target('private.storage')] FilesystemOperator $storage): Response
+    {
+        $order = $context->getEntity()->getInstance();
+        \assert($order instanceof Order);
+        $path = 'labels/'.$tracking.'.pdf';
+        $own = array_filter($this->shipmentRecorder->shipmentsOf($order), static fn (Shipment $s): bool => $s->getTrackingNumber() === $tracking);
+        if ([] === $own || !$storage->fileExists($path)) {
+            throw $this->createNotFoundException();
+        }
+
+        return new Response($storage->read($path), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_INLINE, 'DHL-'.$tracking.'.pdf'),
+        ]);
     }
 
     /**
