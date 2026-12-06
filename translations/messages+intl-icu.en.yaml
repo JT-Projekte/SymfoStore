@@ -95,6 +95,8 @@ admin:
         not_founds: '404 log'
         order: Order
         orders: Orders
+        page: Post/page
+        pages: 'Blog & pages'
         payment_method: 'Payment method'
         payment_methods: 'Payment methods'
         product: Product
@@ -117,6 +119,8 @@ admin:
         shipping_zones: 'Shipping zones'
         tax_class: 'Tax class'
         tax_classes: 'Tax classes'
+        text_override: 'Own text'
+        text_overrides: 'Texts & e-mails'
     field:
         action: Action
         active: Active
@@ -155,6 +159,7 @@ admin:
         ean: EAN
         email: Email
         entity_type: 'Object type'
+        excerpt: Excerpt
         featured: 'Feature on home page'
         filename: 'File name'
         files: Files
@@ -208,7 +213,7 @@ admin:
         price_gross: 'Price (gross)'
         product: Product
         properties: Properties
-        published_at: Published
+        published_at: 'Published at'
         quantity: Quantity
         rate_basis: 'Tier by'
         rate_percent: 'Rate (%)'
@@ -232,11 +237,13 @@ admin:
         subscribed_at: 'Subscribed at'
         tax_class: 'Tax class'
         tax_rates: 'Tax rates'
+        text: Text
         title: Title
         to_path: To
         total: Total
         tracking_number: 'Tracking number'
         tracking_url_template: 'Tracking URL'
+        translation_key: Key
         translations: Translations
         two_factor: 2FA
         type: Type
@@ -296,6 +303,7 @@ admin:
         minor_units: 'Amount in cents, e.g. 5000 = €50.00.'
         newsletter: 'Double opt-in sign-ups. Confirmed subscribers are synchronised to Brevo or Mailchimp when NEWSLETTER_PROVIDER is set. The consent record (text, time, shortened IP of the confirmation) serves as proof.'
         not_found_log: 'Requested pages that were not found – without IP addresses. Frequent entries should be redirected.'
+        pages: 'Blog posts appear under /blog, content pages under /info/… – one entry per language.'
         payment_methods: 'Payment methods without credentials (see .env.local) are hidden at checkout.'
         promotion_categories: 'Empty = whole cart. Subcategories are included.'
         promotion_group: 'Empty = all customers.'
@@ -304,8 +312,11 @@ admin:
         redirects: 'Renamed products and categories are redirected automatically. Maintain additional redirects here, e.g. URLs from a previous shop system.'
         review_reply: 'Shown below the review.'
         slug: 'Generated from the name when left empty.'
+        text_override: 'Placeholders in curly braces like {number} or {shop} keep working. With invalid placeholder syntax the default text is used.'
+        text_overrides: 'Replace any text of the shop and its e-mails with your own wording. Examples: email.order.confirmation.subject (order confirmation subject), email.order.confirmation.text, cart.add (cart button). All keys are listed in translations/messages+intl-icu.en.yaml.'
         to_path: 'New path (e.g. /en/clothing) or full URL.'
         tracking_url: 'With a {tracking} placeholder. Empty = carrier default.'
+        translation_key: 'e.g. email.order.confirmation.subject'
         up_to: 'Empty = no upper limit. The smallest matching tier applies.'
         variant_option: 'Values of this property can distinguish variants (e.g. size, colour).'
         variants: 'Every product has at least one variant. Simple products have exactly one variant without options.'
@@ -331,6 +342,7 @@ admin:
         newsletter: Newsletter
         not_found_log: '404 log'
         orders: Orders
+        pages: 'Blog & pages'
         payment_methods: 'Payment methods'
         product_files: 'Download files'
         products: Products
@@ -347,6 +359,7 @@ admin:
         storefront: 'View shop'
         system: System
         tax_classes: 'Tax classes'
+        text_overrides: 'Texts & e-mails'
     order:
         add_note: 'Internal note'
         cancel: 'Cancel order'
@@ -373,6 +386,9 @@ admin:
         ship: 'Record shipment'
         ship_button: Ship
         timeline: Timeline
+    page:
+        type_page: 'Content page'
+        type_post: 'Blog post'
     price:
         all_customers: 'All customers'
     promotion:
@@ -479,6 +495,10 @@ admin:
         verify: Verify
     validation:
         price_required: 'Please enter a price.'
+blog:
+    empty: 'No posts yet.'
+    meta_description: 'News, tips and stories from {shop}.'
+    title: Blog
 cart:
     add: 'Add to cart'
     added: 'The item was added to your cart.'
@@ -549,6 +569,8 @@ consent:
     statistics: Statistics
     text: 'We use technically necessary cookies so that the shop works (e.g. cart, login). We only use further services with your consent, which you can revoke at any time via "Cookie settings" in the footer.'
     title: 'Cookie settings'
+content:
+    slug_taken: 'This URL is already used in this language.'
 coupon:
     active: 'Coupon {code} is active.'
     already_used: 'You have already used this coupon.'

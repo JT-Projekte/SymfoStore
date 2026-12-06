@@ -15,6 +15,8 @@ use App\Catalog\UI\Admin\ProductFileCrudController;
 use App\Catalog\UI\Admin\PropertyCrudController;
 use App\Catalog\UI\Admin\ReviewCrudController;
 use App\Content\UI\Admin\LegalTextCrudController;
+use App\Content\UI\Admin\PageCrudController;
+use App\Content\UI\Admin\TranslationOverrideCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
 use App\Marketing\UI\Admin\NewsletterSubscriberCrudController;
@@ -122,6 +124,8 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(CustomerCrudController::class, 'admin.menu.customers', 'fa fa-users')->setPermission('ROLE_SUPPORT');
         yield MenuItem::linkTo(CustomerGroupCrudController::class, 'admin.menu.customer_groups', 'fa fa-user-group')->setPermission('ROLE_SHOP_MANAGER');
 
+        yield MenuItem::linkTo(PageCrudController::class, 'admin.menu.pages', 'fa fa-newspaper')->setPermission('ROLE_SHOP_MANAGER');
+
         yield MenuItem::section('admin.menu.seo')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(RedirectCrudController::class, 'admin.menu.redirects', 'fa fa-share')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(NotFoundLogCrudController::class, 'admin.menu.not_found_log', 'fa fa-link-slash')->setPermission('ROLE_SHOP_MANAGER');
@@ -131,6 +135,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(ShippingZoneCrudController::class, 'admin.menu.shipping_zones', 'fa fa-globe')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(PaymentMethodCrudController::class, 'admin.menu.payment_methods', 'fa fa-credit-card')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(LegalTextCrudController::class, 'admin.menu.legal_texts', 'fa fa-scale-balanced')->setPermission('ROLE_ADMIN');
+        yield MenuItem::linkTo(TranslationOverrideCrudController::class, 'admin.menu.text_overrides', 'fa fa-language')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(TaxClassCrudController::class, 'admin.menu.tax_classes', 'fa fa-percent')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkToRoute('admin.menu.settings', 'fa fa-gear', 'admin_settings')->setPermission('ROLE_ADMIN');
         yield MenuItem::linkTo(AdminUserCrudController::class, 'admin.menu.admin_users', 'fa fa-user-shield')->setPermission('ROLE_ADMIN');

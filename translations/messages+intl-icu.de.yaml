@@ -95,6 +95,8 @@ admin:
         not_founds: 404-Protokoll
         order: Bestellung
         orders: Bestellungen
+        page: Beitrag/Seite
+        pages: 'Blog & Seiten'
         payment_method: Zahlungsart
         payment_methods: Zahlungsarten
         product: Produkt
@@ -117,6 +119,8 @@ admin:
         shipping_zones: Versandzonen
         tax_class: Steuerklasse
         tax_classes: Steuerklassen
+        text_override: 'Eigener Text'
+        text_overrides: 'Texte & E-Mails'
     field:
         action: Aktion
         active: Aktiv
@@ -155,6 +159,7 @@ admin:
         ean: EAN
         email: E-Mail
         entity_type: Objekttyp
+        excerpt: Kurztext
         featured: 'Auf Startseite empfehlen'
         filename: Dateiname
         files: Dateien
@@ -208,7 +213,7 @@ admin:
         price_gross: 'Preis (brutto)'
         product: Produkt
         properties: Eigenschaften
-        published_at: Veröffentlicht
+        published_at: 'Veröffentlicht am'
         quantity: Menge
         rate_basis: 'Staffel nach'
         rate_percent: 'Steuersatz (%)'
@@ -232,11 +237,13 @@ admin:
         subscribed_at: 'Angemeldet am'
         tax_class: Steuerklasse
         tax_rates: Steuersätze
+        text: Text
         title: Titel
         to_path: Nach
         total: Summe
         tracking_number: Sendungsnummer
         tracking_url_template: Tracking-URL
+        translation_key: Schlüssel
         translations: Übersetzungen
         two_factor: 2FA
         type: Typ
@@ -296,6 +303,7 @@ admin:
         minor_units: 'Betrag in Cent, z. B. 5000 = 50,00 €.'
         newsletter: 'Anmeldungen mit Double-Opt-in. Bestätigte Abonnenten werden an Brevo oder Mailchimp übertragen, wenn NEWSLETTER_PROVIDER gesetzt ist. Die Einwilligung (Text, Zeitpunkt, gekürzte IP der Bestätigung) dient als Nachweis.'
         not_found_log: 'Aufgerufene Seiten, die nicht gefunden wurden – ohne IP-Adressen. Häufige Einträge sollten Sie weiterleiten.'
+        pages: 'Blogbeiträge erscheinen unter /blog, Inhaltsseiten unter /info/… – je Sprache ein eigener Eintrag.'
         payment_methods: 'Zahlungsarten ohne Zugangsdaten (siehe .env.local) werden an der Kasse ausgeblendet.'
         promotion_categories: 'Leer = ganzer Warenkorb. Unterkategorien sind eingeschlossen.'
         promotion_group: 'Leer = alle Kunden.'
@@ -304,8 +312,11 @@ admin:
         redirects: 'Umbenannte Produkte und Kategorien werden automatisch weitergeleitet. Hier pflegen Sie zusätzliche Weiterleitungen, z. B. URLs aus einem früheren Shopsystem.'
         review_reply: 'Wird unter der Bewertung angezeigt.'
         slug: 'Wird automatisch aus dem Namen erzeugt, wenn leer.'
+        text_override: 'Platzhalter in geschweiften Klammern wie {number} oder {shop} bleiben erhalten. Ungültige Platzhalter-Syntax: Dann wird der Standardtext verwendet.'
+        text_overrides: 'Ersetzen Sie beliebige Texte des Shops und der E-Mails durch eigene Formulierungen. Beispiele: email.order.confirmation.subject (Betreff der Bestellbestätigung), email.order.confirmation.text, cart.add (Warenkorb-Button). Alle Schlüssel stehen in translations/messages+intl-icu.de.yaml.'
         to_path: 'Neuer Pfad (z. B. /kleidung) oder vollständige URL.'
         tracking_url: 'Mit Platzhalter {tracking}. Leer = Standard des Versanddienstleisters.'
+        translation_key: 'z. B. email.order.confirmation.subject'
         up_to: 'Leer = ohne Obergrenze. Die kleinste passende Staffel gilt.'
         variant_option: 'Werte dieser Eigenschaft können Varianten unterscheiden (z. B. Größe, Farbe).'
         variants: 'Jedes Produkt hat mindestens eine Variante. Einfache Produkte haben genau eine Variante ohne Optionen.'
@@ -331,6 +342,7 @@ admin:
         newsletter: Newsletter
         not_found_log: 404-Protokoll
         orders: Bestellungen
+        pages: 'Blog & Seiten'
         payment_methods: Zahlungsarten
         product_files: Download-Dateien
         products: Produkte
@@ -347,6 +359,7 @@ admin:
         storefront: 'Zum Shop'
         system: System
         tax_classes: Steuerklassen
+        text_overrides: 'Texte & E-Mails'
     order:
         add_note: 'Interne Notiz'
         cancel: Stornieren
@@ -373,6 +386,9 @@ admin:
         ship: 'Versand erfassen'
         ship_button: Versenden
         timeline: Verlauf
+    page:
+        type_page: Inhaltsseite
+        type_post: Blogbeitrag
     price:
         all_customers: 'Alle Kunden'
     promotion:
@@ -479,6 +495,10 @@ admin:
         verify: Bestätigen
     validation:
         price_required: 'Bitte einen Preis angeben.'
+blog:
+    empty: 'Noch keine Beiträge.'
+    meta_description: 'Neuigkeiten, Tipps und Hintergründe von {shop}.'
+    title: Blog
 cart:
     add: 'In den Warenkorb'
     added: 'Der Artikel wurde in den Warenkorb gelegt.'
@@ -549,6 +569,8 @@ consent:
     statistics: Statistik
     text: 'Wir verwenden technisch notwendige Cookies, damit der Shop funktioniert (z. B. Warenkorb, Anmeldung). Weitere Dienste nutzen wir nur mit Ihrer Einwilligung, die Sie jederzeit über „Cookie-Einstellungen“ im Fußbereich widerrufen können.'
     title: Cookie-Einstellungen
+content:
+    slug_taken: 'Diese URL wird in dieser Sprache bereits verwendet.'
 coupon:
     active: 'Gutschein {code} ist aktiv.'
     already_used: 'Sie haben diesen Gutschein bereits eingelöst.'

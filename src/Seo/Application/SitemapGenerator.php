@@ -8,6 +8,7 @@ use App\Catalog\Domain\Category;
 use App\Catalog\Domain\Media;
 use App\Catalog\Domain\Product;
 use App\Catalog\UI\Storefront\CatalogUrlGenerator;
+use App\Content\Domain\Page;
 use App\Settings\Application\ShopSettingsProvider;
 use Doctrine\ORM\EntityManagerInterface;
 use League\Flysystem\FilesystemOperator;
@@ -82,6 +83,17 @@ final readonly class SitemapGenerator
             }
         }
 
+        $entries[] = ['urls' => $this->routeUrls('blog_index', $locales), 'lastmod' => null, 'priority' => '0.5', 'image' => null];
+        // Blog posts and pages exist per language (no hreflang alternates).
+        foreach ($this->em->createQuery('SELECT p FROM '.Page::class.' p WHERE p.active = true AND p.publishedAt <= :now')->setParameter('now', $this->clock->now())->toIterable() as $page) {
+            \assert($page instanceof Page);
+            if (!\in_array($page->getLocale(), $locales, true)) {
+                continue;
+            }
+            $route = Page::POST === $page->getType() ? 'blog_post' : 'content_page';
+            $entries[] = ['urls' => [$page->getLocale() => $this->urls->generate($route, ['slug' => $page->getSlug(), '_locale' => $page->getLocale()], UrlGeneratorInterface::ABSOLUTE_URL)], 'lastmod' => $page->getUpdatedAt(), 'priority' => '0.5', 'image' => null];
+        }
+
         foreach (self::LEGAL_ROUTES as $route) {
             $entries[] = ['urls' => $this->routeUrls($route, $locales), 'lastmod' => null, 'priority' => '0.2', 'image' => null];
         }
@@ -130,8 +142,11 @@ final readonly class SitemapGenerator
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
             .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'."\n";
         foreach ($entries as $entry) {
+            if (!isset($entry['urls'][$locale])) {
+                continue;
+            }
             $xml .= '<url><loc>'.$this->e($entry['urls'][$locale]).'</loc>';
-            if (null !== $entry['lastmod']) {
+            if ($entry['lastmod'] instanceof \DateTimeImmutable) {
                 $xml .= '<lastmod>'.$entry['lastmod']->format('Y-m-d').'</lastmod>';
             }
             $xml .= '<priority>'.$entry['priority'].'</priority>';
