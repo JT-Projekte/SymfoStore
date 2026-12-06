@@ -5,6 +5,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added – Phase 3 (Go-live readiness)
+- Withdrawal button „Vertrag widerrufen“ (§ 356a BGB) for guests and customers, receipt confirmation
+  mail, merchant notification, returns back office; per-product withdrawal exclusion.
+- Cookie consent banner (necessary only before consent, revocable via the footer).
+- SEO: meta templates + snippet preview, JSON-LD, Open Graph, XML sitemaps with hreflang and images,
+  editable robots.txt, automatic 301 on slug changes, redirect manager, 404 log.
+- Security: nonce-based CSP and security headers, HTML sanitizer for rich text, audit log of admin
+  changes, IP anonymisation in logs, `SECURITY.md`.
+- Self-hosting: web installer `/install`, `symfostore:install`, `symfostore:update`, maintenance mode,
+  `symfostore:backup` (local or S3), release ZIP and GHCR images on tags.
+- Go-live gate: Panther browser test, k6 load test, go-live checklist.
+
+### Fixed – Phase 3
+- Customer addresses were rendered unescaped on order pages (stored XSS).
+- Product buy box live controller failed in browsers (add to cart without effect).
+- Shop defaults (taxes, shipping, payment methods, legal texts) are installed without demo data.
+- Docker image: merchant code in `custom/` was not autoloaded.
+
 ### Added – Phase 2 (Selling)
 - Cart for guests and customers (merge on login), Turbo mini-cart, quantity changes, stock checks, coupons.
 - One-page checkout with Packstation support, server-side revalidation and „Zahlungspflichtig bestellen“.

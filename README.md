@@ -53,7 +53,8 @@ Append `LOCAL=1` to run any target with the Symfony CLI instead of Docker.
 
 ## Documentation
 
-- [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [Extending](docs/extending.md)
+- [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [Updating](docs/updating.md) · [Backups](docs/backup.md)
+- [Security](docs/security.md) · [Go-live checklist](docs/go-live-checklist.md) · [Extending](docs/extending.md)
 - [Architecture decisions](docs/decisions/) · [Progress](docs/progress.md) · [Changelog](CHANGELOG.md)
 
 ## License

@@ -82,11 +82,50 @@ GDPR export), PHPStan level 8, PHP-CS-Fixer and Rector clean, schema in sync wit
 ## Phase 3 – Go-live readiness
 
 ### Plan
-- [ ] Legal: electronic withdrawal (account + guests via order number/email, EU 2023/2673), per-product withdrawal exclusion, cookie consent (essential only before consent), legal text admin
-- [ ] SEO: meta title/description templates + snippet preview, JSON-LD (Product, Offer, BreadcrumbList, Organization, WebSite/SearchAction), Open Graph/Twitter, XML sitemaps (async), editable robots.txt, redirect manager + 404 log, automatic 301 on slug change
-- [ ] Accessibility: WCAG 2.1 AA review of the default theme, keyboard-operable checkout
-- [ ] Security: nelmio/security-bundle (CSP with nonces, headers), HTML sanitizing, audit log of admin changes, IP anonymisation in logs, Dependabot policy
-- [ ] Self-hosting: web installer `/install`, CLI installer, updater with maintenance mode, backup command (DB dump + media, optional S3 upload), release ZIP + Docker image workflow
-- [ ] Load test script (k6, 50 concurrent checkouts)
-- [ ] Go-live gate: end-to-end test (Panther) + manual checklist
-- [ ] Tests, docs, phase summary
+- [x] Legal: electronic withdrawal (account + guests via order number/email, EU 2023/2673), per-product withdrawal exclusion, cookie consent (essential only before consent), legal text admin
+- [x] SEO: meta title/description templates + snippet preview, JSON-LD (Product, Offer, BreadcrumbList, Organization, WebSite/SearchAction), Open Graph/Twitter, XML sitemaps (async), editable robots.txt, redirect manager + 404 log, automatic 301 on slug change
+- [x] Accessibility: WCAG 2.1 AA review of the default theme, keyboard-operable checkout
+- [x] Security: CSP with nonces + headers (own listener instead of nelmio/security-bundle, ADR 0012), HTML sanitizing, audit log of admin changes, IP anonymisation in logs, Dependabot policy
+- [x] Self-hosting: web installer `/install`, CLI installer, updater with maintenance mode, backup command (DB dump + media, optional S3 upload), release ZIP + Docker image workflow
+- [x] Load test script (k6, 50 concurrent checkouts)
+- [x] Go-live gate: end-to-end test (Panther) + manual checklist
+- [x] Tests, docs, phase summary
+
+### Summary
+**Built:**
+- **Legal:** withdrawal button „Vertrag widerrufen“ (§ 356a BGB) for guests and customers with
+  confirmation of receipt by mail, merchant notification and a returns back office; per-product
+  withdrawal exclusion; cookie consent banner (necessary only before consent, revocable in the footer).
+- **SEO:** meta title/description templates with snippet preview, JSON-LD (Product/Offer/AggregateOffer,
+  BreadcrumbList, Organization, WebSite + SearchAction), Open Graph/Twitter, XML sitemaps per language
+  with hreflang and images (daily + command), editable robots.txt, automatic 301 on slug changes,
+  redirect manager and a privacy-friendly 404 log with „create redirect“.
+- **Security:** strict nonce-based CSP for the storefront and security headers, HTML sanitizing of admin
+  rich text, audit log of all back-office changes, IP anonymisation in logs. Fixed a stored XSS
+  (customer addresses rendered unescaped on order pages).
+- **Self-hosting:** web installer `/install` (incl. database step for classic hosting), `symfostore:install`,
+  `symfostore:update` with maintenance mode, `symfostore:maintenance`, `symfostore:backup` (pure-PHP dump +
+  media + private files, local or S3, restore verified), release workflow (ZIP + GHCR images).
+- **Go-live gate:** Panther browser test against a running shop (also in CI against the Docker stack),
+  k6 load test (100 browsing + 50 checkout users, manual workflow), go-live checklist incl. legal and
+  accessibility (BFSG) items.
+- **Accessibility:** reviewed the default theme for WCAG 2.1 AA (skip link, landmarks, labels, live
+  regions, focus, contrast); automated checks for lang/h1/alt/skip link/labels in the browser test.
+
+**Quality:** 91 tests / 793 assertions + 2 browser tests, PHPStan level 8, PHP-CS-Fixer and Rector clean,
+schema in sync with migrations.
+
+**Fixed along the way:** the product buy box live controller failed in the browser (invalid
+`data-loading` syntax) so add-to-cart did nothing – only visible in a real browser; shop defaults (taxes,
+shipping, payment, legal texts) were only installed together with demo data; the Docker image used an
+authoritative class map that would not load merchant code from `custom/`.
+
+**Deferred:**
+- Accessibility audit with assistive technology (NVDA/VoiceOver) – automated checks only.
+- One-click updates from the admin → phase 4 (CLI updater + maintenance mode exist).
+
+**Known issues:**
+- The k6 script could not be run locally (k6 not installed); it runs in the manual „Load test“ workflow.
+- On the development machine every PHP request through the Symfony CLI server takes ~6 s (also a plain
+  `<?php echo 1;`), while `php -S` answers in < 0.5 s – an environment issue of Symfony CLI/php-cgi on
+  Windows, not of the shop.
