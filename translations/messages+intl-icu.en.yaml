@@ -22,6 +22,7 @@ account:
     profile: 'Personal details'
     title: 'My account'
     welcome: 'Hello {name}, good to see you.'
+    wishlist: Wishlist
 action:
     back: Back
     cancel: Cancel
@@ -51,10 +52,15 @@ admin:
     action:
         archive: Archive
         create_redirect: 'Create redirect'
+        export_csv: 'Export CSV'
+        import_keys: 'Import keys'
         new_version: 'New version'
         publish: Publish
         reset_2fa: 'Reset 2FA'
         upload: Upload
+    api:
+        scope_read: Read
+        scope_write: 'Read and write'
     audit:
         create: Created
         delete: Deleted
@@ -68,6 +74,8 @@ admin:
     entity:
         admin_user: 'Admin user'
         admin_users: 'Admin users'
+        api_token: 'API access'
+        api_tokens: 'API access'
         audit_entry: 'Log entry'
         audit_log: 'Audit log'
         categories: Categories
@@ -80,37 +88,53 @@ admin:
         customers: Customers
         legal_text: 'Legal text'
         legal_texts: 'Legal texts'
+        license_key: 'License key'
+        license_keys: 'License keys'
         manufacturer: Manufacturer
         manufacturers: Manufacturers
         media: 'Media item'
         media_plural: Media
+        newsletter_subscriber: Subscriber
+        newsletter_subscribers: 'Newsletter subscribers'
         not_found: '404 entry'
         not_founds: '404 log'
         order: Order
         orders: Orders
+        page: Post/page
+        pages: 'Blog & pages'
         payment_method: 'Payment method'
         payment_methods: 'Payment methods'
         product: Product
         product_file: 'Download file'
         product_files: 'Download files'
         products: Products
+        promotion: Promotion
+        promotions: Promotions
         properties: Properties
         property: Property
         redirect: Redirect
         redirects: Redirects
         return: Withdrawal/return
         returns: 'Withdrawals & returns'
+        review: Review
+        reviews: Reviews
         shipping_method: 'Shipping method'
         shipping_methods: 'Shipping methods'
         shipping_zone: 'Shipping zone'
         shipping_zones: 'Shipping zones'
         tax_class: 'Tax class'
         tax_classes: 'Tax classes'
+        text_override: 'Own text'
+        text_overrides: 'Texts & e-mails'
+        webhook: Webhook
+        webhooks: Webhooks
     field:
         action: Action
         active: Active
         actor: User
+        additional_prices: 'Tier and customer group prices'
         alt: 'Alt text'
+        assigned_at: 'Assigned at'
         base_unit: 'Base price unit'
         carrier: Carrier
         categories: Categories
@@ -119,22 +143,31 @@ admin:
         code: Code
         color: 'Colour (hex)'
         compare_at_price: 'Compare-at price (gross)'
+        confirmation_ip: 'Confirmation IP (shortened)'
+        confirmed_at: 'Confirmed at'
+        consent_text: 'Consent text'
         content: Content
         content_milli: 'Content in 1/1000 unit'
         countries: Countries
         country: Country
-        created_at: Created
+        created_at: 'Created at'
         created_by: 'Created by'
+        cross_selling: 'Goes well with (cross-selling)'
         customer: Customer
         customer_group: 'Customer group'
+        customer_label: 'Label for customers'
         default: Default
         deletion_requested_at: 'Deletion requested at'
+        delivery_days_max: 'Delivery time to (working days)'
+        delivery_days_min: 'Delivery time from (working days)'
         delivery_time: 'Delivery time / note'
         description: Description
         display_net_prices: 'Show net prices (B2B)'
         ean: EAN
         email: Email
         entity_type: 'Object type'
+        events: Events
+        excerpt: Excerpt
         featured: 'Feature on home page'
         filename: 'File name'
         files: Files
@@ -150,10 +183,15 @@ admin:
         id: ID
         image: Image
         items: Items
+        last_delivery_at: 'Last delivery'
+        last_error: 'Last error'
         last_hit_at: 'Last hit'
         last_login: 'Last login'
         last_name: 'Last name'
         last_seen_at: 'Last seen'
+        last_status: 'Last status'
+        last_used_at: 'Last used'
+        license_codes: Keys
         locale: Language
         logo: Logo
         main_category: 'Main category'
@@ -163,12 +201,14 @@ admin:
         meta_title: 'Meta title'
         mime_type: 'File type'
         min_order_value: 'Minimum order value (cents)'
+        min_quantity: 'From quantity'
         name: Name
         newsletter: Newsletter
         newsletter_opt_in_at: 'Newsletter consent at'
         newsletter_opt_in_ip: 'Newsletter consent IP'
         occurred_at: Time
         option_values: 'Variant options'
+        order: Order
         order_number: Number
         order_state: Status
         packstation: 'Parcel lockers allowed'
@@ -185,38 +225,48 @@ admin:
         price_gross: 'Price (gross)'
         product: Product
         properties: Properties
-        published_at: Published
+        published_at: 'Published at'
         quantity: Quantity
         rate_basis: 'Tier by'
         rate_percent: 'Rate (%)'
         referer: Referrer
         requested_at: 'Received at'
+        review_reply: 'Public reply'
         roles: Roles
+        scope: Permission
         seo_snippet: 'Search result preview'
         shipped: Shipped
         shipping_rates: 'Price tiers'
         shipping_state: Shipping
         short_description: 'Short description'
         show_in_navigation: 'Show in navigation'
+        signing_secret: 'Signing secret'
         size: 'Size (bytes)'
         sku: SKU
         slug: 'URL slug'
+        source: Source
         state: State
         status_code: 'Status code'
         stock: Stock
+        subscribed_at: 'Subscribed at'
         tax_class: 'Tax class'
         tax_rates: 'Tax rates'
+        text: Text
         title: Title
         to_path: To
+        token: Token
         total: Total
         tracking_number: 'Tracking number'
         tracking_url_template: 'Tracking URL'
+        translation_key: Key
         translations: Translations
         two_factor: 2FA
         type: Type
+        unsubscribed_at: 'Unsubscribed at'
         up_to: 'up to (g or cents)'
         updated_at: Updated
         upload_images: 'Upload images'
+        url: URL
         usage_limit: 'Max. redemptions'
         used_count: Redeemed
         valid_from: 'Valid from'
@@ -234,9 +284,12 @@ admin:
         withdrawal_excluded: 'Excluded from withdrawal'
         zone: Zone
     flash:
+        api_token_created: 'New API access – copy the token now, it is shown only once: {token}'
         cancelled: 'The order was cancelled.'
         completed: 'The order was completed.'
+        dhl_label_created: 'The DHL label has been created and the shipment recorded.'
         invoice_issued: 'The invoice was issued.'
+        keys_imported: '{count} keys imported, {skipped} skipped.'
         legal_text_published: 'The new version was published.'
         media_uploaded: 'Files uploaded.'
         note_added: 'The note was saved.'
@@ -248,27 +301,45 @@ admin:
         shipped: 'The shipment was recorded.'
         totp_reset: 'Two-factor authentication has been reset.'
     help:
+        additional_prices: 'A customer group with own prices uses only those. Within them, the tier with the highest reached quantity applies.'
         alt: 'Describes the image for screen readers and search engines.'
+        api_tokens: 'Access for the REST API under /api (e.g. ERP or fulfilment). "Read" allows fetching products, stock and orders; "Read and write" additionally reporting stock and shipments. Documentation: /api/docs.jsonopenapi'
         base_price: 'For goods sold by weight/volume (PAngV), e.g. 500 g → unit kg, content 500.'
         code: 'Technical name, e.g. color or size.'
         compare_at_price: 'Optional. Only shown when higher than the price (with the lowest price of the last 30 days).'
         coupon_code: 'Uppercase letters, digits, - and _.'
         coupon_value: 'Percent in basis points (1000 = 10 %) or fixed amount in cents.'
+        cross_selling: 'Empty = other items of the main category.'
+        delivery_days: 'Empty = default from the settings.'
         from_path: 'Old path without domain, e.g. /old-page.html'
         html_allowed: 'Basic HTML is allowed.'
         legal_text_versions: 'Legal texts are never overwritten: every change creates a new version. Orders store which version was accepted.'
+        license_codes: 'One key per line. Existing keys are skipped.'
+        license_keys: 'Keys are assigned automatically on payment (one per purchased unit, oldest first). Missing keys are noted on the order.'
         main_category: 'Determines the URL and breadcrumbs.'
         media_remove: 'Order by position (0 = cover image). Removing only detaches the image.'
         minor_units: 'Amount in cents, e.g. 5000 = €50.00.'
+        newsletter: 'Double opt-in sign-ups. Confirmed subscribers are synchronised to Brevo or Mailchimp when NEWSLETTER_PROVIDER is set. The consent record (text, time, shortened IP of the confirmation) serves as proof.'
         not_found_log: 'Requested pages that were not found – without IP addresses. Frequent entries should be redirected.'
+        pages: 'Blog posts appear under /blog, content pages under /info/… – one entry per language.'
         payment_methods: 'Payment methods without credentials (see .env.local) are hidden at checkout.'
+        promotion_categories: 'Empty = whole cart. Subcategories are included.'
+        promotion_group: 'Empty = all customers.'
+        promotion_label: 'Shown in the cart, e.g. "10 % on tableware".'
+        promotions: 'Automatic discounts without a coupon code, e.g. "10 % on all candles". Several active promotions add up; a coupon is applied afterwards.'
         redirects: 'Renamed products and categories are redirected automatically. Maintain additional redirects here, e.g. URLs from a previous shop system.'
+        review_reply: 'Shown below the review.'
         slug: 'Generated from the name when left empty.'
+        text_override: 'Placeholders in curly braces like {number} or {shop} keep working. With invalid placeholder syntax the default text is used.'
+        text_overrides: 'Replace any text of the shop and its e-mails with your own wording. Examples: email.order.confirmation.subject (order confirmation subject), email.order.confirmation.text, cart.add (cart button). All keys are listed in translations/messages+intl-icu.en.yaml.'
         to_path: 'New path (e.g. /en/clothing) or full URL.'
         tracking_url: 'With a {tracking} placeholder. Empty = carrier default.'
+        translation_key: 'e.g. email.order.confirmation.subject'
         up_to: 'Empty = no upper limit. The smallest matching tier applies.'
         variant_option: 'Values of this property can distinguish variants (e.g. size, colour).'
         variants: 'Every product has at least one variant. Simple products have exactly one variant without options.'
+        webhook_secret: 'Verify the header X-SymfoStore-Signature: sha256=HMAC-SHA256(raw body, secret) when receiving.'
+        webhooks: 'For the selected events the shop POSTs the order as JSON to the URL. Failed deliveries are retried three times.'
         withdrawal_excluded: 'Only for statutory exceptions (§ 312g (2) BGB), e.g. goods made to customer specifications or sealed hygiene products once unsealed.'
     login:
         email: Email
@@ -277,6 +348,7 @@ admin:
         submit: 'Sign in'
     menu:
         admin_users: 'Admin users'
+        api_tokens: 'API access'
         audit_log: 'Audit log'
         catalog: Catalog
         categories: Categories
@@ -285,16 +357,21 @@ admin:
         customers: Customers
         dashboard: Dashboard
         legal_texts: 'Legal texts'
+        license_keys: 'License keys'
         manufacturers: Manufacturers
         media: Media
+        newsletter: Newsletter
         not_found_log: '404 log'
         orders: Orders
+        pages: 'Blog & pages'
         payment_methods: 'Payment methods'
         product_files: 'Download files'
         products: Products
+        promotions: Promotions
         properties: Properties
         redirects: Redirects
         returns: 'Withdrawals & returns'
+        reviews: Reviews
         sales: Sales
         seo: SEO
         settings: Settings
@@ -303,6 +380,8 @@ admin:
         storefront: 'View shop'
         system: System
         tax_classes: 'Tax classes'
+        text_overrides: 'Texts & e-mails'
+        webhooks: Webhooks
     order:
         add_note: 'Internal note'
         cancel: 'Cancel order'
@@ -310,10 +389,14 @@ admin:
         complete: 'Complete as delivered'
         confirm_payment: 'Confirm payment received'
         confirm_payment_confirm: 'Really confirm the payment?'
+        dhl_label: 'Create DHL label and ship'
+        dhl_label_help: 'Creates a DHL parcel label for all open items, records the shipment and informs the customer.'
+        dhl_not_configured: 'DHL is not set up (DHL_API_KEY, DHL_USERNAME, DHL_PASSWORD, DHL_BILLING_NUMBER).'
         digital_consent: 'Digital content consent: {date}'
         documents: Documents
         internal: internal
         issue_invoice: 'Issue invoice'
+        label_pdf: 'Label (PDF)'
         legal: 'Accepted legal texts'
         mark_returned: 'Record return'
         payment: Payment
@@ -325,6 +408,14 @@ admin:
         ship: 'Record shipment'
         ship_button: Ship
         timeline: Timeline
+    page:
+        type_page: 'Content page'
+        type_post: 'Blog post'
+    price:
+        all_customers: 'All customers'
+    promotion:
+        fixed: 'Fixed amount'
+        percentage: Percentage
     property_type:
         color: Colour
         text: Text
@@ -356,7 +447,15 @@ admin:
         country: Country
         currency: Currency
         default_locale: 'Default language'
+        delivery_days_help: 'Shown on the product page unless the item has its own value.'
+        delivery_days_max: 'Default delivery time to (working days)'
+        delivery_days_min: 'Default delivery time from (working days)'
         display_gross_prices: 'Show gross prices (B2C)'
+        download_limit: 'Downloads per purchased item'
+        download_limit_help: '0 = unlimited'
+        download_link_days: 'Validity of download links in mails (days)'
+        einvoice_zugferd: 'Send invoices as e-invoice (ZUGFeRD)'
+        einvoice_zugferd_help: 'The invoice PDF then also contains the structured EN 16931 data (PDF/A-3). Recommended for business customers since 2025; XRechnung (XML) is also available on the order.'
         enabled_locales: 'Active languages'
         iban: IBAN
         lucid_number: 'LUCID registration number'
@@ -418,6 +517,10 @@ admin:
         verify: Verify
     validation:
         price_required: 'Please enter a price.'
+blog:
+    empty: 'No posts yet.'
+    meta_description: 'News, tips and stories from {shop}.'
+    title: Blog
 cart:
     add: 'Add to cart'
     added: 'The item was added to your cart.'
@@ -488,6 +591,8 @@ consent:
     statistics: Statistics
     text: 'We use technically necessary cookies so that the shop works (e.g. cart, login). We only use further services with your consent, which you can revoke at any time via "Cookie settings" in the footer.'
     title: 'Cookie settings'
+content:
+    slug_taken: 'This URL is already used in this language.'
 coupon:
     active: 'Coupon {code} is active.'
     already_used: 'You have already used this coupon.'
@@ -551,12 +656,27 @@ customer:
     verify:
         invalid: 'The confirmation link is invalid.'
         success: 'Thank you! Your email address is confirmed. You can sign in now.'
+delivery:
+    days: '{min, plural, =0 {Delivery: ready to ship} other {Delivery: #–{max} working days}}'
+    instant: 'Available immediately after payment'
+    out_of_stock: 'Currently not available'
+download:
+    expired_text: 'This download link has expired or is invalid. Your order confirmation or customer account gives you a new link. Questions: {email}'
+    expired_title: 'Download not available'
+    license_keys: 'License keys'
+    limit_reached: 'The download limit for this item has been reached. Please contact {email}.'
 ean:
     invalid: 'Please enter a valid EAN (8, 12, 13 or 14 digits).'
 email:
     footer:
         managing_director: 'Managing director: {name}'
         vat_id: 'VAT ID: {id}'
+    newsletter:
+        confirm:
+            button: 'Confirm subscription'
+            ignore: 'If you did not subscribe, ignore this e-mail – you will not receive any newsletter and your address is deleted after 7 days.'
+            subject: 'Please confirm your newsletter subscription'
+            text: 'thank you for your interest in our newsletter. Please confirm your subscription:'
     order:
         cancelled:
             subject: 'Your order {number} was cancelled'
@@ -565,6 +685,8 @@ email:
             subject: 'Your order {number} at {shop}'
             text: 'thank you for your order {number} of {date}. We confirm its receipt.'
         digital_consent: 'On {date} you expressly agreed that we begin supplying the digital content before the withdrawal period expires and acknowledged that you thereby lose your right of withdrawal.'
+        digital_hint: 'The download links are valid for {days} days. Afterwards your order confirmation gives you new links.'
+        digital_title: 'Your downloads and licenses'
         greeting: 'Hello {name},'
         legal_attached: 'Attached you find the withdrawal policy, the model withdrawal form and our terms and conditions.'
         payment_received:
@@ -574,7 +696,15 @@ email:
             amount: 'Refunded amount: {amount} (credit note {credit_note}, attached).'
             subject: 'Refund for your order {number}'
             text: 'we have refunded an amount for your order {number}.'
+        return_requested:
+            next_steps: 'We will review your request and send you the next steps (e.g. a return label) shortly. Your statutory warranty rights remain unaffected.'
+            subject: 'Your return for order {number}'
+            text: 'we have received your return request for order {number}. It covers:'
+        return_requested_merchant:
+            subject: 'Return registered – order {number}'
+            text: 'A return was registered for order {number} ({email}) on {date} (channel: {channel}).'
         shipped:
+            pickup_text: 'Your order {number} is ready for collection at:'
             subject: 'Your order {number} is on its way'
             text: 'good news: your order {number} has been shipped.'
             track: 'Track parcel'
@@ -593,6 +723,17 @@ email:
         ignore: 'If this was not you, you can ignore this email. Your password stays unchanged.'
         subject: 'Reset your password – {shop}'
         text: 'You asked to reset your password. Click the button below to set a new password.'
+    stock:
+        available:
+            button: 'View item'
+            once: 'This is a one-time notification. We have deleted your e-mail address.'
+            subject: '{product} is back in stock'
+            text: 'Good news: "{product}" is available again.'
+        confirm:
+            button: 'Confirm e-mail address'
+            ignore: 'If you did not request this, ignore this e-mail – your address is deleted after 7 days.'
+            subject: 'Please confirm: back-in-stock notification'
+            text: 'You would like to be notified as soon as "{product}" is available again. Please confirm your e-mail address:'
     verify:
         button: 'Confirm email address'
         greeting: 'Hello,'
@@ -613,6 +754,7 @@ history:
     credit_note_issued: 'Credit note {number} for {amount} issued'
     digital_delivery: 'Digital items provided'
     invoice_issued: 'Invoice {number} issued'
+    license_keys_missing: 'License keys missing: {count} × {sku} – please deliver them'
     mail_sent: 'Email sent: {type}'
     note: 'Note: {note}'
     paid: 'Order paid'
@@ -623,6 +765,7 @@ history:
     placed: 'Order placed ({total})'
     processing: Processing
     refunded: '{amount} refunded ({reason}, reference {reference})'
+    return_requested: 'Return registered ({reason})'
     returned: 'Return received'
     shipped: 'Shipped {tracking}'
     withdrawal_declared: 'Withdrawal declared ({items} lines)'
@@ -725,6 +868,24 @@ nav:
     login: 'Sign in'
     logout: 'Sign out'
     service: 'Service navigation'
+newsletter:
+    check_mail: 'Almost done: please confirm your subscription via the link in the e-mail sent to {email}.'
+    check_mail_short: 'Please confirm your subscription via the link in the e-mail.'
+    confirmed: 'Thank you! Your newsletter subscription is confirmed.'
+    consent: 'Yes, I would like to receive the newsletter with offers and news by e-mail. I can withdraw my consent at any time, e.g. via the unsubscribe link in every newsletter.'
+    invalid_email: 'Please enter a valid e-mail address.'
+    invalid_link: 'This confirmation link is invalid or has expired. Please subscribe again.'
+    privacy: Privacy
+    status:
+        confirmed: 'You receive our newsletter.'
+        none: 'You are not subscribed to the newsletter.'
+        pending: 'Your subscription is waiting for the e-mail confirmation.'
+        unsubscribed: 'You have unsubscribed from the newsletter.'
+    subscribe: Subscribe
+    title: Newsletter
+    unsubscribe: 'Unsubscribe from the newsletter'
+    unsubscribe_confirm: 'Unsubscribe now'
+    unsubscribed: 'You have been unsubscribed from the newsletter.'
 order:
     account_holder: 'Account holder'
     amount: Amount
@@ -831,6 +992,7 @@ price:
     base_price_content: 'Content: {content} {unit} ({price} / 1 {unit})'
     compare_at_label: Was
     current: 'Current price'
+    excl_vat: 'excl. VAT'
     from: from
     incl_vat: 'incl. VAT'
     lowest_30_days: 'Lowest price in the last 30 days: {price}'
@@ -839,6 +1001,10 @@ price:
     sale_badge: Sale
     shipping_info_link: 'Shipping costs and payment methods'
     small_business_note: 'No VAT is charged according to § 19 UStG (small business).'
+    tier_from: 'from {count} pcs.'
+    tier_price: 'Unit price'
+    tier_quantity: Quantity
+    tiers: 'Tier prices'
     vat_note_footer: 'All prices include VAT, plus shipping.'
 product:
     combination_unavailable: 'This combination is not available.'
@@ -846,18 +1012,58 @@ product:
     gallery: 'Product images'
     image_n: 'Show image {n}'
     properties: Details
+    related: 'Goes well with'
     sku: SKU
     type:
         digital: Digital
         physical: Physical
         service: Service
 return:
+    comment: Description
+    error:
+        reason: 'Please choose a reason.'
+    nothing_returnable: 'This order has no shipped items (yet).'
+    reason: Reason
+    reason_damaged: 'Damaged in transit'
+    reason_defect: 'Item is defective'
+    reason_other: Other
+    reason_wrong_item: 'Wrong item delivered'
+    request_heading: 'Return for order {number}'
+    request_intro: 'Report defective, damaged or wrongly delivered items here. Do you want to withdraw from the contract? Use:'
+    request_link: 'Report a problem or return items'
+    request_title: 'Register a return'
+    requested: 'Your return has been registered. We will e-mail you the next steps.'
+    shipped: '{count} delivered'
     state:
         accepted: Accepted
         closed: Closed
         received: 'Goods received'
         rejected: Rejected
         requested: Received
+    submit: 'Register return'
+review:
+    already_written: 'You have already reviewed this item.'
+    author_help: 'Shown publicly next to your review.'
+    author_name: 'Display name'
+    body: 'Your experience'
+    moderation_note: 'Reviews are checked before they are published.'
+    none: 'No reviews yet.'
+    out_of_5: 'out of 5 stars ({count, plural, one {# review} other {# reviews}})'
+    rating: 'Your rating'
+    reply: 'Reply from {shop}'
+    stars: '{count, plural, one {# star} other {# stars}}'
+    state:
+        approved: Published
+        pending: 'To check'
+        rejected: Rejected
+    submit: 'Submit review'
+    thanks: 'Thank you for your review! It will appear after it has been checked.'
+    title: 'Headline (optional)'
+    title_section: 'Customer reviews'
+    verification_note: 'How we verify reviews: only customers who bought and paid for the item with us can review it – verified against the order. Positive and negative reviews are published alike unless they break the law.'
+    verified: 'Verified purchase'
+    write: 'Write a review'
+    write_for: 'Review {name}'
 search:
     label: Search
     no_results: 'No products found for “{term}”.'
@@ -869,6 +1075,8 @@ seo:
 shipping:
     digital_delivery: 'Digital delivery (download)'
     free: free
+    pickup_address: 'Collection address'
+    pickup_at: 'Collect at: {address}'
     state:
         delivered: Delivered
         partially_shipped: 'Partially shipped'
@@ -879,8 +1087,22 @@ slug:
 stock:
     available: 'In stock'
     instant_download: 'Available as instant download'
+    notify_check_mail: 'Almost done: please confirm the link in the e-mail sent to {email}.'
+    notify_confirmed: 'Thank you! We will notify you as soon as the item is available again.'
+    notify_invalid_email: 'Please enter a valid e-mail address.'
+    notify_invalid_link: 'This confirmation link is invalid or has expired.'
+    notify_privacy: 'We send you one e-mail as soon as the item is back in stock – after you confirm your address. Then it is deleted (<a href="{privacy}">privacy</a>).'
+    notify_submit: 'Notify me'
+    notify_title: 'Notify me when available'
     only_n_left: '{count, plural, one {Only # left} other {Only # left}}'
     unavailable: 'Currently unavailable'
+wishlist:
+    added: 'The item has been added to your wishlist.'
+    empty: 'Your wishlist is empty.'
+    login_required: 'Please log in to use your wishlist.'
+    remove: 'Remove {name}'
+    removed: 'The item has been removed from your wishlist.'
+    toggle: 'Add to wishlist'
 withdrawal:
     account_hint: 'Have a customer account? You can also declare the withdrawal directly in your orders:'
     confirm_button: 'Confirm withdrawal'

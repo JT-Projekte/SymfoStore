@@ -229,7 +229,7 @@ final class CheckoutTest extends WebTestCase
 
         $crawler = $client->request('GET', '/konto/bestellungen/'.$order->getNumber());
         self::assertResponseIsSuccessful();
-        $link = $crawler->filter('a[href*="/konto/download/"]')->first()->attr('href');
+        $link = $crawler->filter('a[href*="/download/"]')->first()->attr('href');
         $client->request('GET', (string) $link);
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Content-Type', 'application/pdf');

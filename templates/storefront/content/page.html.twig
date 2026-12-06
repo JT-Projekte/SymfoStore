@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+{% import 'storefront/_macros.html.twig' as m %}
+{% set is_post = page.type == 'post' %}
+{% set canonical_url = is_post ? url('blog_post', {slug: page.slug}) : url('content_page', {slug: page.slug}) %}
+{% block title %}{{ page.metaTitle ?: page.title ~ ' | ' ~ shop_settings().shopName }}{% endblock %}
+{% block meta_description %}{{ page.metaDescription ?: (page.excerpt ?: page.content|sanitize_html('app.rich_text')|striptags|u.truncate(155, '…')) }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
+{% block og_type %}{{ is_post ? 'article' : 'website' }}{% endblock %}
+{% block og_image %}{% if page.image %}<meta property="og:image" content="{{ page.image.path|imagine_filter('og') }}">{% endif %}{% endblock %}
+{% block structured_data %}
+    {% if is_post %}
+        {{ {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            'headline': page.title,
+            'datePublished': page.publishedAt|date('c'),
+            'dateModified': page.updatedAt|date('c'),
+            'mainEntityOfPage': canonical_url,
+            'author': {'@type': 'Organization', 'name': shop_settings().companyName},
+            'publisher': {'@type': 'Organization', 'name': shop_settings().shopName},
+        }|jsonld }}
+    {% endif %}
+{% endblock %}
+{% block body %}
+<article class="container-shop max-w-3xl py-10">
+    {% if is_post %}<p class="text-sm"><a href="{{ path('blog_index') }}">{{ 'blog.title'|trans }}</a></p>{% endif %}
+    <h1 class="mt-2 text-3xl font-bold">{{ page.title }}</h1>
+    {% if is_post %}<p class="mt-2 text-sm text-muted"><time datetime="{{ page.publishedAt|date('Y-m-d') }}">{{ page.publishedAt|format_date('long') }}</time></p>{% endif %}
+    {% if page.image %}<div class="mt-6 overflow-hidden rounded-xl">{{ m.image(page.image.path, '', 'detail', 800, '(min-width: 768px) 768px, 100vw', true) }}</div>{% endif %}
+    <div class="prose-shop mt-6">{{ page.content|sanitize_html('app.rich_text') }}</div>
+</article>
+{% endblock %}

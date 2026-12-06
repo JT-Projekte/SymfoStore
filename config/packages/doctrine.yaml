@@ -60,6 +60,16 @@ doctrine:
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Content/Domain'
                 prefix: 'App\Content\Domain'
+            Integration:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Integration/Domain'
+                prefix: 'App\Integration\Domain'
+            Marketing:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Marketing/Domain'
+                prefix: 'App\Marketing\Domain'
             Seo:
                 type: attribute
                 is_bundle: false

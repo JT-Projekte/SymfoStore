@@ -1,0 +1,29 @@
+{% extends 'storefront/customer/account/_layout.html.twig' %}
+{% block title %}{{ 'review.write'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ 'review.write_for'|trans({name: item.name}) }}{% endblock %}
+{% block content %}
+    {% if errors %}
+        <div class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">
+            <ul class="list-disc pl-5">{% for error in errors %}<li>{{ error|trans }}</li>{% endfor %}</ul>
+        </div>
+    {% endif %}
+    <form method="post" class="space-y-4">
+        <fieldset>
+            <legend class="form-label">{{ 'review.rating'|trans }}</legend>
+            <div class="flex flex-wrap gap-3">
+                {% for stars in 5..1 %}
+                    <label class="inline-flex items-center gap-1 text-sm">
+                        <input type="radio" name="rating" value="{{ stars }}" required {{ values.rating == stars ? 'checked' }}>
+                        <span aria-hidden="true">{% for i in 1..stars %}★{% endfor %}</span><span class="sr-only">{{ 'review.stars'|trans({count: stars}) }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <div><label for="title" class="form-label">{{ 'review.title'|trans }}</label><input id="title" name="title" class="form-input" maxlength="120" value="{{ values.title }}"></div>
+        <div><label for="body" class="form-label">{{ 'review.body'|trans }}</label><textarea id="body" name="body" rows="5" class="form-input" required minlength="10" maxlength="5000">{{ values.body }}</textarea></div>
+        <div><label for="author_name" class="form-label">{{ 'review.author_name'|trans }}</label><input id="author_name" name="author_name" class="form-input" required maxlength="80" value="{{ values.authorName }}" aria-describedby="author-help"><p id="author-help" class="form-help">{{ 'review.author_help'|trans }}</p></div>
+        <input type="hidden" name="_token" value="{{ csrf_token('review') }}">
+        <p class="text-sm text-muted">{{ 'review.moderation_note'|trans }}</p>
+        <button type="submit" class="btn-primary">{{ 'review.submit'|trans }}</button>
+    </form>
+{% endblock %}

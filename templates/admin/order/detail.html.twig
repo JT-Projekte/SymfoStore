@@ -57,6 +57,13 @@
                     <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary w-100">{{ 'admin.order.ship_button'|trans }}</button></div>
                 </div>
             </form>
+            {% if d.dhl_configured and order.requiresShipping %}
+                <form method="post" action="{{ path('admin_order_dhl_label', {entityId: order.id}) }}" class="mt-3">
+                    <input type="hidden" name="_token" value="{{ token }}">
+                    <button class="btn btn-outline-primary"><i class="fa fa-print"></i> {{ 'admin.order.dhl_label'|trans }}</button>
+                    <span class="form-text">{{ 'admin.order.dhl_label_help'|trans }}</span>
+                </form>
+            {% endif %}
         </div></div>
         {% endif %}
 
@@ -112,7 +119,7 @@
         <div class="card mb-3"><div class="card-body small">
             <h2 class="h6">{{ 'admin.order.documents'|trans }}</h2>
             <ul class="list-unstyled">
-                {% if d.invoice %}<li><a href="{{ path('admin_order_document', {documentId: d.invoice.id}) }}" target="_blank">{{ 'pdf.invoice'|trans }} {{ d.invoice.number }}</a></li>{% endif %}
+                {% if d.invoice %}<li><a href="{{ path('admin_order_document', {documentId: d.invoice.id}) }}" target="_blank">{{ 'pdf.invoice'|trans }} {{ d.invoice.number }}</a> · <a href="{{ path('admin_order_xrechnung', {documentId: d.invoice.id}) }}">XRechnung (XML)</a></li>{% endif %}
                 {% for note in d.credit_notes %}<li><a href="{{ path('admin_order_document', {documentId: note.id}) }}" target="_blank">{{ 'pdf.credit_note'|trans }} {{ note.number }}</a></li>{% endfor %}
             </ul>
             {% if not d.invoice and order.paid %}
@@ -120,7 +127,7 @@
             {% endif %}
             {% if d.shipments is not empty %}
                 <h3 class="h6 mt-3">{{ 'order.shipments'|trans }}</h3>
-                <ul class="list-unstyled">{% for s in d.shipments %}<li>{{ s.shippedAt|date('d.m.Y') }} {{ s.carrier.label }} {% if s.trackingUrl %}<a href="{{ s.trackingUrl }}" target="_blank" rel="noopener">{{ s.trackingNumber }}</a>{% else %}{{ s.trackingNumber }}{% endif %}</li>{% endfor %}</ul>
+                <ul class="list-unstyled">{% for s in d.shipments %}<li>{{ s.shippedAt|date('d.m.Y') }} {{ s.carrier.label }} {% if s.trackingUrl %}<a href="{{ s.trackingUrl }}" target="_blank" rel="noopener">{{ s.trackingNumber }}</a>{% else %}{{ s.trackingNumber }}{% endif %}{% if s.carrier.value == 'dhl' and s.trackingNumber and d.dhl_configured %} · <a href="{{ path('admin_order_dhl_label_download', {entityId: order.id, tracking: s.trackingNumber}) }}">{{ 'admin.order.label_pdf'|trans }}</a>{% endif %}</li>{% endfor %}</ul>
             {% endif %}
         </div></div>
 

@@ -9,10 +9,12 @@ use App\Catalog\Domain\Media;
 use App\Catalog\Domain\Product;
 use App\Catalog\Domain\ProductVariant;
 use App\Catalog\Domain\PropertyValue;
+use App\Customer\Domain\CustomerGroup;
 use App\Inventory\Application\StockManager;
 use App\Inventory\Application\StockQuery;
 use App\Pricing\Application\PriceManager;
 use App\Pricing\Application\PriceQuery;
+use App\Pricing\UI\Admin\Form\AdditionalPriceType;
 use App\Settings\Application\ShopSettingsProvider;
 use App\Shared\Domain\Money;
 use App\Shared\UI\Form\MoneyInputType;
@@ -21,6 +23,7 @@ use Doctrine\ORM\QueryBuilder;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -80,6 +83,17 @@ final class ProductVariantType extends AbstractType
                 'currency' => $currency,
                 'help' => 'admin.help.compare_at_price',
             ])
+            ->add('additionalPrices', CollectionType::class, [
+                'label' => 'admin.field.additional_prices',
+                'help' => 'admin.help.additional_prices',
+                'mapped' => false,
+                'required' => false,
+                'entry_type' => AdditionalPriceType::class,
+                'entry_options' => ['label' => false, 'currency' => $currency],
+                'allow_add' => true,
+                'allow_delete' => true,
+                'by_reference' => false,
+            ])
             ->add('stock', IntegerType::class, ['label' => 'admin.field.stock', 'mapped' => false, 'required' => false, 'empty_data' => '0'])
             ->add('ean', TextType::class, ['label' => 'admin.field.ean', 'required' => false])
             ->add('weightGrams', IntegerType::class, ['label' => 'admin.field.weight_grams', 'required' => false])
@@ -114,6 +128,7 @@ final class ProductVariantType extends AbstractType
             $form->get('price')->setData($price['amount'] ?? null);
             $form->get('compareAtPrice')->setData($price['compareAt'] ?? null);
             $form->get('stock')->setData($this->stockQuery->availableFor($variant->getId()) ?? 0);
+            $form->get('additionalPrices')->setData($this->priceManager->additionalPrices($variant));
         });
 
         $builder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event): void {
@@ -127,6 +142,9 @@ final class ProductVariantType extends AbstractType
                 $compareAt = $form->get('compareAtPrice')->getData();
                 $this->priceManager->setDefaultPrice($variant, $price, $compareAt instanceof Money ? $compareAt : null);
             }
+            /** @var list<array{customerGroup: ?CustomerGroup, minQuantity: int, amount: Money}> $rows */
+            $rows = array_values(array_filter((array) $form->get('additionalPrices')->getData(), static fn (mixed $r): bool => \is_array($r) && ($r['amount'] ?? null) instanceof Money));
+            $this->priceManager->replaceAdditionalPrices($variant, $rows);
             $stock = $form->get('stock')->getData();
             $this->stockManager->setStock(
                 $variant,

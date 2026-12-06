@@ -1,0 +1,13 @@
+{# Downloads (expiring links) and license keys in mails. Expects: order, downloads, license_keys, locale #}
+{% if downloads|default([]) is not empty or license_keys|default([]) is not empty %}
+    <h2 style="font-size:16px;margin:24px 0 8px">{{ 'email.order.digital_title'|trans({}, 'messages', locale) }}</h2>
+    {% for item in order.items %}
+        {% set item_id = item.id.toRfc4122 %}
+        {% if downloads[item_id] ?? false or license_keys[item_id] ?? false %}
+            <p style="margin:8px 0 4px"><strong>{{ item.name }}</strong></p>
+            {% for download in downloads[item_id] ?? [] %}<p style="margin:2px 0"><a href="{{ download.url }}">{{ download.file.filename }}</a></p>{% endfor %}
+            {% for code in license_keys[item_id] ?? [] %}<p style="margin:2px 0"><code>{{ code }}</code></p>{% endfor %}
+        {% endif %}
+    {% endfor %}
+    <p style="color:#555;font-size:13px">{{ 'email.order.digital_hint'|trans({days: link_days}, 'messages', locale) }}</p>
+{% endif %}

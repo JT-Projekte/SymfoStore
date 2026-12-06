@@ -8,5 +8,18 @@
         </div>
         <button type="submit" class="btn-primary btn-lg">{{ 'cart.add'|trans }}</button>
     </form>
+{% elseif variant.product.type.requiresShipping %}
+    {# Back-in-stock notification (double opt-in). #}
+    <form action="{{ path('stock_notification_request') }}" method="post" class="rounded-lg border border-line p-4" data-turbo="false">
+        <p class="text-sm font-semibold">{{ 'stock.notify_title'|trans }}</p>
+        <input type="hidden" name="variant" value="{{ variant.id }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('stock_notify') }}" data-controller="csrf-protection">
+        <label for="notify-email-{{ variant.id }}" class="form-label mt-2">{{ 'customer.field.email'|trans }}</label>
+        <div class="flex flex-wrap gap-2">
+            <input id="notify-email-{{ variant.id }}" type="email" name="email" required autocomplete="email" class="form-input max-w-xs">
+            <button type="submit" class="btn-secondary">{{ 'stock.notify_submit'|trans }}</button>
+        </div>
+        <p class="form-help">{{ 'stock.notify_privacy'|trans({privacy: path('legal_privacy')})|raw }}</p>
+    </form>
 {% endif %}
 <p id="add-to-cart-status" class="text-sm" role="status" aria-live="polite"></p>

@@ -1,6 +1,6 @@
 {% extends 'email/layout.html.twig' %}
 {% block content %}
-    <p>{{ 'email.order.withdrawal_merchant.text'|trans({number: order.number, email: order.email, date: return.requestedAt|format_datetime('medium', 'medium', locale: locale), channel: return.channel}, 'messages', locale) }}</p>
+    <p>{{ ('email.order.' ~ (return.type == 'return' ? 'return_requested' : 'withdrawal') ~ '_merchant.text')|trans({number: order.number, email: order.email, date: return.requestedAt|format_datetime('medium', 'medium', locale: locale), channel: return.channel}, 'messages', locale) }}</p>
     <ul>{% for item in return.items %}<li>{{ item.quantity }} × {{ item.name }} ({{ item.sku }})</li>{% endfor %}</ul>
     {% if return.reason %}<p>{{ return.reason }}</p>{% endif %}
 {% endblock %}

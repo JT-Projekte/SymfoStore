@@ -1,0 +1,10 @@
+{{ 'email.order.greeting'|trans({name: order.billingAddress.firstName}, 'messages', locale) }}
+
+{{ 'email.order.return_requested.text'|trans({number: order.number}, 'messages', locale) }}
+{% for item in return.items %}
+- {{ item.quantity }} × {{ item.name }}
+{% endfor %}
+
+{{ 'email.order.return_requested.next_steps'|trans({}, 'messages', locale) }}
+
+{{ orderUrl }}

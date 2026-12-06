@@ -7,6 +7,7 @@ namespace App\Admin\Infrastructure\Security;
 use App\Admin\Domain\AdminUser;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -30,6 +31,8 @@ final readonly class AdminSecuritySubscriber implements EventSubscriberInterface
         private UrlGeneratorInterface $urlGenerator,
         private EntityManagerInterface $em,
         private ClockInterface $clock,
+        #[Autowire('%symfostore.admin_path%')]
+        private string $adminPath,
     ) {
     }
 
@@ -44,7 +47,10 @@ final readonly class AdminSecuritySubscriber implements EventSubscriberInterface
 
     public function onRequest(RequestEvent $event): void
     {
-        if (!$event->isMainRequest()) {
+        // Only admin requests: reading the token elsewhere would mark the storefront
+        // session as used and make every catalog page uncacheable.
+        $path = $event->getRequest()->getPathInfo();
+        if (!$event->isMainRequest() || $path !== '/'.$this->adminPath && !str_starts_with($path, '/'.$this->adminPath.'/')) {
             return;
         }
 

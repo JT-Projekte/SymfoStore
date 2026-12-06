@@ -11,7 +11,7 @@
         </h3>
         <div class="mt-auto pt-2">
             {% if card.price %}
-                <p>{{ m.price(card.price, card.compareAtPrice, card.priceFrom) }}</p>
+                <p>{{ m.price(card.price, card.compareAtPrice, card.priceFrom, null, card.taxRate) }}</p>
             {% endif %}
             <p class="mt-1 text-xs {{ card.inStock ? 'text-success' : 'text-muted' }}">
                 {{ (card.inStock ? 'stock.available' : 'stock.unavailable')|trans }}

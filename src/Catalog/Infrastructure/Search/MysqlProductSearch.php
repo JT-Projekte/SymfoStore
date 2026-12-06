@@ -8,9 +8,7 @@ use App\Catalog\Application\Query\ProductListing;
 use App\Catalog\Application\Query\ProductListingCriteria;
 use App\Catalog\Application\Query\ProductListingQuery;
 use App\Catalog\Application\Search\ProductSearchInterface;
-use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 
-#[AsAlias(ProductSearchInterface::class)]
 final readonly class MysqlProductSearch implements ProductSearchInterface
 {
     public function __construct(private ProductListingQuery $listing)
