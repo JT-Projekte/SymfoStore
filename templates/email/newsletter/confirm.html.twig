@@ -1,0 +1,6 @@
+{% extends 'email/layout.html.twig' %}
+{% block content %}
+    <p>{{ 'email.newsletter.confirm.text'|trans({}, 'messages', locale) }}</p>
+    {{ include('email/_button.html.twig', {url: confirmUrl, label: 'email.newsletter.confirm.button'|trans({}, 'messages', locale)}) }}
+    <p style="color:#555;font-size:13px">{{ 'email.newsletter.confirm.ignore'|trans({}, 'messages', locale) }}</p>
+{% endblock %}

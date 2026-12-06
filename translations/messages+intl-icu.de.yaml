@@ -52,6 +52,7 @@ admin:
     action:
         archive: Archivieren
         create_redirect: 'Weiterleitung anlegen'
+        export_csv: 'CSV exportieren'
         import_keys: 'Schlüssel importieren'
         new_version: 'Neue Version'
         publish: Veröffentlichen
@@ -88,6 +89,8 @@ admin:
         manufacturers: Hersteller
         media: Medium
         media_plural: Medien
+        newsletter_subscriber: Abonnent
+        newsletter_subscribers: Newsletter-Abonnenten
         not_found: 404-Eintrag
         not_founds: 404-Protokoll
         order: Bestellung
@@ -129,6 +132,9 @@ admin:
         code: Code
         color: 'Farbe (Hex)'
         compare_at_price: 'Statt-Preis (brutto)'
+        confirmation_ip: 'IP der Bestätigung (gekürzt)'
+        confirmed_at: 'Bestätigt am'
+        consent_text: Einwilligungstext
         content: Inhalt
         content_milli: 'Inhalt in 1/1000 Einheit'
         countries: Länder
@@ -219,9 +225,11 @@ admin:
         size: 'Größe (Bytes)'
         sku: 'Artikelnummer (SKU)'
         slug: URL-Slug
+        source: Quelle
         state: Status
         status_code: Statuscode
         stock: Bestand
+        subscribed_at: 'Angemeldet am'
         tax_class: Steuerklasse
         tax_rates: Steuersätze
         title: Titel
@@ -232,6 +240,7 @@ admin:
         translations: Übersetzungen
         two_factor: 2FA
         type: Typ
+        unsubscribed_at: 'Abgemeldet am'
         up_to: 'bis (g bzw. Cent)'
         updated_at: Geändert
         upload_images: 'Bilder hochladen'
@@ -284,6 +293,7 @@ admin:
         main_category: 'Bestimmt die URL und die Brotkrumen-Navigation.'
         media_remove: 'Reihenfolge über die Position (0 = Titelbild). Entfernen löst nur die Zuordnung.'
         minor_units: 'Betrag in Cent, z. B. 5000 = 50,00 €.'
+        newsletter: 'Anmeldungen mit Double-Opt-in. Bestätigte Abonnenten werden an Brevo oder Mailchimp übertragen, wenn NEWSLETTER_PROVIDER gesetzt ist. Die Einwilligung (Text, Zeitpunkt, gekürzte IP der Bestätigung) dient als Nachweis.'
         not_found_log: 'Aufgerufene Seiten, die nicht gefunden wurden – ohne IP-Adressen. Häufige Einträge sollten Sie weiterleiten.'
         payment_methods: 'Zahlungsarten ohne Zugangsdaten (siehe .env.local) werden an der Kasse ausgeblendet.'
         promotion_categories: 'Leer = ganzer Warenkorb. Unterkategorien sind eingeschlossen.'
@@ -317,6 +327,7 @@ admin:
         license_keys: Lizenzschlüssel
         manufacturers: Hersteller
         media: Medien
+        newsletter: Newsletter
         not_found_log: 404-Protokoll
         orders: Bestellungen
         payment_methods: Zahlungsarten
@@ -609,6 +620,12 @@ email:
     footer:
         managing_director: 'Geschäftsführung: {name}'
         vat_id: 'USt-IdNr.: {id}'
+    newsletter:
+        confirm:
+            button: 'Anmeldung bestätigen'
+            ignore: 'Wenn Sie sich nicht angemeldet haben, ignorieren Sie diese E-Mail – Sie erhalten dann keinen Newsletter und Ihre Adresse wird nach 7 Tagen gelöscht.'
+            subject: 'Bitte bestätigen Sie Ihre Newsletter-Anmeldung'
+            text: 'vielen Dank für Ihr Interesse an unserem Newsletter. Bitte bestätigen Sie Ihre Anmeldung:'
     order:
         cancelled:
             subject: 'Ihre Bestellung {number} wurde storniert'
@@ -791,6 +808,24 @@ nav:
     login: Anmelden
     logout: Abmelden
     service: Service-Navigation
+newsletter:
+    check_mail: 'Fast geschafft: Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail an {email}.'
+    check_mail_short: 'Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail.'
+    confirmed: 'Danke! Ihre Anmeldung zum Newsletter ist bestätigt.'
+    consent: 'Ja, ich möchte den Newsletter mit Angeboten und Neuigkeiten per E-Mail erhalten. Die Einwilligung kann ich jederzeit widerrufen, z. B. über den Abmeldelink in jedem Newsletter.'
+    invalid_email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'
+    invalid_link: 'Dieser Bestätigungslink ist ungültig oder abgelaufen. Bitte melden Sie sich erneut an.'
+    privacy: Datenschutz
+    status:
+        confirmed: 'Sie erhalten unseren Newsletter.'
+        none: 'Sie sind nicht für den Newsletter angemeldet.'
+        pending: 'Ihre Anmeldung wartet noch auf die Bestätigung per E-Mail.'
+        unsubscribed: 'Sie haben den Newsletter abbestellt.'
+    subscribe: Anmelden
+    title: Newsletter
+    unsubscribe: 'Newsletter abbestellen'
+    unsubscribe_confirm: 'Jetzt abmelden'
+    unsubscribed: 'Sie wurden vom Newsletter abgemeldet.'
 order:
     account_holder: Kontoinhaber
     amount: Betrag

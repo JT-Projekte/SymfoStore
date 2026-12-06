@@ -20,6 +20,10 @@ framework:
             policy: sliding_window
             limit: 10
             interval: '1 hour'
+        newsletter:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
 
 when@test:
     framework:
@@ -33,4 +37,6 @@ when@test:
             withdrawal:
                 policy: no_limit
             stock_notify:
+                policy: no_limit
+            newsletter:
                 policy: no_limit

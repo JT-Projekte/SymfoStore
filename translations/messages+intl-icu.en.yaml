@@ -52,6 +52,7 @@ admin:
     action:
         archive: Archive
         create_redirect: 'Create redirect'
+        export_csv: 'Export CSV'
         import_keys: 'Import keys'
         new_version: 'New version'
         publish: Publish
@@ -88,6 +89,8 @@ admin:
         manufacturers: Manufacturers
         media: 'Media item'
         media_plural: Media
+        newsletter_subscriber: Subscriber
+        newsletter_subscribers: 'Newsletter subscribers'
         not_found: '404 entry'
         not_founds: '404 log'
         order: Order
@@ -129,6 +132,9 @@ admin:
         code: Code
         color: 'Colour (hex)'
         compare_at_price: 'Compare-at price (gross)'
+        confirmation_ip: 'Confirmation IP (shortened)'
+        confirmed_at: 'Confirmed at'
+        consent_text: 'Consent text'
         content: Content
         content_milli: 'Content in 1/1000 unit'
         countries: Countries
@@ -219,9 +225,11 @@ admin:
         size: 'Size (bytes)'
         sku: SKU
         slug: 'URL slug'
+        source: Source
         state: State
         status_code: 'Status code'
         stock: Stock
+        subscribed_at: 'Subscribed at'
         tax_class: 'Tax class'
         tax_rates: 'Tax rates'
         title: Title
@@ -232,6 +240,7 @@ admin:
         translations: Translations
         two_factor: 2FA
         type: Type
+        unsubscribed_at: 'Unsubscribed at'
         up_to: 'up to (g or cents)'
         updated_at: Updated
         upload_images: 'Upload images'
@@ -284,6 +293,7 @@ admin:
         main_category: 'Determines the URL and breadcrumbs.'
         media_remove: 'Order by position (0 = cover image). Removing only detaches the image.'
         minor_units: 'Amount in cents, e.g. 5000 = €50.00.'
+        newsletter: 'Double opt-in sign-ups. Confirmed subscribers are synchronised to Brevo or Mailchimp when NEWSLETTER_PROVIDER is set. The consent record (text, time, shortened IP of the confirmation) serves as proof.'
         not_found_log: 'Requested pages that were not found – without IP addresses. Frequent entries should be redirected.'
         payment_methods: 'Payment methods without credentials (see .env.local) are hidden at checkout.'
         promotion_categories: 'Empty = whole cart. Subcategories are included.'
@@ -317,6 +327,7 @@ admin:
         license_keys: 'License keys'
         manufacturers: Manufacturers
         media: Media
+        newsletter: Newsletter
         not_found_log: '404 log'
         orders: Orders
         payment_methods: 'Payment methods'
@@ -609,6 +620,12 @@ email:
     footer:
         managing_director: 'Managing director: {name}'
         vat_id: 'VAT ID: {id}'
+    newsletter:
+        confirm:
+            button: 'Confirm subscription'
+            ignore: 'If you did not subscribe, ignore this e-mail – you will not receive any newsletter and your address is deleted after 7 days.'
+            subject: 'Please confirm your newsletter subscription'
+            text: 'thank you for your interest in our newsletter. Please confirm your subscription:'
     order:
         cancelled:
             subject: 'Your order {number} was cancelled'
@@ -791,6 +808,24 @@ nav:
     login: 'Sign in'
     logout: 'Sign out'
     service: 'Service navigation'
+newsletter:
+    check_mail: 'Almost done: please confirm your subscription via the link in the e-mail sent to {email}.'
+    check_mail_short: 'Please confirm your subscription via the link in the e-mail.'
+    confirmed: 'Thank you! Your newsletter subscription is confirmed.'
+    consent: 'Yes, I would like to receive the newsletter with offers and news by e-mail. I can withdraw my consent at any time, e.g. via the unsubscribe link in every newsletter.'
+    invalid_email: 'Please enter a valid e-mail address.'
+    invalid_link: 'This confirmation link is invalid or has expired. Please subscribe again.'
+    privacy: Privacy
+    status:
+        confirmed: 'You receive our newsletter.'
+        none: 'You are not subscribed to the newsletter.'
+        pending: 'Your subscription is waiting for the e-mail confirmation.'
+        unsubscribed: 'You have unsubscribed from the newsletter.'
+    subscribe: Subscribe
+    title: Newsletter
+    unsubscribe: 'Unsubscribe from the newsletter'
+    unsubscribe_confirm: 'Unsubscribe now'
+    unsubscribed: 'You have been unsubscribed from the newsletter.'
 order:
     account_holder: 'Account holder'
     amount: Amount

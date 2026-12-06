@@ -80,3 +80,28 @@ Then build the index once with `bin/console symfostore:search:reindex`. Afterwar
 re-indexed automatically in the background when they change. Searches with filters or a price/name
 sort, and every search while Meilisearch is unreachable, use the MySQL search, so the shop never
 loses its search.
+
+## Newsletter
+
+Sign-up in the footer and in the customer account, always with double opt-in. The shop keeps the
+consent record (consent text, source, sign-up and confirmation time, shortened IP of the
+confirmation click); unconfirmed sign-ups are deleted after 7 days. Write and send newsletters in
+your newsletter tool – confirmed subscribers and unsubscriptions are synchronised automatically:
+
+| Variable | Purpose |
+|---|---|
+| `NEWSLETTER_PROVIDER` | `brevo`, `mailchimp` or empty (keep subscribers in the shop only; CSV export in the admin) |
+| `BREVO_API_KEY`, `BREVO_LIST_ID` | Brevo API key and list id |
+| `MAILCHIMP_API_KEY`, `MAILCHIMP_LIST_ID` | Mailchimp API key (`…-us21`) and audience id |
+
+Disable the provider's own double opt-in for API sign-ups – it already happened in the shop.
+
+## Product feeds
+
+| Feed | URL |
+|---|---|
+| Google Merchant Center | `https://<shop>/feeds/google-de.xml` (one per language: `google-en.xml`) |
+| idealo (CSV, `;`-separated) | `https://<shop>/feeds/idealo.csv` |
+
+Feeds are regenerated at most hourly (HTTP cache). Set `FEED_TOKEN` to require `?token=…`.
+Shipping costs are configured in the respective merchant portal.

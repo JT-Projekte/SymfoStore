@@ -17,6 +17,7 @@ use App\Catalog\UI\Admin\ReviewCrudController;
 use App\Content\UI\Admin\LegalTextCrudController;
 use App\Customer\UI\Admin\CustomerCrudController;
 use App\Customer\UI\Admin\CustomerGroupCrudController;
+use App\Marketing\UI\Admin\NewsletterSubscriberCrudController;
 use App\Order\UI\Admin\LicenseKeyCrudController;
 use App\Order\UI\Admin\OrderCrudController;
 use App\Order\UI\Admin\OrderReturnCrudController;
@@ -106,6 +107,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(LicenseKeyCrudController::class, 'admin.menu.license_keys', 'fa fa-key')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(CouponCrudController::class, 'admin.menu.coupons', 'fa fa-ticket')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(PromotionCrudController::class, 'admin.menu.promotions', 'fa fa-tags')->setPermission('ROLE_SHOP_MANAGER');
+        yield MenuItem::linkTo(NewsletterSubscriberCrudController::class, 'admin.menu.newsletter', 'fa fa-envelope-open-text')->setPermission('ROLE_SHOP_MANAGER');
 
         yield MenuItem::section('admin.menu.catalog')->setPermission('ROLE_SHOP_MANAGER');
         yield MenuItem::linkTo(ProductCrudController::class, 'admin.menu.products', 'fa fa-shirt')->setPermission('ROLE_SHOP_MANAGER');

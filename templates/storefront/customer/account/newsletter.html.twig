@@ -1,0 +1,14 @@
+{% extends 'storefront/customer/account/_layout.html.twig' %}
+{% block title %}{{ 'newsletter.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
+{% block heading %}{{ 'newsletter.title'|trans }}{% endblock %}
+{% block content %}
+    {% set status = subscriber ? subscriber.status : null %}
+    <p>{{ ('newsletter.status.' ~ (status ?? 'none'))|trans }}</p>
+    <form method="post" class="mt-4">
+        <input type="hidden" name="_token" value="{{ csrf_token('newsletter_account') }}">
+        {% if status == 'unsubscribed' or status is null %}
+            <p class="mb-3 text-sm text-muted">{{ 'newsletter.consent'|trans }}</p>
+        {% endif %}
+        <button type="submit" class="btn-primary">{{ (status == 'unsubscribed' or status is null) ? 'newsletter.subscribe'|trans : 'newsletter.unsubscribe'|trans }}</button>
+    </form>
+{% endblock %}

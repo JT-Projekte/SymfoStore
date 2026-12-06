@@ -26,6 +26,15 @@
             </ul>
         </nav>
         <div class="text-muted">
+            <form method="post" action="{{ path('newsletter_subscribe') }}" data-turbo="false" class="mb-6">
+                <label for="newsletter-email" class="font-semibold text-ink">{{ 'newsletter.title'|trans }}</label>
+                <input type="hidden" name="_token" value="{{ csrf_token('newsletter') }}" data-controller="csrf-protection">
+                <div class="mt-2 flex gap-2">
+                    <input id="newsletter-email" type="email" name="email" required autocomplete="email" class="form-input" aria-describedby="newsletter-consent">
+                    <button type="submit" class="btn-secondary">{{ 'newsletter.subscribe'|trans }}</button>
+                </div>
+                <p id="newsletter-consent" class="mt-1 text-xs">{{ 'newsletter.consent'|trans }} <a href="{{ path('legal_privacy') }}" class="text-muted underline">{{ 'newsletter.privacy'|trans }}</a></p>
+            </form>
             <p class="font-semibold text-ink">{{ 'footer.prices'|trans }}</p>
             <p class="mt-2">{{ (settings.smallBusiness ? 'price.small_business_note' : 'price.vat_note_footer')|trans }}</p>
             {% if settings.lucidNumber %}<p class="mt-2">{{ 'footer.lucid'|trans({number: settings.lucidNumber}) }}</p>{% endif %}

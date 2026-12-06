@@ -12,3 +12,4 @@ framework:
             - cart
             - wishlist
             - stock_notify
+            - newsletter
