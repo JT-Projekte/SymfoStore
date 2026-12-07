@@ -2,7 +2,7 @@
 {% block title %}{{ 'customer.register.done_title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
 {% block heading %}{{ 'customer.register.done_title'|trans }}{% endblock %}
 {% block content %}
-    <div class="card p-6" role="status">
+    <div class="alert-success" role="status">
         <p>{{ 'customer.register.done_text'|trans({email: email}) }}</p>
     </div>
 {% endblock %}

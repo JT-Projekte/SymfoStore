@@ -3,16 +3,16 @@
 {% block heading %}{{ 'return.request_heading'|trans({number: order.number}) }}{% endblock %}
 {% block content %}
     <p class="text-sm text-muted">{{ 'return.request_intro'|trans }} <a href="{{ path('withdrawal_start') }}">{{ 'withdrawal.footer_link'|trans }}</a></p>
-    {% if error %}<p class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{{ error|trans }}</p>{% endif %}
+    {% if error %}<p class="alert-error mt-4" role="alert">{{ error|trans }}</p>{% endif %}
     {% if items is empty %}
-        <p class="mt-6 rounded-lg bg-surface p-6">{{ 'return.nothing_returnable'|trans }}</p>
+        <p class="empty-state mt-6">{{ 'return.nothing_returnable'|trans }}</p>
     {% else %}
-        <form method="post" class="mt-6 space-y-5">
+        <form method="post" class="card mt-6 max-w-xl space-y-5 p-5 sm:p-6">
             <fieldset>
                 <legend class="font-semibold">{{ 'withdrawal.items'|trans }}</legend>
                 <ul class="mt-2 space-y-2">
                     {% for item in items %}
-                        <li class="flex items-center justify-between gap-4">
+                        <li class="flex items-center justify-between gap-4 border-b border-line py-2 last:border-0">
                             <label for="qty-{{ item.id }}" class="text-sm">{{ item.name }} <span class="text-muted">({{ 'return.shipped'|trans({count: item.shippedQuantity}) }})</span></label>
                             <input id="qty-{{ item.id }}" type="number" name="quantities[{{ item.id }}]" min="0" max="{{ item.shippedQuantity }}" value="0" class="form-input w-24">
                         </li>
@@ -21,7 +21,7 @@
             </fieldset>
             <div>
                 <label for="reason" class="form-label">{{ 'return.reason'|trans }}</label>
-                <select id="reason" name="reason" class="form-input" required>
+                <select id="reason" name="reason" class="form-select" required>
                     {% for reason in reasons %}<option value="{{ reason }}">{{ ('return.reason_' ~ reason)|trans }}</option>{% endfor %}
                 </select>
             </div>
