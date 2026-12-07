@@ -3,11 +3,11 @@
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 {% block body %}
 <div class="container-shop max-w-lg py-12">
-    <div class="card p-6">
-        <p class="rounded bg-amber-50 px-3 py-2 text-sm text-amber-900">{{ 'payment.test_gateway_notice'|trans }}</p>
-        <h1 class="mt-4 text-xl font-bold">{{ 'payment.test_gateway_title'|trans }}</h1>
+    <div class="card p-5 sm:p-6">
+        <p class="alert-warning">{{ 'payment.test_gateway_notice'|trans }}</p>
+        <h1 class="heading-2 mt-4">{{ 'payment.test_gateway_title'|trans }}</h1>
         <p class="mt-2">{{ 'order.number'|trans }}: <strong>{{ payment.order.number }}</strong> – {{ payment.amount|money }}</p>
-        <form method="post" class="mt-6 flex gap-3">
+        <form method="post" class="mt-6 grid gap-3 sm:grid-cols-2">
             <input type="hidden" name="_token" value="{{ csrf_token('payment_test') }}">
             <button type="submit" name="result" value="success" class="btn-primary">{{ 'payment.test_success'|trans }}</button>
             <button type="submit" name="result" value="failure" class="btn-secondary">{{ 'payment.test_failure'|trans }}</button>

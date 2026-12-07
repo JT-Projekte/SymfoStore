@@ -2,8 +2,8 @@
 {% block title %}{{ 'withdrawal.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 {% block body %}
-<div class="container-shop max-w-2xl py-10" role="status">
-    <h1 class="text-2xl font-bold">{{ 'withdrawal.done_title'|trans }}</h1>
+<div class="container-shop max-w-2xl py-8 sm:py-12" role="status">
+    <h1 class="heading-1">{{ 'withdrawal.done_title'|trans }}</h1>
     <p class="mt-3">{{ 'withdrawal.done_text'|trans({number: order.number, date: return.requestedAt|format_datetime('medium', 'short'), email: order.email}) }}</p>
     <ul class="mt-4 list-disc pl-6 text-sm">
         {% for item in return.items %}<li>{{ item.quantity }} × {{ item.name }}</li>{% endfor %}

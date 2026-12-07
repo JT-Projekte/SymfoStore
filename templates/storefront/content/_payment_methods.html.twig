@@ -1,7 +1,7 @@
-<h2 class="mt-10 text-xl font-semibold">{{ 'checkout.payment_method'|trans }}</h2>
-<ul class="mt-4 space-y-3">
+<h2 class="heading-2 mt-10">{{ 'checkout.payment_method'|trans }}</h2>
+<ul class="mt-4 grid gap-3 sm:grid-cols-2">
     {% for method in payment_methods() %}
-        <li>
+        <li class="card p-4">
             <p class="font-medium">{{ method.nameKey|trans }}</p>
             <p class="text-sm text-muted">{{ method.descriptionKey|trans }}</p>
         </li>

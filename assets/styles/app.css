@@ -326,3 +326,25 @@
         @apply sr-only;
     }
 }
+
+/* ---------- Responsive table: rows become stacked cards below 640 px (td[data-label]) ---------- */
+@utility table-stack {
+    @media (width < 40rem) {
+        & thead {
+            @apply sr-only;
+        }
+        & tr {
+            @apply block border-b border-line py-2;
+        }
+        & td {
+            @apply block py-1;
+        }
+        & td[data-label] {
+            @apply flex justify-between gap-4 text-right;
+        }
+        & td[data-label]::before {
+            content: attr(data-label);
+            @apply text-left font-medium text-muted;
+        }
+    }
+}

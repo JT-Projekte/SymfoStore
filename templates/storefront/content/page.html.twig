@@ -22,11 +22,11 @@
     {% endif %}
 {% endblock %}
 {% block body %}
-<article class="container-shop max-w-3xl py-10">
-    {% if is_post %}<p class="text-sm"><a href="{{ path('blog_index') }}">{{ 'blog.title'|trans }}</a></p>{% endif %}
-    <h1 class="mt-2 text-3xl font-bold">{{ page.title }}</h1>
+<article class="container-shop max-w-3xl py-6 sm:py-10">
+    {% if is_post %}<p class="text-sm"><a href="{{ path('blog_index') }}" class="inline-flex min-h-11 items-center gap-1 no-underline hover:underline">← {{ 'blog.title'|trans }}</a></p>{% endif %}
+    <h1 class="heading-1 mt-1">{{ page.title }}</h1>
     {% if is_post %}<p class="mt-2 text-sm text-muted"><time datetime="{{ page.publishedAt|date('Y-m-d') }}">{{ page.publishedAt|format_date('long') }}</time></p>{% endif %}
-    {% if page.image %}<div class="mt-6 overflow-hidden rounded-xl">{{ m.image(page.image.path, '', 'detail', 800, '(min-width: 768px) 768px, 100vw', true) }}</div>{% endif %}
+    {% if page.image %}<div class="mt-6 aspect-[3/2] overflow-hidden rounded-card bg-surface-2">{{ m.image(page.image.path, '', 'detail', 800, '(min-width: 768px) 768px, 100vw', true, 'h-full w-full object-cover') }}</div>{% endif %}
     <div class="prose-shop mt-6">{{ page.content|sanitize_html('app.rich_text') }}</div>
 </article>
 {% endblock %}
