@@ -3,7 +3,7 @@
 {% block heading %}{{ 'customer.register.title'|trans }}{% endblock %}
 {% block content %}
     {% form_theme form 'form/storefront_theme.html.twig' %}
-    {{ form_start(form, {attr: {class: 'card p-6', novalidate: 'novalidate'}}) }}
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
         {{ form_row(form.salutation) }}
         <div class="grid gap-x-4 sm:grid-cols-2">
             {{ form_row(form.firstName) }}
@@ -12,7 +12,9 @@
         {{ form_row(form.email) }}
         {{ form_row(form.plainPassword) }}
         {{ form_row(form.acceptPrivacy) }}
-        <button type="submit" class="btn-primary w-full">{{ 'customer.register.submit'|trans }}</button>
+        <button type="submit" class="btn-primary btn-lg btn-block">{{ 'customer.register.submit'|trans }}</button>
     {{ form_end(form) }}
-    <p class="mt-6 text-center text-sm">{{ 'customer.register.has_account'|trans }} <a href="{{ path('customer_login') }}" class="font-semibold">{{ 'customer.login.title'|trans }}</a></p>
+{% endblock %}
+{% block after_card %}
+    <p class="mt-5 text-center text-sm">{{ 'customer.register.has_account'|trans }} <a href="{{ path('customer_login') }}" class="font-semibold">{{ 'customer.login.title'|trans }}</a></p>
 {% endblock %}

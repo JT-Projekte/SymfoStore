@@ -3,7 +3,7 @@
 {% block heading %}{{ (is_new ? 'address.add' : 'address.edit')|trans }}{% endblock %}
 {% block content %}
     {% form_theme form 'form/storefront_theme.html.twig' %}
-    {{ form_start(form, {attr: {class: 'card max-w-xl p-6'}}) }}
+    {{ form_start(form, {attr: {class: 'card max-w-xl p-5 sm:p-6'}}) }}
         <div class="grid gap-x-4 sm:grid-cols-2">
             <div class="sm:col-span-2">{{ form_row(form.company) }}</div>
             {{ form_row(form.firstName) }}{{ form_row(form.lastName) }}

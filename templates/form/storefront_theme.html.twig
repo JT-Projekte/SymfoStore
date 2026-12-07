@@ -25,12 +25,12 @@
 {%- endblock checkbox_row -%}
 
 {%- block checkbox_widget -%}
-    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' mt-0.5 h-5 w-5 shrink-0 rounded border-gray-400 text-accent-600 focus:ring-accent-500')|trim}) -%}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-line-strong text-accent-600 focus:ring-accent-500')|trim}) -%}
     <input type="checkbox" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} />
 {%- endblock checkbox_widget -%}
 
 {%- block radio_widget -%}
-    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' h-4 w-4 border-gray-400 text-accent-600 focus:ring-accent-500')|trim}) -%}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' h-5 w-5 shrink-0 border-line-strong text-accent-600 focus:ring-accent-500')|trim}) -%}
     <input type="radio" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} />
 {%- endblock radio_widget -%}
 
@@ -42,21 +42,32 @@
 
 {%- block textarea_widget -%}
     {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form-input')|trim}) -%}
+    {%- if errors|length > 0 -%}{%- set attr = attr|merge({'aria-invalid': 'true'}) -%}{%- endif -%}
     {{- parent() -}}
 {%- endblock textarea_widget -%}
 
 {%- block choice_widget_collapsed -%}
-    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form-input')|trim}) -%}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form-select')|trim}) -%}
+    {%- if errors|length > 0 -%}{%- set attr = attr|merge({'aria-invalid': 'true'}) -%}{%- endif -%}
     {{- parent() -}}
 {%- endblock choice_widget_collapsed -%}
 
+{#- Radio groups become selectable cards (whole card is the label); checkbox groups stay a list. -#}
 {%- block choice_widget_expanded -%}
-    <div {{ block('widget_container_attributes') }} class="space-y-2">
+    <div {{ block('widget_container_attributes') }} class="{{ multiple ? 'space-y-2' : 'grid gap-3' }}">
         {%- for child in form %}
-            <div class="flex items-center gap-2">
-                {{- form_widget(child) -}}
-                {{- form_label(child, null, {translation_domain: choice_translation_domain, label_attr: {class: 'text-sm'}}) -}}
-            </div>
+            {%- set text = choice_translation_domain is same as(false) ? child.vars.label : child.vars.label|trans(child.vars.label_translation_parameters|default({}), choice_translation_domain) -%}
+            {%- if multiple -%}
+                <div class="flex items-center gap-3">
+                    {{- form_widget(child) -}}
+                    {{- form_label(child, null, {translation_domain: choice_translation_domain, label_attr: {class: 'text-sm'}}) -}}
+                </div>
+            {%- else -%}
+                <label for="{{ child.vars.id }}" class="choice-card">
+                    {{- form_widget(child) -}}
+                    <span class="min-w-0 flex-1 text-sm font-medium text-ink">{{ text }}</span>
+                </label>
+            {%- endif -%}
         {% endfor -%}
     </div>
 {%- endblock choice_widget_expanded -%}

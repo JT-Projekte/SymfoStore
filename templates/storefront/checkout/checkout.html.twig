@@ -1,80 +1,150 @@
 {% extends 'base.html.twig' %}
 {% form_theme form 'form/storefront_theme.html.twig' %}
+{% import 'storefront/_macros.html.twig' as m %}
 {% set locale = app.request.locale %}
+{% set steps = ['address', 'shipping', 'payment', 'review'] %}
 {% block title %}{{ 'checkout.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 
 {% block body %}
-<div class="container-shop py-8">
-    <h1 class="text-2xl font-bold">{{ 'checkout.title'|trans }}</h1>
-    <ol class="mt-3 flex flex-wrap gap-2 text-xs text-muted" aria-label="{{ 'checkout.steps'|trans }}">
-        {% for step in ['address', 'shipping', 'payment', 'review'] %}
-            <li class="rounded-full bg-surface px-3 py-1">{{ loop.index }}. {{ ('checkout.step.' ~ step)|trans }}</li>
-        {% endfor %}
-    </ol>
+<div class="container-shop py-6 sm:py-10">
+    <h1 class="heading-1">{{ 'checkout.title'|trans }}</h1>
 
-    {{ form_start(form, {attr: {class: 'mt-6 grid gap-8 lg:grid-cols-[1fr_24rem]', novalidate: 'novalidate', 'data-controller': 'checkout', 'data-turbo': 'false'}}) }}
-        <div class="space-y-8">
-            {{ form_errors(form) }}
-            <fieldset class="card p-5">
-                <legend class="px-1 text-lg font-semibold">1. {{ 'checkout.step.address'|trans }}</legend>
-                {% if form.email is defined %}{{ form_row(form.email) }}{% else %}<p class="mb-4 text-sm text-muted">{{ 'checkout.logged_in_as'|trans({email: app.user.email}) }}</p>{% endif %}
-                <h2 class="mb-2 font-semibold">{{ 'order.billing_address'|trans }}</h2>
-                <div class="grid gap-x-4 sm:grid-cols-2">
-                    <div class="sm:col-span-2">{{ form_row(form.billingAddress.company) }}</div>
-                    {{ form_row(form.billingAddress.firstName) }}{{ form_row(form.billingAddress.lastName) }}
-                    <div class="sm:col-span-2">{{ form_row(form.billingAddress.street) }}</div>
-                    <div class="sm:col-span-2">{{ form_row(form.billingAddress.addition) }}</div>
-                    {{ form_row(form.billingAddress.postalCode) }}{{ form_row(form.billingAddress.city) }}
-                    {{ form_row(form.billingAddress.countryCode) }}{{ form_row(form.billingAddress.phone) }}
-                </div>
-                {{ form_row(form.differentShippingAddress) }}
-                <div data-checkout-target="shippingFields">
-                    <h2 class="mb-2 font-semibold">{{ 'order.shipping_address'|trans }}</h2>
-                    <div class="grid gap-x-4 sm:grid-cols-2">
-                        <div class="sm:col-span-2">{{ form_row(form.shippingAddress.company) }}</div>
-                        {{ form_row(form.shippingAddress.firstName) }}{{ form_row(form.shippingAddress.lastName) }}
-                        <div class="sm:col-span-2">{{ form_row(form.shippingAddress.street) }}</div>
-                        <div class="sm:col-span-2">{{ form_row(form.shippingAddress.addition) }}</div>
-                        {{ form_row(form.shippingAddress.postalCode) }}{{ form_row(form.shippingAddress.city) }}
-                        {{ form_row(form.shippingAddress.countryCode) }}{{ form_row(form.shippingAddress.phone) }}
-                    </div>
-                </div>
-            </fieldset>
-
-            <fieldset class="card p-5">
-                <legend class="px-1 text-lg font-semibold">2. {{ 'checkout.step.shipping'|trans }}</legend>
-                {{ form_widget(form.shippingMethod) }}{{ form_errors(form.shippingMethod) }}
-            </fieldset>
-
-            <fieldset class="card p-5">
-                <legend class="px-1 text-lg font-semibold">3. {{ 'checkout.step.payment'|trans }}</legend>
-                {{ form_widget(form.paymentMethod) }}{{ form_errors(form.paymentMethod) }}
-                <div class="mt-4">{{ form_row(form.customerNote) }}</div>
-                <div>{{ form_widget(form.update) }}</div>
-            </fieldset>
-        </div>
-
-        <aside aria-labelledby="review-heading" class="h-fit space-y-4 rounded-xl border border-line bg-surface p-5 lg:sticky lg:top-4">
-            <h2 id="review-heading" class="text-lg font-semibold">4. {{ 'checkout.step.review'|trans }}</h2>
-            <ul class="divide-y divide-line text-sm">
-                {% for line in totals.lines %}
-                    <li class="flex justify-between gap-3 py-2">
-                        <span>{{ line.quantity }} × {{ line.name }}{% if line.variantLabel %}<br><span class="text-muted">{{ line.variantLabel }}</span>{% endif %}</span>
-                        <span class="whitespace-nowrap">{{ display_price(line.total, line.taxRate)|money }}</span>
+    {% block checkout_steps %}
+        {# One-page checkout: the steps are jump links to its sections. #}
+        <nav aria-label="{{ 'checkout.steps'|trans }}" class="mt-4">
+            <ol class="flex items-center gap-1 text-sm sm:gap-2">
+                {% for step in steps %}
+                    <li class="flex min-w-0 items-center gap-1 sm:gap-2 {{ not loop.last ? 'flex-1' }}">
+                        <a href="#step-{{ step }}" class="flex min-h-11 min-w-0 items-center gap-2 font-medium text-ink no-underline hover:text-accent-700">
+                            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-600 text-caption font-bold text-white">{{ loop.index }}</span>
+                            <span class="hidden truncate sm:inline">{{ ('checkout.step.' ~ step)|trans }}</span>
+                            <span class="sr-only sm:hidden">{{ ('checkout.step.' ~ step)|trans }}</span>
+                        </a>
+                        {% if not loop.last %}<span class="h-px min-w-3 flex-1 bg-line-strong" aria-hidden="true"></span>{% endif %}
                     </li>
                 {% endfor %}
-            </ul>
-            {{ include('storefront/cart/_totals.html.twig') }}
-            {% for error in totals.errors %}<p class="text-sm text-sale" role="alert">{{ error|trans }}</p>{% endfor %}
+            </ol>
+        </nav>
+    {% endblock %}
 
-            {{ form_row(form.acceptTerms, {label: 'checkout.accept_terms'|trans({terms: path('legal_terms'), withdrawal: path('legal_withdrawal'), privacy: path('legal_privacy')})}) }}
-            {% if form.digitalConsent is defined %}{{ form_row(form.digitalConsent) }}{% endif %}
+    {% block checkout_mobile_summary %}
+        {# Mobile: compact, collapsible overview at the top. The full review stays open above the order button. #}
+        <details class="card mt-4 lg:hidden">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                {{ m.icon('cart', 'h-5 w-5 text-accent-600') }}
+                <span class="flex-1">{{ 'checkout.summary_toggle'|trans }}</span>
+                <span class="font-bold">{{ totals.total|money }}</span>
+                {{ m.icon('chevron-down', 'h-4 w-4 transition-transform [details[open]_&]:rotate-180') }}
+            </summary>
+            <div class="border-t border-line px-4 pb-4">
+                <ul class="divide-y divide-line text-sm">
+                    {% for line in totals.lines %}
+                        <li class="flex justify-between gap-3 py-2"><span class="min-w-0">{{ line.quantity }} × {{ line.name }}</span><span class="whitespace-nowrap">{{ display_price(line.total, line.taxRate)|money }}</span></li>
+                    {% endfor %}
+                </ul>
+                <p class="mt-2 text-caption"><a href="{{ path('cart_show') }}">{{ 'checkout.edit_cart'|trans }}</a></p>
+            </div>
+        </details>
+    {% endblock %}
 
-            {# § 312j BGB: the button must say exactly „Zahlungspflichtig bestellen“ (en: "Order with obligation to pay"). #}
-            {{ form_widget(form.place) }}
-            <p class="text-xs text-muted">{{ 'checkout.change_hint'|trans }} <a href="{{ path('cart_show') }}">{{ 'cart.title'|trans }}</a></p>
-        </aside>
+    {{ form_start(form, {attr: {class: 'mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-10', novalidate: 'novalidate', 'data-controller': 'checkout', 'data-turbo': 'false'}}) }}
+        <div class="min-w-0 space-y-6">
+            {% if form.vars.errors|length > 0 %}<div class="alert-error">{{ form_errors(form) }}</div>{% endif %}
+
+            {% block checkout_address %}
+                <fieldset id="step-address" class="card p-4 sm:p-6">
+                    <legend class="float-left mb-5 flex w-full items-center gap-3 text-h3 font-semibold">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-50 text-sm font-bold text-accent-700" aria-hidden="true">1</span>{{ 'checkout.step.address'|trans }}
+                    </legend>
+                    <div class="clear-left">
+                        {% if form.email is defined %}{{ form_row(form.email) }}{% else %}<p class="mb-4 text-sm text-muted">{{ 'checkout.logged_in_as'|trans({email: app.user.email}) }}</p>{% endif %}
+                        <h2 class="mb-3 mt-2 font-semibold">{{ 'order.billing_address'|trans }}</h2>
+                        {{ _self.address(form.billingAddress) }}
+                        {{ form_row(form.differentShippingAddress) }}
+                        <div data-checkout-target="shippingFields">
+                            <h2 class="mb-3 mt-2 font-semibold">{{ 'order.shipping_address'|trans }}</h2>
+                            {{ _self.address(form.shippingAddress) }}
+                        </div>
+                    </div>
+                </fieldset>
+            {% endblock %}
+
+            {% block checkout_shipping %}
+                <fieldset id="step-shipping" class="card p-4 sm:p-6">
+                    <legend class="float-left mb-5 flex w-full items-center gap-3 text-h3 font-semibold">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-50 text-sm font-bold text-accent-700" aria-hidden="true">2</span>{{ 'checkout.step.shipping'|trans }}
+                    </legend>
+                    <div class="clear-left">{{ form_widget(form.shippingMethod) }}{{ form_errors(form.shippingMethod) }}</div>
+                </fieldset>
+            {% endblock %}
+
+            {% block checkout_payment %}
+                <fieldset id="step-payment" class="card p-4 sm:p-6">
+                    <legend class="float-left mb-5 flex w-full items-center gap-3 text-h3 font-semibold">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-50 text-sm font-bold text-accent-700" aria-hidden="true">3</span>{{ 'checkout.step.payment'|trans }}
+                    </legend>
+                    <div class="clear-left">
+                        {{ form_widget(form.paymentMethod) }}{{ form_errors(form.paymentMethod) }}
+                        <div class="mt-5">{{ form_row(form.customerNote) }}</div>
+                        {# Recalculates shipping and totals; clicked by the checkout controller, so hidden with JavaScript. #}
+                        <div>{{ form_widget(form.update, {attr: {class: 'btn-secondary [.js_&]:hidden', 'data-checkout-target': 'update'}}) }}</div>
+                    </div>
+                </fieldset>
+            {% endblock %}
+        </div>
+
+        {% block checkout_review %}
+            {# § 312j BGB: the complete summary sits directly above the order button and is never collapsed. #}
+            <aside id="step-review" aria-labelledby="review-heading" class="card space-y-4 p-4 sm:p-6 lg:sticky lg:top-36">
+                <h2 id="review-heading" class="flex items-center gap-3 text-h3 font-semibold">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-50 text-sm font-bold text-accent-700" aria-hidden="true">4</span>{{ 'checkout.step.review'|trans }}
+                </h2>
+                <ul class="divide-y divide-line text-sm">
+                    {% for line in totals.lines %}
+                        {% set image = line.variant.displayImage %}
+                        <li class="flex items-center gap-3 py-3">
+                            <span class="relative h-14 w-14 shrink-0 overflow-hidden rounded-control border border-line bg-white">
+                                {% if image %}<img src="{{ image.path|imagine_filter('thumb') }}" width="160" height="160" alt="" loading="lazy" class="h-full w-full object-contain">{% endif %}
+                            </span>
+                            <span class="min-w-0 flex-1">{{ line.quantity }} × {{ line.name }}{% if line.variantLabel %}<br><span class="text-muted">{{ line.variantLabel }}</span>{% endif %}</span>
+                            <span class="whitespace-nowrap font-medium">{{ display_price(line.total, line.taxRate)|money }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                {{ include('storefront/cart/_totals.html.twig') }}
+                {% for error in totals.errors %}<p class="alert-error" role="alert">{{ error|trans }}</p>{% endfor %}
+
+                <div class="border-t border-line pt-4">
+                    {{ form_row(form.acceptTerms, {label: 'checkout.accept_terms'|trans({terms: path('legal_terms'), withdrawal: path('legal_withdrawal'), privacy: path('legal_privacy')})}) }}
+                    {% if form.digitalConsent is defined %}{{ form_row(form.digitalConsent) }}{% endif %}
+                </div>
+
+                {# § 312j BGB: the button must say exactly „Zahlungspflichtig bestellen“ (en: "Order with obligation to pay"). #}
+                {{ form_widget(form.place) }}
+                <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-caption">
+                    <li><a href="{{ path('legal_terms') }}" class="text-muted">{{ 'legal.type.terms'|trans }}</a></li>
+                    <li><a href="{{ path('legal_withdrawal') }}" class="text-muted">{{ 'legal.type.withdrawal'|trans }}</a></li>
+                    <li><a href="{{ path('legal_privacy') }}" class="text-muted">{{ 'legal.type.privacy'|trans }}</a></li>
+                    <li><a href="{{ path('legal_shipping_payment') }}" class="text-muted">{{ 'legal.type.shipping_payment'|trans }}</a></li>
+                </ul>
+                <p class="text-center text-caption text-muted">{{ 'checkout.change_hint'|trans }} <a href="{{ path('cart_show') }}">{{ 'cart.title'|trans }}</a></p>
+            </aside>
+        {% endblock %}
     {{ form_end(form) }}
 </div>
 {% endblock %}
+
+{% macro address(form) %}
+    <div class="grid gap-x-4 sm:grid-cols-6">
+        <div class="sm:col-span-6">{{ form_row(form.company) }}</div>
+        <div class="sm:col-span-3">{{ form_row(form.firstName) }}</div>
+        <div class="sm:col-span-3">{{ form_row(form.lastName) }}</div>
+        <div class="sm:col-span-6">{{ form_row(form.street) }}</div>
+        <div class="sm:col-span-6">{{ form_row(form.addition) }}</div>
+        <div class="sm:col-span-2">{{ form_row(form.postalCode) }}</div>
+        <div class="sm:col-span-4">{{ form_row(form.city) }}</div>
+        <div class="sm:col-span-3">{{ form_row(form.countryCode) }}</div>
+        <div class="sm:col-span-3">{{ form_row(form.phone) }}</div>
+    </div>
+{% endmacro %}

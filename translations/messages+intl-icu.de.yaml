@@ -525,6 +525,7 @@ cart:
     add: 'In den Warenkorb'
     added: 'Der Artikel wurde in den Warenkorb gelegt.'
     continue_shopping: 'Weiter einkaufen'
+    decrease: 'Menge verringern'
     discount: Rabatt
     empty: 'Ihr Warenkorb ist leer.'
     error:
@@ -538,6 +539,7 @@ cart:
         unavailable: 'Dieser Artikel ist nicht verfügbar.'
     go_to_cart: 'Zum Warenkorb'
     included_vat: 'enthaltene MwSt. {rate} %'
+    increase: 'Menge erhöhen'
     items: 'Artikel im Warenkorb'
     mini_label: '{count, plural, =0 {Warenkorb (leer)} one {Warenkorb (# Artikel)} other {Warenkorb (# Artikel)}}'
     quantity: Menge
@@ -557,6 +559,7 @@ checkout:
     change_hint: 'Artikel oder Mengen ändern:'
     different_shipping_address: 'Abweichende Lieferadresse (auch Packstation)'
     digital_consent: 'Ich stimme ausdrücklich zu, dass mit der Bereitstellung der digitalen Inhalte vor Ablauf der Widerrufsfrist begonnen wird. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.'
+    edit_cart: 'Warenkorb bearbeiten'
     email: E-Mail-Adresse
     email_help: 'An diese Adresse senden wir die Bestellbestätigung.'
     error:
@@ -578,6 +581,7 @@ checkout:
         review: 'Prüfen und bestellen'
         shipping: Versand
     steps: 'Schritte der Bestellung'
+    summary_toggle: 'Bestellübersicht anzeigen'
     title: Kasse
     update: Aktualisieren
 consent:
@@ -746,6 +750,9 @@ flash:
 footer:
     legal: Rechtliches
     lucid: 'Verpackungsregister LUCID: {number}'
+    newsletter_placeholder: 'Ihre E-Mail-Adresse'
+    newsletter_teaser: 'Neuheiten und Angebote – höchstens einmal im Monat.'
+    payment_methods: Zahlungsarten
     prices: Preise
     service: Service
 history:
@@ -771,6 +778,7 @@ history:
     withdrawal_declared: 'Widerruf erklärt ({items} Positionen)'
 home:
     categories: Kategorien
+    explore: Entdecken
     featured: 'Unsere Empfehlungen'
     hero_cta: 'Jetzt stöbern'
     hero_text: 'Kleidung, Zubehör und digitale Produkte – direkt vom Händler, sicher bezahlt und schnell geliefert.'
@@ -778,6 +786,9 @@ home:
     meta_description: 'Willkommen bei {shop} – entdecken Sie unser Sortiment.'
     newest: 'Neu im Shop'
     title: Online-Shop
+    usp_payment: 'Sichere, verschlüsselte Zahlung'
+    usp_withdrawal: '14 Tage Widerrufsrecht'
+    usps: 'Unsere Leistungen'
 install:
     admin: 'Erster Administrator'
     admin_email: 'E-Mail-Adresse (Login)'
@@ -838,15 +849,22 @@ listing:
     count: '{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}'
     empty: 'In dieser Auswahl gibt es leider keine Produkte.'
     filter:
+        active: 'Aktive Filter'
         all: Alle
         apply: Anwenden
+        button: '{count, plural, =0 {Filter} other {Filter (#)}}'
+        close: 'Filter schließen'
         manufacturer: Hersteller
         price: 'Preis (€)'
         price_max: Höchstpreis
         price_min: Mindestpreis
+        remove: 'Filter entfernen'
         reset: Zurücksetzen
+        reset_all: 'Alle zurücksetzen'
+        show_results: 'Ergebnisse anzeigen'
         title: Filter
     sort:
+        apply: Sortieren
         default: Empfehlung
         label: 'Sortieren nach'
         name: 'Name A–Z'
@@ -865,9 +883,16 @@ nav:
     categories: Kategorien
     home: Startseite
     language: Sprache
+    language_de: Deutsch
+    language_en: English
     login: Anmelden
     logout: Abmelden
+    menu: Menü
+    menu_close: 'Menü schließen'
+    menu_open: 'Menü öffnen'
     service: Service-Navigation
+    show_all: 'Alles in {name}'
+    submenu: 'Unterkategorien von {name}'
 newsletter:
     check_mail: 'Fast geschafft: Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail an {email}.'
     check_mail_short: 'Bitte bestätigen Sie Ihre Anmeldung über den Link in der E-Mail.'
@@ -928,6 +953,7 @@ pagination:
     label: Seitennavigation
     next: Weiter
     page: 'Seite {page}'
+    page_of: 'Seite {page} von {pages}'
     previous: Zurück
 payment:
     cancelled_by_customer: 'Die Zahlung wurde abgebrochen. Sie können es erneut versuchen.'
@@ -995,6 +1021,7 @@ price:
     excl_vat: 'zzgl. MwSt.'
     from: ab
     incl_vat: 'inkl. MwSt.'
+    instead: statt
     lowest_30_days: 'Niedrigster Preis der letzten 30 Tage: {price}'
     on_request: 'Preis auf Anfrage'
     plus_shipping: 'zzgl. Versandkosten'
@@ -1007,12 +1034,16 @@ price:
     tiers: Staffelpreise
     vat_note_footer: 'Alle Preise inkl. gesetzlicher MwSt. zzgl. Versandkosten.'
 product:
+    badge_digital: Digital
+    badge_new: Neu
     combination_unavailable: 'Diese Kombination ist leider nicht verfügbar.'
     description: Beschreibung
     gallery: Produktbilder
     image_n: 'Bild {n} anzeigen'
     properties: Eigenschaften
     related: 'Passend dazu'
+    shipping_info: 'Versandkosten und Lieferzeiten'
+    shipping_returns: 'Versand & Rückgabe'
     sku: Artikelnummer
     type:
         digital: Digital
@@ -1096,6 +1127,8 @@ stock:
     notify_title: 'Benachrichtigen, wenn verfügbar'
     only_n_left: '{count, plural, one {Nur noch # Stück verfügbar} other {Nur noch # Stück verfügbar}}'
     unavailable: 'Derzeit nicht verfügbar'
+toast:
+    close: 'Hinweis schließen'
 wishlist:
     added: 'Der Artikel wurde auf Ihren Merkzettel gesetzt.'
     empty: 'Ihr Merkzettel ist leer.'

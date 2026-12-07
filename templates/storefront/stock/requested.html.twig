@@ -2,13 +2,13 @@
 {% block title %}{{ 'stock.notify_title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 {% block body %}
-<div class="container-shop max-w-xl py-10">
-    <h1 class="text-2xl font-bold">{{ 'stock.notify_title'|trans }}</h1>
+<div class="container-shop max-w-xl py-8 sm:py-12">
+    <h1 class="heading-1">{{ 'stock.notify_title'|trans }}</h1>
     {% if error %}
-        <p class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">{{ error|trans }}</p>
+        <p class="mt-4 alert-error" role="alert">{{ error|trans }}</p>
     {% else %}
         <p class="mt-3" role="status">{{ 'stock.notify_check_mail'|trans({email: email}) }}</p>
     {% endif %}
-    <p class="mt-6"><a href="{{ path('home') }}">{{ 'nav.home'|trans }}</a></p>
+    <p class="mt-6"><a href="{{ path('home') }}" class="btn-secondary no-underline">{{ 'nav.home'|trans }}</a></p>
 </div>
 {% endblock %}

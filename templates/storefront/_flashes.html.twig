@@ -1,11 +1,13 @@
+{% import 'storefront/_macros.html.twig' as m %}
 {# Flashes only exist with a session – reading them otherwise would make every page private (uncacheable). #}
 {% set flashes = app.request.hasPreviousSession ? app.flashes : [] %}
 {% if flashes is not empty %}
     <div class="container-shop mt-4 space-y-2" role="status" aria-live="polite">
         {% for type, messages in flashes %}
             {% for message in messages %}
-                <div class="rounded-lg border px-4 py-3 text-sm {{ type == 'error' ? 'border-red-200 bg-red-50 text-red-900' : (type == 'warning' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-green-200 bg-green-50 text-green-900') }}">
-                    {{ message|trans }}
+                <div class="{{ {error: 'alert-error', warning: 'alert-warning', info: 'alert-info'}[type] ?? 'alert-success' }}">
+                    {{ m.icon(type == 'error' or type == 'warning' ? 'close' : 'check', 'mt-0.5 h-4 w-4 shrink-0') }}
+                    <span>{{ message|trans }}</span>
                 </div>
             {% endfor %}
         {% endfor %}

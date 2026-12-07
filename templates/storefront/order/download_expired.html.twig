@@ -2,8 +2,8 @@
 {% block title %}{{ 'download.expired_title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 {% block body %}
-<div class="container-shop max-w-xl py-10">
-    <h1 class="text-2xl font-bold">{{ 'download.expired_title'|trans }}</h1>
+<div class="container-shop max-w-xl py-8 sm:py-12">
+    <h1 class="heading-1">{{ 'download.expired_title'|trans }}</h1>
     <p class="mt-3">{{ (limitReached|default(false) ? 'download.limit_reached' : 'download.expired_text')|trans({email: shop_settings().contactEmail}) }}</p>
 </div>
 {% endblock %}

@@ -2,100 +2,124 @@
 {% set variant = this.selectedVariant %}
 {% set price = this.price %}
 {% set available = this.available %}
-{% set locale = app.request.locale %}
-<div {{ attributes }} class="space-y-5" data-loading="addClass(opacity-60)">
-    <div>
-        {% if price %}
-            <p class="text-3xl font-bold {{ price.compareAt ? 'text-sale' : 'text-ink' }}">
-                <span class="sr-only">{{ 'price.current'|trans }}: </span>{{ display_price(price.amount, this.taxRate)|money }}
-            </p>
-            {% if price.compareAt %}
-                <p class="mt-1 text-sm text-muted">
-                    {{ 'price.compare_at_label'|trans }}: <span class="line-through">{{ display_price(price.compareAt, this.taxRate)|money }}</span>
-                    {% set lowest = this.lowestPrice %}
-                    {% if lowest %}<br>{{ 'price.lowest_30_days'|trans({price: lowest|money}) }}{% endif %}
-                </p>
-            {% endif %}
-            {% if price.tiers %}
-                <table class="mt-3 text-sm">
-                    <caption class="sr-only">{{ 'price.tiers'|trans }}</caption>
-                    <thead class="sr-only"><tr><th scope="col">{{ 'price.tier_quantity'|trans }}</th><th scope="col">{{ 'price.tier_price'|trans }}</th></tr></thead>
-                    <tbody>
-                        {% for tier in price.tiers %}
-                            <tr><td class="pr-4 text-muted">{{ 'price.tier_from'|trans({count: tier.minQuantity}) }}</td><td class="font-semibold">{{ display_price(tier.amount, this.taxRate)|money }}</td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            {% endif %}
-            {% set basePrice = this.basePrice %}
-            {% if basePrice %}
-                <p class="mt-1 text-sm text-muted">{{ 'price.base_price_content'|trans({content: basePrice.contentLabel, unit: basePrice.unit.symbol, price: basePrice.price|money}) }}</p>
-            {% endif %}
-            {% block price_notes %}
-                <p class="mt-1 text-xs text-muted">
-                    {{ (shop_settings().smallBusiness ? 'price.small_business_note' : (net_prices() ? 'price.excl_vat' : 'price.incl_vat'))|trans }}
-                    {% if this.product.type.requiresShipping %}<a href="{{ path('legal_shipping_payment') }}" class="text-muted underline" data-turbo-frame="_top">{{ 'price.plus_shipping'|trans }}</a>{% endif %}
-                </p>
-            {% endblock %}
-        {% else %}
-            <p class="text-muted">{{ 'price.on_request'|trans }}</p>
-        {% endif %}
-    </div>
-
-    {% for group in this.optionGroups %}
-        <fieldset>
-            <legend class="text-sm font-semibold">
-                {{ group.name }}{% for v in group.values|filter(v => v.selected) %}: <span class="font-normal">{{ v.label }}</span>{% endfor %}
-            </legend>
-            <div class="mt-2 flex flex-wrap gap-2">
-                {% for value in group.values %}
-                    {% set inputId = 'opt-' ~ group.id ~ '-' ~ value.id %}
-                    <input id="{{ inputId }}" type="radio" class="peer/opt sr-only" name="selection[{{ group.id }}]" value="{{ value.id }}"
-                           data-model="selection[{{ group.id }}]" {{ value.selected ? 'checked' }}>
-                    {% if group.type == 'color' %}
-                        <label for="{{ inputId }}" title="{{ value.label }}"
-                               class="relative block h-10 w-10 cursor-pointer rounded-full border-2 {{ value.selected ? 'border-accent-600 ring-2 ring-accent-200' : 'border-line' }} {{ value.available ? '' : 'opacity-40' }}"
-                               style="background-color: {{ value.color|default('#ccc') }}">
-                            <span class="sr-only">{{ value.label }}{% if not value.available %} ({{ 'stock.unavailable'|trans }}){% endif %}</span>
-                        </label>
-                    {% else %}
-                        <label for="{{ inputId }}"
-                               class="cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium {{ value.selected ? 'border-accent-600 bg-accent-50 text-accent-800' : 'border-line text-ink hover:border-gray-400' }} {{ value.available ? '' : 'text-muted line-through decoration-1' }}">
-                            {{ value.label }}{% if not value.available %}<span class="sr-only"> ({{ 'stock.unavailable'|trans }})</span>{% endif %}
-                        </label>
+{% set buyable = variant and price and (available is null or available > 0) %}
+<div {{ attributes }} class="space-y-6 transition-opacity" data-loading="addClass(opacity-60)">
+    {% block price_block %}
+        <div>
+            {% if price %}
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="text-h2 font-bold {{ price.compareAt ? 'text-sale' : 'text-ink' }}">
+                        <span class="sr-only">{{ 'price.current'|trans }}: </span>{{ display_price(price.amount, this.taxRate)|money }}
+                    </span>
+                    {% if price.compareAt %}
+                        <span class="text-muted">{{ 'price.compare_at_label'|trans }} <s>{{ display_price(price.compareAt, this.taxRate)|money }}</s></span>
+                        {{ m.badge('price.sale_badge'|trans, 'sale') }}
                     {% endif %}
-                {% endfor %}
-            </div>
-            <noscript>
-                <p class="mt-2 text-xs">
-                    {% for value in group.values|filter(v => v.variantId) %}
-                        <a href="?variant={{ value.variantId }}" class="mr-2">{{ value.label }}</a>
-                    {% endfor %}
                 </p>
-            </noscript>
-        </fieldset>
-    {% endfor %}
+                {% if price.compareAt %}
+                    {% set lowest = this.lowestPrice %}
+                    {% if lowest %}<p class="mt-1 text-caption text-muted">{{ 'price.lowest_30_days'|trans({price: display_price(lowest, this.taxRate)|money}) }}</p>{% endif %}
+                {% endif %}
+                {% set basePrice = this.basePrice %}
+                {% if basePrice %}
+                    <p class="mt-1 text-sm text-muted">{{ 'price.base_price_content'|trans({content: basePrice.contentLabel, unit: basePrice.unit.symbol, price: basePrice.price|money}) }}</p>
+                {% endif %}
+                {% block price_notes %}
+                    <p class="mt-1 text-caption text-muted">
+                        {{ (shop_settings().smallBusiness ? 'price.small_business_note' : (net_prices() ? 'price.excl_vat' : 'price.incl_vat'))|trans }}
+                        {% if this.product.type.requiresShipping %}<a href="{{ path('legal_shipping_payment') }}" class="text-muted underline" data-turbo-frame="_top">{{ 'price.plus_shipping'|trans }}</a>{% endif %}
+                    </p>
+                {% endblock %}
+                {% if price.tiers %}
+                    <table class="mt-4 w-full max-w-xs overflow-hidden rounded-control text-sm ring-1 ring-line">
+                        <caption class="mb-1 text-left text-caption font-semibold text-ink">{{ 'price.tiers'|trans }}</caption>
+                        <thead class="sr-only"><tr><th scope="col">{{ 'price.tier_quantity'|trans }}</th><th scope="col">{{ 'price.tier_price'|trans }}</th></tr></thead>
+                        <tbody class="divide-y divide-line">
+                            {% for tier in price.tiers %}
+                                <tr><td class="px-3 py-2 text-muted">{{ 'price.tier_from'|trans({count: tier.minQuantity}) }}</td><td class="px-3 py-2 text-right font-semibold">{{ display_price(tier.amount, this.taxRate)|money }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            {% else %}
+                <p class="text-muted">{{ 'price.on_request'|trans }}</p>
+            {% endif %}
+        </div>
+    {% endblock %}
+
+    {% block options %}
+        {% for group in this.optionGroups %}
+            <fieldset>
+                <legend class="text-sm font-semibold">
+                    {{ group.name }}{% for v in group.values|filter(v => v.selected) %}: <span class="font-normal text-muted">{{ v.label }}</span>{% endfor %}
+                </legend>
+                <div class="mt-2 flex flex-wrap gap-2">
+                    {% for value in group.values %}
+                        {% set input %}<input type="radio" class="sr-only" name="selection[{{ group.id }}]" value="{{ value.id }}" data-model="selection[{{ group.id }}]" {{ value.selected ? 'checked' }}>{% endset %}
+                        {% if group.type == 'color' %}
+                            <label title="{{ value.label }}"
+                                   class="relative grid h-11 w-11 cursor-pointer place-items-center rounded-full ring-offset-2 transition has-[:checked]:ring-2 has-[:checked]:ring-accent-600 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent-600 {{ value.available ? '' : 'opacity-40' }}">
+                                {{ input }}
+                                <span class="h-9 w-9 rounded-full border border-black/10" style="background-color: {{ value.color|default('#ccc') }}" aria-hidden="true"></span>
+                                {% if not value.available %}<span class="absolute h-0.5 w-10 rotate-45 bg-ink/60" aria-hidden="true"></span>{% endif %}
+                                <span class="sr-only">{{ value.label }}{% if not value.available %} ({{ 'stock.unavailable'|trans }}){% endif %}</span>
+                            </label>
+                        {% else %}
+                            <label class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-control border border-line-strong bg-white px-4 text-sm font-medium text-ink transition hover:border-ink has-[:checked]:border-accent-600 has-[:checked]:bg-accent-50 has-[:checked]:text-accent-800 has-[:checked]:ring-1 has-[:checked]:ring-accent-600 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-600 {{ value.available ? '' : 'border-dashed text-muted line-through decoration-1' }}">
+                                {{ input }}
+                                {{ value.label }}{% if not value.available %}<span class="sr-only"> ({{ 'stock.unavailable'|trans }})</span>{% endif %}
+                            </label>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <noscript>
+                    <p class="mt-2 text-xs">
+                        {% for value in group.values|filter(v => v.variantId) %}
+                            <a href="?variant={{ value.variantId }}" class="mr-2">{{ value.label }}</a>
+                        {% endfor %}
+                    </p>
+                </noscript>
+            </fieldset>
+        {% endfor %}
+    {% endblock %}
 
     {% if variant %}
-        <p class="text-sm {{ available is null or available > 0 ? 'text-success' : 'text-sale' }}" role="status">
-            {% if available is null %}
-                {{ (this.product.type.value == 'digital' ? 'stock.instant_download' : 'stock.available')|trans }}
-            {% elseif available > 0 %}
-                {{ available <= 5 ? 'stock.only_n_left'|trans({count: available}) : 'stock.available'|trans }}
-            {% else %}
-                {{ 'stock.unavailable'|trans }}
+        <div class="space-y-1">
+            {% set inStock = available is null or available > 0 %}
+            <p class="text-sm font-medium {{ inStock ? (available is not null and available <= 5 ? 'text-warning' : 'text-success') : 'text-sale' }}" role="status">
+                <span class="mr-1.5 inline-block h-2 w-2 rounded-full bg-current align-middle" aria-hidden="true"></span>
+                {%- if available is null -%}
+                    {{ (this.product.type.value == 'digital' ? 'stock.instant_download' : 'stock.available')|trans }}
+                {%- elseif available > 0 -%}
+                    {{ available <= 5 ? 'stock.only_n_left'|trans({count: available}) : 'stock.available'|trans }}
+                {%- else -%}
+                    {{ 'stock.unavailable'|trans }}
+                {%- endif -%}
+            </p>
+            {% if this.product.type.requiresShipping %}
+                <p class="flex items-center gap-1.5 text-sm text-muted">{{ m.icon('truck', 'h-4 w-4 shrink-0') }}{{ delivery_time(this.product, inStock) }}</p>
             {% endif %}
-        </p>
-        {% if this.product.type.requiresShipping %}
-            <p class="text-sm text-muted">{{ delivery_time(this.product, available is null or available > 0) }}</p>
-        {% endif %}
+        </div>
 
         {% block add_to_cart %}
             {{ include('components/Catalog/_add_to_cart.html.twig', {variant: variant, available: available}, ignore_missing = true) }}
         {% endblock %}
 
-        <p class="text-xs text-muted">{{ 'product.sku'|trans }}: {{ variant.sku }}{% if variant.ean %} · EAN {{ variant.ean }}{% endif %}</p>
+        <p class="text-caption text-muted">{{ 'product.sku'|trans }}: {{ variant.sku }}{% if variant.ean %} · EAN {{ variant.ean }}{% endif %}</p>
     {% else %}
-        <p class="text-sm text-sale" role="status">{{ 'product.combination_unavailable'|trans }}</p>
+        <p class="alert-warning" role="status">{{ 'product.combination_unavailable'|trans }}</p>
     {% endif %}
+
+    {% block sticky_cta %}
+        {% if buyable %}
+            {# Mobile: appears once the add-to-cart button has scrolled away (sticky-cta controller on the page). #}
+            <div class="fixed inset-x-0 bottom-0 z-30 hidden items-center gap-3 border-t border-line bg-white px-4 py-3 shadow-overlay max-lg:[[data-cta-visible]_&]:flex">
+                <p class="min-w-0 flex-1 leading-tight">
+                    <span class="block text-lg font-bold {{ price.compareAt ? 'text-sale' : 'text-ink' }}">{{ display_price(price.amount, this.taxRate)|money }}</span>
+                    <span class="block truncate text-caption text-muted">{{ (net_prices() ? 'price.excl_vat' : 'price.incl_vat')|trans }}</span>
+                </p>
+                <button type="submit" form="add-to-cart-form" class="btn-primary">{{ m.icon('cart') }}{{ 'cart.add'|trans }}</button>
+            </div>
+        {% endif %}
+    {% endblock %}
 </div>

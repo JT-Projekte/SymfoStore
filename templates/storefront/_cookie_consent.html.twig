@@ -1,18 +1,19 @@
-{# Shown by the cookie-consent Stimulus controller until a decision is stored. #}
+{# Shown by the cookie-consent Stimulus controller until a decision is stored. Mobile: bottom sheet. #}
 <section data-cookie-consent-target="banner" hidden role="dialog" aria-modal="false" aria-labelledby="consent-title"
-         class="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white p-4 shadow-2xl sm:inset-x-auto sm:bottom-4 sm:right-4 sm:max-w-md sm:rounded-xl sm:border">
+         class="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] animate-sheet-up overflow-y-auto rounded-t-2xl border-t border-line bg-white p-5 shadow-overlay sm:inset-x-auto sm:bottom-4 sm:right-4 sm:max-w-md sm:rounded-card sm:border">
+    <span class="mx-auto -mt-2 mb-3 block h-1 w-10 rounded-pill bg-line-strong sm:hidden" aria-hidden="true"></span>
     <h2 id="consent-title" class="text-base font-semibold">{{ 'consent.title'|trans }}</h2>
     <p class="mt-2 text-sm text-muted">{{ 'consent.text'|trans }} <a href="{{ path('legal_privacy') }}">{{ 'legal.type.privacy'|trans }}</a></p>
-    <fieldset class="mt-3 space-y-2 text-sm">
+    <fieldset class="mt-3 flex flex-wrap gap-x-5 text-sm">
         <legend class="sr-only">{{ 'consent.categories'|trans }}</legend>
-        <div class="flex items-center gap-2"><input id="consent-necessary" type="checkbox" checked disabled class="h-4 w-4"><label for="consent-necessary">{{ 'consent.necessary'|trans }}</label></div>
-        <div class="flex items-center gap-2"><input id="consent-statistics" type="checkbox" data-cookie-consent-target="statistics" class="h-4 w-4 rounded border-gray-400 text-accent-600"><label for="consent-statistics">{{ 'consent.statistics'|trans }}</label></div>
-        <div class="flex items-center gap-2"><input id="consent-marketing" type="checkbox" data-cookie-consent-target="marketing" class="h-4 w-4 rounded border-gray-400 text-accent-600"><label for="consent-marketing">{{ 'consent.marketing'|trans }}</label></div>
+        <label for="consent-necessary" class="flex min-h-11 items-center gap-2 text-muted"><input id="consent-necessary" type="checkbox" checked disabled class="form-check">{{ 'consent.necessary'|trans }}</label>
+        <label for="consent-statistics" class="flex min-h-11 cursor-pointer items-center gap-2"><input id="consent-statistics" type="checkbox" data-cookie-consent-target="statistics" class="form-check text-accent-600">{{ 'consent.statistics'|trans }}</label>
+        <label for="consent-marketing" class="flex min-h-11 cursor-pointer items-center gap-2"><input id="consent-marketing" type="checkbox" data-cookie-consent-target="marketing" class="form-check text-accent-600">{{ 'consent.marketing'|trans }}</label>
     </fieldset>
-    <div class="mt-4 flex flex-wrap gap-2">
-        {# Equal visual weight for "necessary only" and "accept all" (no dark patterns). #}
-        <button type="button" class="btn-secondary" data-action="cookie-consent#necessaryOnly">{{ 'consent.necessary_only'|trans }}</button>
-        <button type="button" class="btn-secondary" data-action="cookie-consent#saveSelection">{{ 'consent.save_selection'|trans }}</button>
+    {# Equal visual weight for "necessary only" and "accept all" (no dark patterns). #}
+    <div class="mt-4 grid grid-cols-2 gap-2">
+        <button type="button" class="btn-primary" data-action="cookie-consent#necessaryOnly">{{ 'consent.necessary_only'|trans }}</button>
         <button type="button" class="btn-primary" data-action="cookie-consent#acceptAll">{{ 'consent.accept_all'|trans }}</button>
+        <button type="button" class="btn-ghost col-span-2" data-action="cookie-consent#saveSelection">{{ 'consent.save_selection'|trans }}</button>
     </div>
 </section>

@@ -19,103 +19,150 @@
 {% block body %}
     {{ include('storefront/_breadcrumbs.html.twig', {items: breadcrumbs|map(c => {name: c.name(locale), url: category_url(c, locale)})|merge([{name: translation.name}])}) }}
 
-    <div class="container-shop mt-6 grid gap-10 lg:grid-cols-2">
-        <section aria-label="{{ 'product.gallery'|trans }}" data-controller="gallery">
-            <div class="aspect-square overflow-hidden rounded-xl border border-line bg-white p-4">
-                {% if cover %}
-                    <img data-gallery-target="main" src="{{ cover.path|imagine_filter('detail') }}"
-                         srcset="{{ cover.path|imagine_filter('detail') }} 800w, {{ cover.path|imagine_filter('detail_2x') }} 1600w"
-                         sizes="(min-width: 1024px) 50vw, 100vw" width="800" height="800"
-                         alt="{{ cover.alt ?: translation.name }}" fetchpriority="high" class="h-full w-full object-contain">
-                {% else %}
-                    {{ m.image(null, translation.name) }}
-                {% endif %}
-            </div>
-            {% if product.media|length > 1 %}
-                <ul class="mt-3 grid grid-cols-5 gap-2">
-                    {% for item in product.media %}
-                        <li>
-                            <a href="{{ item.media.path|imagine_filter('detail_2x') }}" data-gallery-target="thumb" data-action="gallery#show"
-                               data-src="{{ item.media.path|imagine_filter('detail') }}"
-                               data-srcset="{{ item.media.path|imagine_filter('detail') }} 800w, {{ item.media.path|imagine_filter('detail_2x') }} 1600w"
-                               data-alt="{{ item.media.alt ?: translation.name }}" aria-current="{{ loop.first ? 'true' : 'false' }}"
-                               class="block aspect-square overflow-hidden rounded-lg border border-line bg-white p-1 aria-[current=true]:border-accent-600">
-                                <img src="{{ item.media.path|imagine_filter('thumb') }}" width="160" height="160" loading="lazy" alt="{{ 'product.image_n'|trans({n: loop.index}) }}" class="h-full w-full object-contain">
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-        </section>
-
-        <section aria-labelledby="product-title">
-            {% if product.manufacturer %}<p class="text-sm uppercase tracking-wide text-muted">{{ product.manufacturer.name }}</p>{% endif %}
-            <h1 id="product-title" class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{{ translation.name }}</h1>
-            {% if translation.shortDescription %}<p class="mt-3 text-muted">{{ translation.shortDescription }}</p>{% endif %}
-
-            <div class="mt-6">
-                {{ component('Catalog:ProductBuyBox', {product: product, variantId: preselectedVariant}) }}
-                <form method="post" action="{{ path('wishlist_toggle', {productId: product.id}) }}" class="mt-3" data-turbo="false">
-                    <input type="hidden" name="_token" value="{{ csrf_token('wishlist') }}" data-controller="csrf-protection">
-                    <button type="submit" class="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
-                        {{ 'wishlist.toggle'|trans }}
-                    </button>
-                </form>
-            </div>
-        </section>
-    </div>
-
-    <div class="container-shop mt-12 grid gap-10 lg:grid-cols-3">
-        {% if translation.description %}
-            <section class="lg:col-span-2" aria-labelledby="product-description">
-                <h2 id="product-description" class="text-xl font-semibold">{{ 'product.description'|trans }}</h2>
-                <div class="prose-shop mt-3">{{ translation.description|sanitize_html('app.rich_text') }}</div>
-            </section>
-        {% endif %}
-        {% if product.propertyValues is not empty %}
-            <section aria-labelledby="product-properties">
-                <h2 id="product-properties" class="text-xl font-semibold">{{ 'product.properties'|trans }}</h2>
-                <dl class="mt-3 divide-y divide-line rounded-lg border border-line text-sm">
-                    {% for value in product.propertyValues %}
-                        <div class="grid grid-cols-2 gap-2 px-4 py-2">
-                            <dt class="text-muted">{{ value.property.name(locale) }}</dt>
-                            <dd>{{ value.value(locale) }}</dd>
+    <div class="container-shop mt-4 grid gap-6 sm:mt-6 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12" data-controller="sticky-cta">
+        {% block product_gallery %}
+            <section aria-label="{{ 'product.gallery'|trans }}" data-controller="gallery" class="min-w-0">
+                {% set media = product.media %}
+                {% if media is not empty %}
+                    <ul data-gallery-target="track" tabindex="0" aria-label="{{ 'product.gallery'|trans }}"
+                        class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-card border border-line bg-white">
+                        {% for item in media %}
+                            <li id="slide-{{ loop.index }}" data-gallery-target="slide" class="aspect-square w-full shrink-0 snap-center snap-always p-4 sm:p-6">
+                                <img src="{{ item.media.path|imagine_filter('detail') }}"
+                                     srcset="{{ item.media.path|imagine_filter('detail') }} 800w, {{ item.media.path|imagine_filter('detail_2x') }} 1600w"
+                                     sizes="(min-width: 1024px) 50vw, 100vw" width="800" height="800"
+                                     alt="{{ item.media.alt ?: translation.name }}"
+                                     {{ loop.first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' }}
+                                     class="h-full w-full object-contain">
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    {% if media|length > 1 %}
+                        <div class="mt-2 flex justify-center lg:hidden">
+                            {% for item in media %}
+                                <a href="#slide-{{ loop.index }}" data-gallery-target="dot" data-index="{{ loop.index0 }}" data-action="gallery#show"
+                                   aria-current="{{ loop.first ? 'true' : 'false' }}" class="group flex h-11 w-7 items-center justify-center">
+                                    <span class="h-2 w-2 rounded-full bg-line-strong transition-all group-aria-[current=true]:w-5 group-aria-[current=true]:bg-accent-600" aria-hidden="true"></span>
+                                    <span class="sr-only">{{ 'product.image_n'|trans({n: loop.index}) }}</span>
+                                </a>
+                            {% endfor %}
                         </div>
-                    {% endfor %}
-                </dl>
+                        <ul class="mt-3 hidden grid-cols-5 gap-3 lg:grid">
+                            {% for item in media %}
+                                <li>
+                                    <a href="#slide-{{ loop.index }}" data-gallery-target="thumb" data-index="{{ loop.index0 }}" data-action="gallery#show"
+                                       aria-current="{{ loop.first ? 'true' : 'false' }}"
+                                       class="block aspect-square overflow-hidden rounded-control border-2 border-line bg-white p-1 transition hover:border-line-strong aria-[current=true]:border-accent-600">
+                                        <img src="{{ item.media.path|imagine_filter('thumb') }}" width="160" height="160" loading="lazy" alt="{{ 'product.image_n'|trans({n: loop.index}) }}" class="h-full w-full object-contain">
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% else %}
+                    <div class="aspect-square overflow-hidden rounded-card border border-line bg-white">{{ m.image(null, translation.name) }}</div>
+                {% endif %}
             </section>
-        {% endif %}
+        {% endblock %}
+
+        {% block product_buybox %}
+            <section aria-labelledby="product-title" class="min-w-0 md:sticky md:top-24 md:self-start lg:top-36">
+                {% if product.manufacturer %}<p class="eyebrow">{{ product.manufacturer.name }}</p>{% endif %}
+                <h1 id="product-title" class="heading-1 mt-1">{{ translation.name }}</h1>
+                {% set summary = review_summary(product) %}
+                {% if summary %}
+                    <a href="#reviews" class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm text-muted no-underline hover:text-ink">
+                        <span class="text-warning" aria-hidden="true">{% for i in 1..5 %}{{ i <= summary.average|round ? '★' : '☆' }}{% endfor %}</span>
+                        <span>{{ summary.average|format_number({fraction_digit: 1}) }} · {{ 'review.out_of_5'|trans({count: summary.count}) }}</span>
+                    </a>
+                {% endif %}
+                {% if translation.shortDescription %}<p class="mt-3 text-muted">{{ translation.shortDescription }}</p>{% endif %}
+
+                <div class="mt-5 sm:mt-6">
+                    {{ component('Catalog:ProductBuyBox', {product: product, variantId: preselectedVariant}) }}
+                    <form method="post" action="{{ path('wishlist_toggle', {productId: product.id}) }}" class="mt-2" data-turbo="false">
+                        <input type="hidden" name="_token" value="{{ csrf_token('wishlist') }}" data-controller="csrf-protection">
+                        <button type="submit" class="btn-ghost btn-sm -ml-3 text-muted hover:text-ink">
+                            {{ m.icon('heart', 'h-5 w-5') }}{{ 'wishlist.toggle'|trans }}
+                        </button>
+                    </form>
+                </div>
+                <div data-sticky-cta-target="anchor" class="h-px" aria-hidden="true"></div>
+            </section>
+        {% endblock %}
     </div>
 
-    {% set reviews = latest_reviews(product) %}
-    {% set summary = review_summary(product) %}
-    <section class="container-shop mt-12" aria-labelledby="reviews-title" id="reviews">
-        <h2 id="reviews-title" class="text-xl font-semibold">{{ 'review.title_section'|trans }}</h2>
-        {% if summary %}
-            <p class="mt-2"><span class="text-lg font-semibold">{{ summary.average|format_number({fraction_digit: 1}) }}</span> {{ 'review.out_of_5'|trans({count: summary.count}) }}</p>
-            <ul class="mt-4 space-y-4">
-                {% for review in reviews %}
-                    <li class="rounded-xl border border-line p-4">
-                        <p><span aria-hidden="true" class="text-amber-600">{% for i in 1..review.rating %}★{% endfor %}</span><span class="sr-only">{{ 'review.stars'|trans({count: review.rating}) }}</span>{% if review.title %} <strong>{{ review.title }}</strong>{% endif %}</p>
-                        <p class="mt-1 text-sm text-muted">{{ review.authorName }} · {{ review.createdAt|format_date('medium') }} · {{ 'review.verified'|trans }}</p>
-                        <p class="mt-2 whitespace-pre-line">{{ review.body }}</p>
-                        {% if review.reply %}<div class="mt-3 rounded-lg bg-surface p-3 text-sm"><p class="font-semibold">{{ 'review.reply'|trans({shop: shop_settings().shopName}) }}</p><p class="whitespace-pre-line">{{ review.reply }}</p></div>{% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p class="mt-2 text-muted">{{ 'review.none'|trans }}</p>
-        {% endif %}
-        <p class="mt-4 text-xs text-muted">{{ 'review.verification_note'|trans }}</p>
-    </section>
+    {% block product_details %}
+        <div class="container-shop section-gap">
+            <div data-controller="tabs" class="mx-auto max-w-4xl divide-y divide-line border-y border-line lg:divide-y-0 lg:border-y-0">
+                {% if translation.description %}
+                    <details id="product-description" class="accordion lg:pt-6" data-tabs-target="panel" open>
+                        <summary>{{ 'product.description'|trans }}</summary>
+                        <div class="prose-shop pb-6">{{ translation.description|sanitize_html('app.rich_text') }}</div>
+                    </details>
+                {% endif %}
+                {% if product.propertyValues is not empty %}
+                    <details id="product-properties" class="accordion lg:pt-6" data-tabs-target="panel">
+                        <summary>{{ 'product.properties'|trans }}</summary>
+                        <dl class="mb-6 divide-y divide-line overflow-hidden rounded-card border border-line text-sm">
+                            {% for value in product.propertyValues %}
+                                <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-3 odd:bg-surface-2">
+                                    <dt class="text-muted">{{ value.property.name(locale) }}</dt>
+                                    <dd class="font-medium">{{ value.value(locale) }}</dd>
+                                </div>
+                            {% endfor %}
+                        </dl>
+                    </details>
+                {% endif %}
+                <details id="product-shipping" class="accordion lg:pt-6" data-tabs-target="panel">
+                    <summary>{{ 'product.shipping_returns'|trans }}</summary>
+                    <ul class="space-y-3 pb-6 text-sm">
+                        {% if product.type.requiresShipping %}
+                            <li class="flex gap-3">{{ m.icon('truck', 'h-5 w-5 shrink-0 text-accent-600') }}<a href="{{ path('legal_shipping_payment') }}">{{ 'product.shipping_info'|trans }}</a></li>
+                        {% endif %}
+                        <li class="flex gap-3">{{ m.icon('return', 'h-5 w-5 shrink-0 text-accent-600') }}<a href="{{ path('legal_withdrawal') }}">{{ 'home.usp_withdrawal'|trans }}</a></li>
+                        <li class="flex gap-3">{{ m.icon('lock', 'h-5 w-5 shrink-0 text-accent-600') }}<span>{{ 'home.usp_payment'|trans }}: {{ payment_methods()|map(p => p.nameKey|trans)|join(', ') }}</span></li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    {% endblock %}
 
-    {% if related is not empty %}
-        <section class="container-shop mt-12" aria-labelledby="related-title">
-            <h2 id="related-title" class="text-xl font-semibold">{{ 'product.related'|trans }}</h2>
-            <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                {% for card in related %}{{ include('storefront/_product_card.html.twig', {card: card}) }}{% endfor %}
+    {% block product_reviews %}
+        {% set reviews = latest_reviews(product) %}
+        {% set summary = review_summary(product) %}
+        <section class="container-shop section-gap" aria-labelledby="reviews-title" id="reviews">
+            <div class="mx-auto max-w-4xl">
+                <h2 id="reviews-title" class="heading-2">{{ 'review.title_section'|trans }}</h2>
+                {% if summary %}
+                    <p class="mt-3 flex items-baseline gap-2">
+                        <span class="text-h2 font-bold">{{ summary.average|format_number({fraction_digit: 1}) }}</span>
+                        <span class="text-warning" aria-hidden="true">{% for i in 1..5 %}{{ i <= summary.average|round ? '★' : '☆' }}{% endfor %}</span>
+                        <span class="text-sm text-muted">{{ 'review.out_of_5'|trans({count: summary.count}) }}</span>
+                    </p>
+                    <ul class="mt-5 grid gap-4 md:grid-cols-2">
+                        {% for review in reviews %}
+                            <li class="card p-5">
+                                <p><span aria-hidden="true" class="text-warning">{% for i in 1..review.rating %}★{% endfor %}</span><span class="sr-only">{{ 'review.stars'|trans({count: review.rating}) }}</span>{% if review.title %} <strong>{{ review.title }}</strong>{% endif %}</p>
+                                <p class="mt-1 text-caption text-muted">{{ review.authorName }} · {{ review.createdAt|format_date('medium') }} · <span class="text-success">{{ 'review.verified'|trans }}</span></p>
+                                <p class="mt-3 whitespace-pre-line">{{ review.body }}</p>
+                                {% if review.reply %}<div class="mt-3 rounded-control bg-surface-2 p-3 text-sm"><p class="font-semibold">{{ 'review.reply'|trans({shop: shop_settings().shopName}) }}</p><p class="whitespace-pre-line">{{ review.reply }}</p></div>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="mt-2 text-muted">{{ 'review.none'|trans }}</p>
+                {% endif %}
+                <p class="mt-4 text-caption text-muted">{{ 'review.verification_note'|trans }}</p>
             </div>
         </section>
-    {% endif %}
+    {% endblock %}
+
+    {% block product_related %}
+        {% if related is not empty %}
+            {{ include('storefront/_product_row.html.twig', {id: 'related-title', title: 'product.related'|trans, cards: related}) }}
+        {% endif %}
+    {% endblock %}
+    {# Room for the mobile sticky add-to-cart bar. #}
+    <div class="h-20 lg:hidden" aria-hidden="true"></div>
 {% endblock %}

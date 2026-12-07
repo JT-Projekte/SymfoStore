@@ -3,16 +3,19 @@
 {% block heading %}{{ 'account.wishlist'|trans }}{% endblock %}
 {% block content %}
     {% if cards is empty %}
-        <p class="rounded-lg bg-surface p-6 text-muted">{{ 'wishlist.empty'|trans }}</p>
+        <div class="empty-state">
+            <p class="text-ink">{{ 'wishlist.empty'|trans }}</p>
+            <a href="{{ path('home') }}" class="btn-primary no-underline">{{ 'cart.continue_shopping'|trans }}</a>
+        </div>
     {% else %}
-        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
             {% for card in cards %}
                 <div>
                     {{ include('storefront/_product_card.html.twig', {card: card}) }}
                     <form method="post" action="{{ path('wishlist_toggle', {productId: card.id}) }}" class="mt-2">
                         <input type="hidden" name="_token" value="{{ csrf_token('wishlist') }}" data-controller="csrf-protection">
                         <input type="hidden" name="back" value="account">
-                        <button type="submit" class="text-sm text-muted underline">{{ 'wishlist.remove'|trans({name: card.name}) }}</button>
+                        <button type="submit" class="btn-ghost text-muted">{{ 'wishlist.remove'|trans({name: card.name}) }}</button>
                     </form>
                 </div>
             {% endfor %}

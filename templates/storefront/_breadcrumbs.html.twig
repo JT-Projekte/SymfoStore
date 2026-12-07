@@ -1,14 +1,19 @@
-{% set locale = app.request.locale %}
-<nav aria-label="{{ 'nav.breadcrumb'|trans }}" class="container-shop pt-4 text-sm text-muted">
-    <ol class="flex flex-wrap items-center gap-1">
-        <li><a href="{{ path('home') }}" class="text-muted">{{ 'nav.home'|trans }}</a></li>
+{% import 'storefront/_macros.html.twig' as m %}
+{#
+ # Breadcrumbs. On small screens only home, "…", the parent and the (truncated) current page
+ # are shown; the full trail stays in the JSON-LD BreadcrumbList.
+ #}
+<nav aria-label="{{ 'nav.breadcrumb'|trans }}" class="container-shop pt-3 text-sm text-muted sm:pt-4">
+    <ol class="flex min-w-0 items-center gap-1.5 sm:flex-wrap">
+        <li class="shrink-0"><a href="{{ path('home') }}" class="inline-flex min-h-8 items-center text-muted no-underline hover:text-ink hover:underline">{{ 'nav.home'|trans }}</a></li>
+        {% if items|length > 2 %}<li class="flex shrink-0 items-center gap-1.5 sm:hidden" aria-hidden="true">{{ m.icon('chevron-right', 'h-3.5 w-3.5 text-line-strong') }}…</li>{% endif %}
         {% for item in items %}
-            <li aria-hidden="true">/</li>
-            <li>
+            <li class="flex items-center gap-1.5 {{ loop.revindex > 2 ? 'max-sm:hidden' }} {{ loop.last ? 'min-w-0' : 'shrink-0' }}">
+                {{ m.icon('chevron-right', 'h-3.5 w-3.5 shrink-0 text-line-strong') }}
                 {% if item.url is defined and item.url and not loop.last %}
-                    <a href="{{ item.url }}" class="text-muted">{{ item.name }}</a>
+                    <a href="{{ item.url }}" class="inline-flex min-h-8 items-center text-muted no-underline hover:text-ink hover:underline">{{ item.name }}</a>
                 {% else %}
-                    <span {% if loop.last %}aria-current="page" class="text-ink"{% endif %}>{{ item.name }}</span>
+                    <span {% if loop.last %}aria-current="page"{% endif %} class="{{ loop.last ? 'truncate text-ink' }}">{{ item.name }}</span>
                 {% endif %}
             </li>
         {% endfor %}

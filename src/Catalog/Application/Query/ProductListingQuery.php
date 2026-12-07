@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Catalog\Application\Query;
 
 use App\Inventory\Application\StockQuery;
+use App\Pricing\Application\LowestPriceQuery;
 use App\Pricing\Application\PriceResolver;
 use App\Pricing\Application\PricingContext;
 use App\Settings\Application\ShopSettingsProvider;
@@ -27,6 +28,7 @@ final readonly class ProductListingQuery
         private StockQuery $stockQuery,
         private PricingContext $pricingContext,
         private ShopSettingsProvider $settings,
+        private LowestPriceQuery $lowestPrices,
     ) {
     }
 
@@ -64,9 +66,9 @@ final readonly class ProductListingQuery
             ? 'MATCH(t.name, t.short_description, t.description) AGAINST (:term IN BOOLEAN MODE) + MATCH(tf.name, tf.short_description, tf.description) AGAINST (:term IN BOOLEAN MODE)'
             : '0';
 
-        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, manufacturer: string|null, category_slug: string|null}> $rows */
+        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, created_at: string, manufacturer: string|null, category_slug: string|null}> $rows */
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT p.id, p.type, p.tax_class_id, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
+            'SELECT p.id, p.type, p.tax_class_id, p.created_at, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
                     COALESCE(t.short_description, tf.short_description) AS short_description,
                     m.name AS manufacturer,
                     (SELECT COALESCE(ct.slug, ctf.slug)
@@ -104,9 +106,9 @@ final readonly class ProductListingQuery
         $params['only'] = array_map(static fn (string $id): string => Uuid::fromString($id)->toBinary(), $productIds);
         $types['only'] = ArrayParameterType::BINARY;
 
-        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, manufacturer: string|null, category_slug: string|null}> $rows */
+        /** @var list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, created_at: string, manufacturer: string|null, category_slug: string|null}> $rows */
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT p.id, p.type, p.tax_class_id, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
+            'SELECT p.id, p.type, p.tax_class_id, p.created_at, COALESCE(t.name, tf.name) AS name, COALESCE(t.slug, tf.slug) AS slug,
                     COALESCE(t.short_description, tf.short_description) AS short_description, m.name AS manufacturer,
                     (SELECT COALESCE(ct.slug, ctf.slug) FROM category c
                   LEFT JOIN category_translation ct ON ct.category_id = c.id AND ct.locale = :locale
@@ -188,7 +190,7 @@ final readonly class ProductListingQuery
     }
 
     /**
-     * @param list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, manufacturer: string|null, category_slug: string|null}> $rows
+     * @param list<array{id: string, name: string|null, slug: string|null, short_description: string|null, type: string, tax_class_id: string|null, created_at: string, manufacturer: string|null, category_slug: string|null}> $rows
      *
      * @return list<ProductCard>
      */
@@ -233,6 +235,7 @@ final readonly class ProductListingQuery
         $cards = [];
         foreach ($rows as $row) {
             $min = null;
+            $minVariant = null;
             $compareAt = null;
             $distinct = [];
             $inStock = false;
@@ -246,6 +249,7 @@ final readonly class ProductListingQuery
                 $distinct[$price['amount']->amount()] = true;
                 if (null === $min || $price['amount']->isLessThan($min)) {
                     $min = $price['amount'];
+                    $minVariant = $variantId;
                     $compareAt = $price['compareAt'];
                 }
             }
@@ -261,6 +265,9 @@ final readonly class ProductListingQuery
                 imageAlt: $cover['alt'] ?? null,
                 price: $min instanceof Money ? $min : null,
                 compareAtPrice: $compareAt,
+                // § 11 PAngV: a price reduction is shown together with the lowest price of the last 30 days.
+                isNew: new \DateTimeImmutable($row['created_at']) > new \DateTimeImmutable('-30 days'),
+                lowestPrice: $compareAt instanceof Money && null !== $minVariant ? $this->lowestPrices->lowestPrice(Uuid::fromString($minVariant), $compareAt->currency()) : null,
                 priceFrom: \count($distinct) > 1,
                 inStock: $inStock,
                 manufacturer: $row['manufacturer'],

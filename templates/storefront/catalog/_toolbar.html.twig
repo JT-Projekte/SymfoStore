@@ -1,0 +1,66 @@
+{#
+ # Listing toolbar: result count, "Filter (n)" (mobile), sort select, active filter chips.
+ # Expects: listing, criteria; optional facets, term.
+ #}
+{% import 'storefront/_macros.html.twig' as m %}
+{% set query = app.request.query %}
+{% set route = app.request.attributes.get('_route') %}
+{% set route_params = app.request.attributes.get('_route_params') %}
+{% set selected = query.all('f') %}
+{% set base_query = query.all|filter((v, k) => k != 'page') %}
+{% set has_facets = facets is defined and facets %}
+
+{# Active filters as removable chips. #}
+{% set chips = [] %}
+{% if has_facets %}
+    {% for property in facets.properties %}
+        {% for value in property.values %}
+            {% if value.id in (selected[property.code] ?? []) %}
+                {% set remaining = selected|merge({(property.code): selected[property.code]|filter(id => id != value.id)}) %}
+                {% set chips = chips|merge([{label: property.name ~ ': ' ~ value.value, url: path(route, route_params|merge(base_query|merge({f: remaining})))}]) %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+    {% for manufacturer in facets.manufacturers %}
+        {% if query.get('manufacturer') == manufacturer.id %}
+            {% set chips = chips|merge([{label: manufacturer.name, url: path(route, route_params|merge(base_query|filter((v, k) => k != 'manufacturer')))}]) %}
+        {% endif %}
+    {% endfor %}
+    {% if query.get('min') or query.get('max') %}
+        {% set chips = chips|merge([{label: 'listing.filter.price'|trans ~ ': ' ~ (query.get('min') ?: '0') ~ ' – ' ~ (query.get('max') ?: '…'), url: path(route, route_params|merge(base_query|filter((v, k) => k not in ['min', 'max'])))}]) %}
+    {% endif %}
+{% endif %}
+
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-4">
+    <h2 id="results-heading" class="w-full text-sm text-muted sm:mr-auto sm:w-auto" aria-live="polite">{{ 'listing.count'|trans({count: listing.total}) }}</h2>
+    {% if has_facets %}
+        <a href="#filters" role="button" aria-controls="filters" aria-expanded="false" data-drawer-target="trigger" data-action="drawer#open" class="btn-secondary btn-sm lg:hidden">
+            {{ m.icon('filter', 'h-4 w-4') }}{{ 'listing.filter.button'|trans({count: chips|length}) }}
+        </a>
+    {% endif %}
+    <form method="get" class="flex items-center gap-2" data-controller="auto-submit" data-action="change->auto-submit#submit">
+        {% if term is defined and term %}<input type="hidden" name="q" value="{{ term }}">{% endif %}
+        {% for code, values in selected %}{% for v in values %}<input type="hidden" name="f[{{ code }}][]" value="{{ v }}">{% endfor %}{% endfor %}
+        {% for key in ['manufacturer', 'min', 'max'] %}{% if query.get(key) %}<input type="hidden" name="{{ key }}" value="{{ query.get(key) }}">{% endif %}{% endfor %}
+        <label for="sort" class="hidden text-sm text-muted sm:inline">{{ 'listing.sort.label'|trans }}</label>
+        <select id="sort" name="sort" class="form-select min-h-9 w-auto py-1.5 text-sm" aria-label="{{ 'listing.sort.label'|trans }}">
+            {% for sort in ['default', 'price_asc', 'price_desc', 'name', 'newest'] %}
+                <option value="{{ sort }}" {{ criteria.sort == sort ? 'selected' }}>{{ ('listing.sort.' ~ sort)|trans }}</option>
+            {% endfor %}
+        </select>
+        <noscript><button type="submit" class="btn-secondary btn-sm">{{ 'listing.sort.apply'|trans }}</button></noscript>
+    </form>
+</div>
+
+{% if chips is not empty %}
+    <ul class="mt-3 flex flex-wrap items-center gap-2" aria-label="{{ 'listing.filter.active'|trans }}">
+        {% for chip in chips %}
+            <li>
+                <a href="{{ chip.url }}" class="chip min-h-9 gap-1 pr-2.5">
+                    {{ chip.label }}{{ m.icon('close', 'h-4 w-4 text-muted') }}<span class="sr-only">{{ 'listing.filter.remove'|trans }}</span>
+                </a>
+            </li>
+        {% endfor %}
+        <li><a href="{{ path(route, route_params|merge(term is defined and term ? {q: term} : {})) }}" class="inline-flex min-h-9 items-center px-2 text-sm font-medium">{{ 'listing.filter.reset_all'|trans }}</a></li>
+    </ul>
+{% endif %}

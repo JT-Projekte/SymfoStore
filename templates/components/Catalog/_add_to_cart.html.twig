@@ -1,25 +1,23 @@
+{% import 'storefront/_macros.html.twig' as m %}
 {% if available is null or available > 0 %}
-    <form action="{{ path('cart_add') }}" method="post" class="flex flex-wrap items-end gap-3" data-turbo="true">
+    <form id="add-to-cart-form" action="{{ path('cart_add') }}" method="post" class="flex flex-wrap items-stretch gap-3" data-turbo="true">
         <input type="hidden" name="variant" value="{{ variant.id }}">
         <input type="hidden" name="_token" value="{{ csrf_token('cart') }}" data-controller="csrf-protection">
-        <div>
-            <label for="quantity-{{ variant.id }}" class="form-label">{{ 'cart.quantity'|trans }}</label>
-            <input id="quantity-{{ variant.id }}" type="number" name="quantity" value="1" min="1" max="{{ available is null ? 99 : min(99, available) }}" class="form-input w-24">
-        </div>
-        <button type="submit" class="btn-primary btn-lg">{{ 'cart.add'|trans }}</button>
+        {{ m.quantity('quantity-' ~ variant.id, 'quantity', 1, 1, available is null ? 99 : min(99, available)) }}
+        <button type="submit" class="btn-primary btn-lg min-w-40 flex-1 whitespace-nowrap px-4">{{ m.icon('cart', 'hidden h-5 w-5 sm:block') }}{{ 'cart.add'|trans }}</button>
     </form>
 {% elseif variant.product.type.requiresShipping %}
     {# Back-in-stock notification (double opt-in). #}
-    <form action="{{ path('stock_notification_request') }}" method="post" class="rounded-lg border border-line p-4" data-turbo="false">
-        <p class="text-sm font-semibold">{{ 'stock.notify_title'|trans }}</p>
+    <form action="{{ path('stock_notification_request') }}" method="post" class="card-muted p-4" data-turbo="false">
+        <p class="font-semibold">{{ 'stock.notify_title'|trans }}</p>
         <input type="hidden" name="variant" value="{{ variant.id }}">
         <input type="hidden" name="_token" value="{{ csrf_token('stock_notify') }}" data-controller="csrf-protection">
-        <label for="notify-email-{{ variant.id }}" class="form-label mt-2">{{ 'customer.field.email'|trans }}</label>
-        <div class="flex flex-wrap gap-2">
-            <input id="notify-email-{{ variant.id }}" type="email" name="email" required autocomplete="email" class="form-input max-w-xs">
+        <label for="notify-email-{{ variant.id }}" class="form-label mt-3">{{ 'customer.field.email'|trans }}</label>
+        <div class="flex flex-col gap-2 sm:flex-row">
+            <input id="notify-email-{{ variant.id }}" type="email" name="email" required autocomplete="email" class="form-input sm:flex-1">
             <button type="submit" class="btn-secondary">{{ 'stock.notify_submit'|trans }}</button>
         </div>
         <p class="form-help">{{ 'stock.notify_privacy'|trans({privacy: path('legal_privacy')})|raw }}</p>
     </form>
 {% endif %}
-<p id="add-to-cart-status" class="text-sm" role="status" aria-live="polite"></p>
+<p id="add-to-cart-status" class="text-sm empty:hidden" role="status" aria-live="polite"></p>

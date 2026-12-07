@@ -2,8 +2,8 @@
 {% block title %}{{ 'newsletter.unsubscribe'|trans }} | {{ shop_settings().shopName }}{% endblock %}
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 {% block body %}
-<div class="container-shop max-w-xl py-10">
-    <h1 class="text-2xl font-bold">{{ 'newsletter.unsubscribe'|trans }}</h1>
+<div class="container-shop max-w-xl py-8 sm:py-12">
+    <h1 class="heading-1">{{ 'newsletter.unsubscribe'|trans }}</h1>
     <form method="post" class="mt-6">
         <button type="submit" class="btn-primary">{{ 'newsletter.unsubscribe_confirm'|trans }}</button>
     </form>

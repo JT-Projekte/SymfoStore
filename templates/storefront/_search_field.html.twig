@@ -1,0 +1,9 @@
+{# Search input with submit button. Expects: id #}
+{% import 'storefront/_macros.html.twig' as m %}
+<label for="{{ id }}" class="sr-only">{{ 'search.label'|trans }}</label>
+<div class="relative">
+    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-muted">{{ m.icon('search') }}</span>
+    <input id="{{ id }}" type="search" name="q" value="{{ app.request.query.get('q') }}" placeholder="{{ 'search.placeholder'|trans }}"
+           class="form-input rounded-pill bg-surface pl-11 pr-24 focus:bg-white" autocomplete="off" enterkeyhint="search">
+    <button type="submit" class="btn-primary btn-sm absolute inset-y-1 right-1 rounded-pill">{{ 'search.submit'|trans }}</button>
+</div>

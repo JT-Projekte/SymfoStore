@@ -1,61 +1,148 @@
+{#
+ # Storefront header. Cache-safe: the only user-dependent check runs when a session cookie
+ # exists; the cart count lives in the lazily loaded "mini-cart" turbo-frame.
+ # Blocks for overrides: header_main, header_logo, header_search, header_service,
+ # header_cart, header_search_mobile, header_categories, header_drawer.
+ #}
+{% import 'storefront/_macros.html.twig' as m %}
 {% set locale = app.request.locale %}
 {% set navigation = catalog_navigation(locale) %}
-<header class="border-b border-line bg-white">
-    <div class="container-shop flex h-16 items-center gap-4">
-        <a href="{{ path('home') }}" class="shrink-0 text-xl font-bold tracking-tight text-ink no-underline" aria-label="{{ shop_settings().shopName }} – {{ 'nav.home'|trans }}">
-            {{ shop_settings().shopName }}
-        </a>
+{% set logged_in = app.request.hasPreviousSession and is_granted('ROLE_CUSTOMER') %}
+{% set current_slug = app.request.attributes.get('categorySlug') %}
 
-        <form action="{{ path('search') }}" method="get" role="search" class="ml-auto hidden max-w-md flex-1 md:block">
-            <label for="header-search" class="sr-only">{{ 'search.label'|trans }}</label>
-            <div class="relative">
-                <input id="header-search" type="search" name="q" value="{{ app.request.query.get('q') }}" placeholder="{{ 'search.placeholder'|trans }}" class="form-input pr-10" autocomplete="off">
-                <button type="submit" class="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-ink" aria-label="{{ 'search.submit'|trans }}">
-                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd"/></svg>
-                </button>
-            </div>
-        </form>
-
-        <nav aria-label="{{ 'nav.service'|trans }}" class="ml-auto flex items-center gap-1 md:ml-0">
-            <a href="{{ path('search') }}" class="rounded-lg p-2 text-ink hover:bg-surface md:hidden" aria-label="{{ 'search.label'|trans }}">
-                <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd"/></svg>
+{# On small screens only the first row stays visible while scrolling (negative top). #}
+<header id="site-header" data-controller="drawer"
+        class="sticky -top-14 z-40 border-b border-line bg-white transition-shadow duration-200 lg:top-0 [body[data-scrolled]_&]:shadow-raised">
+    {% block header_main %}
+        <div class="container-shop flex h-16 items-center gap-1 lg:h-20 lg:gap-6">
+            <a href="#mobile-menu" role="button" aria-controls="mobile-menu" aria-expanded="false"
+               class="btn-icon -ml-2 lg:hidden" data-drawer-target="trigger" data-action="drawer#open">
+                {{ m.icon('menu', 'h-6 w-6') }}<span class="sr-only">{{ 'nav.menu_open'|trans }}</span>
             </a>
-            {# Only with a session: checking the user otherwise makes the page uncacheable. #}
-            {% if app.request.hasPreviousSession and is_granted('ROLE_CUSTOMER') %}
-                <a href="{{ path('customer_account') }}" class="rounded-lg p-2 text-sm font-medium text-ink no-underline hover:bg-surface">{{ 'nav.account'|trans }}</a>
-            {% else %}
-                <a href="{{ path('customer_login') }}" class="rounded-lg p-2 text-sm font-medium text-ink no-underline hover:bg-surface">{{ 'nav.login'|trans }}</a>
-            {% endif %}
-            {% block header_cart %}{{ include('storefront/_header_cart.html.twig', ignore_missing = true) }}{% endblock %}
-            <div class="ml-2 flex items-center gap-1 text-xs font-semibold uppercase" aria-label="{{ 'nav.language'|trans }}">
-                {% for l in ['de', 'en'] %}
-                    {% if l == locale %}
-                        <span class="rounded px-1.5 py-1 text-ink" aria-current="true">{{ l }}</span>
-                    {% else %}
-                        <a href="{{ alternate_url(l) }}" hreflang="{{ l }}" lang="{{ l }}" class="rounded px-1.5 py-1 text-muted no-underline hover:text-ink">{{ l }}</a>
-                    {% endif %}
-                {% endfor %}
-            </div>
-        </nav>
-    </div>
 
-    {% if navigation is not empty %}
-        <nav aria-label="{{ 'nav.categories'|trans }}" class="border-t border-line">
-            <ul class="container-shop flex gap-1 overflow-x-auto py-1 text-sm">
-                {% for item in navigation %}
-                    <li class="group relative">
-                        <a href="{{ category_url(item.slug, locale) }}" class="block whitespace-nowrap rounded-md px-3 py-2 font-medium text-ink no-underline hover:bg-surface"
-                           {% if app.request.attributes.get('categorySlug') == item.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
-                        {% if item.children is not empty %}
-                            <ul class="invisible absolute left-0 top-full z-30 min-w-48 rounded-lg border border-line bg-white p-1 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                                {% for child in item.children %}
-                                    <li><a href="{{ category_url(child.slug, locale) }}" class="block rounded-md px-3 py-2 text-ink no-underline hover:bg-surface">{{ child.name }}</a></li>
-                                {% endfor %}
-                            </ul>
-                        {% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        </nav>
-    {% endif %}
+            {% block header_logo %}
+                <a href="{{ path('home') }}" class="min-w-0 truncate text-lg font-bold tracking-tight text-ink no-underline lg:text-xl">
+                    {{ shop_settings().shopName }}<span class="sr-only"> – {{ 'nav.home'|trans }}</span>
+                </a>
+            {% endblock %}
+
+            {% block header_search %}
+                <form action="{{ path('search') }}" method="get" role="search" class="mx-auto hidden w-full max-w-xl flex-1 lg:block">
+                    {{ include('storefront/_search_field.html.twig', {id: 'header-search'}) }}
+                </form>
+            {% endblock %}
+
+            {% block header_service %}
+                <nav aria-label="{{ 'nav.service'|trans }}" class="ml-auto flex items-center gap-0.5 lg:ml-0">
+                    <details class="relative hidden lg:block" data-controller="dropdown">
+                        <summary class="btn-ghost btn-sm cursor-pointer list-none gap-1 uppercase [&::-webkit-details-marker]:hidden">
+                            {{ m.icon('globe', 'h-4 w-4') }}{{ locale }}<span class="sr-only"> – {{ 'nav.language'|trans }}</span>
+                        </summary>
+                        <ul class="absolute right-0 top-full z-50 mt-1 min-w-36 rounded-control border border-line bg-white p-1 shadow-raised">
+                            {% for l in ['de', 'en'] %}
+                                <li>
+                                    <a href="{{ alternate_url(l) }}" hreflang="{{ l }}" lang="{{ l }}" {% if l == locale %}aria-current="true"{% endif %}
+                                       class="flex min-h-10 items-center justify-between gap-3 rounded-md px-3 text-sm text-ink no-underline hover:bg-surface-2">
+                                        {{ ('nav.language_' ~ l)|trans }}{% if l == locale %}{{ m.icon('check', 'h-4 w-4 text-accent-600') }}{% endif %}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                    <a href="{{ logged_in ? path('customer_account') : path('customer_login') }}" class="btn-icon xl:w-auto xl:gap-2 xl:px-3">
+                        {{ m.icon('user', 'h-6 w-6') }}
+                        <span class="sr-only xl:not-sr-only xl:text-sm xl:font-medium">{{ (logged_in ? 'nav.account' : 'nav.login')|trans }}</span>
+                    </a>
+                    {% block header_cart %}{{ include('storefront/_header_cart.html.twig', ignore_missing = true) }}{% endblock %}
+                </nav>
+            {% endblock %}
+        </div>
+    {% endblock %}
+
+    {% block header_search_mobile %}
+        <div class="container-shop pb-3 lg:hidden">
+            <form action="{{ path('search') }}" method="get" role="search">
+                {{ include('storefront/_search_field.html.twig', {id: 'header-search-mobile'}) }}
+            </form>
+        </div>
+    {% endblock %}
+
+    {% block header_categories %}
+        {% if navigation is not empty %}
+            <nav aria-label="{{ 'nav.categories'|trans }}" class="hidden border-t border-line lg:block" data-controller="menu" data-action="keydown->menu#keydown">
+                <ul class="container-shop flex flex-wrap items-center gap-x-1 text-sm">
+                    {% for item in navigation %}
+                        {% set menu_id = 'submenu-' ~ loop.index %}
+                        <li class="group relative flex items-center">
+                            <a href="{{ category_url(item.slug, locale) }}"
+                               class="flex min-h-12 items-center whitespace-nowrap px-3 font-medium text-ink no-underline hover:text-accent-700 aria-[current=page]:text-accent-700 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+                               {% if current_slug == item.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
+                            {% if item.children is not empty %}
+                                <button type="button" class="peer -ml-2 flex h-8 w-8 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
+                                        aria-expanded="false" aria-controls="{{ menu_id }}" data-menu-target="toggle" data-action="menu#toggle">
+                                    {{ m.icon('chevron-down', 'h-4 w-4') }}<span class="sr-only">{{ 'nav.submenu'|trans({name: item.name}) }}</span>
+                                </button>
+                                <ul id="{{ menu_id }}" class="absolute left-0 top-full z-50 hidden min-w-56 rounded-card border border-line bg-white p-2 shadow-overlay group-hover:block peer-aria-expanded:block">
+                                    <li><a href="{{ category_url(item.slug, locale) }}" class="flex min-h-10 items-center rounded-md px-3 font-semibold text-ink no-underline hover:bg-surface-2">{{ 'nav.show_all'|trans({name: item.name}) }}</a></li>
+                                    {% for child in item.children %}
+                                        <li><a href="{{ category_url(child.slug, locale) }}" class="flex min-h-10 items-center rounded-md px-3 text-ink no-underline hover:bg-surface-2"{% if current_slug == child.slug %} aria-current="page"{% endif %}>{{ child.name }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% endblock %}
+
+    {% block header_drawer %}
+        {# Off-canvas menu (mobile). Opens via :target without JavaScript. #}
+        <div id="mobile-menu" class="drawer lg:hidden" data-drawer-target="panel" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+            <a href="#" class="drawer-backdrop" data-action="drawer#close" tabindex="-1" aria-hidden="true"></a>
+            <div class="drawer-panel-left">
+                <div class="flex items-center justify-between border-b border-line px-4 py-3">
+                    <p id="mobile-menu-title" class="text-base font-semibold">{{ 'nav.menu'|trans }}</p>
+                    <a href="#" role="button" class="btn-icon -mr-2" data-action="drawer#close">
+                        {{ m.icon('close', 'h-6 w-6') }}<span class="sr-only">{{ 'nav.menu_close'|trans }}</span>
+                    </a>
+                </div>
+                <nav aria-label="{{ 'nav.categories'|trans }}" class="px-4 py-2">
+                    <ul>
+                        {% for item in navigation %}
+                            <li>
+                                {% if item.children is not empty %}
+                                    <details class="accordion" {% if current_slug in [item.slug]|merge(item.children|map(c => c.slug)) %}open{% endif %}>
+                                        <summary>{{ item.name }}</summary>
+                                        <ul class="pb-3 pl-3">
+                                            <li><a href="{{ category_url(item.slug, locale) }}" class="flex min-h-11 items-center font-medium text-ink no-underline">{{ 'nav.show_all'|trans({name: item.name}) }}</a></li>
+                                            {% for child in item.children %}
+                                                <li><a href="{{ category_url(child.slug, locale) }}" class="flex min-h-11 items-center text-ink no-underline"{% if current_slug == child.slug %} aria-current="page"{% endif %}>{{ child.name }}</a></li>
+                                            {% endfor %}
+                                        </ul>
+                                    </details>
+                                {% else %}
+                                    <a href="{{ category_url(item.slug, locale) }}" class="flex min-h-14 items-center border-b border-line font-semibold text-ink no-underline"{% if current_slug == item.slug %} aria-current="page"{% endif %}>{{ item.name }}</a>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+                <div class="mt-auto space-y-1 border-t border-line bg-surface px-4 py-4 text-sm">
+                    <a href="{{ logged_in ? path('customer_account') : path('customer_login') }}" class="flex min-h-11 items-center gap-3 font-medium text-ink no-underline">
+                        {{ m.icon('user') }}{{ (logged_in ? 'nav.account' : 'nav.login')|trans }}
+                    </a>
+                    <a href="{{ path('cart_show') }}" class="flex min-h-11 items-center gap-3 font-medium text-ink no-underline">{{ m.icon('cart') }}{{ 'nav.cart'|trans }}</a>
+                    <a href="{{ path('blog_index') }}" class="flex min-h-11 items-center gap-3 text-ink no-underline">{{ 'blog.title'|trans }}</a>
+                    <a href="{{ path('legal_shipping_payment') }}" class="flex min-h-11 items-center gap-3 text-ink no-underline">{{ 'legal.type.shipping_payment'|trans }}</a>
+                    <div class="flex items-center gap-2 pt-2" role="group" aria-label="{{ 'nav.language'|trans }}">
+                        {{ m.icon('globe', 'h-5 w-5 text-muted') }}
+                        {% for l in ['de', 'en'] %}
+                            <a href="{{ alternate_url(l) }}" hreflang="{{ l }}" lang="{{ l }}" class="chip min-h-10 {{ l == locale ? 'border-ink' : '' }}"{% if l == locale %} aria-current="true"{% endif %}>{{ ('nav.language_' ~ l)|trans }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endblock %}
 </header>

@@ -1,5 +1,7 @@
 {% extends 'base.html.twig' %}
+{% import 'storefront/_macros.html.twig' as m %}
 {% set locale = app.request.locale %}
+{% set settings = shop_settings() %}
 
 {% block title %}{{ shop_settings().shopName }} – {{ 'home.title'|trans }}{% endblock %}
 {% block meta_description %}{{ 'home.meta_description'|trans({shop: shop_settings().shopName}) }}{% endblock %}
@@ -7,42 +9,72 @@
 {% block structured_data %}{% for node in jsonld_site(app.request.locale) %}{{ node|jsonld }}{% endfor %}{% endblock %}
 
 {% block body %}
-    <section class="bg-surface">
-        <div class="container-shop py-12 sm:py-16">
-            <h1 class="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">{{ 'home.hero_title'|trans }}</h1>
-            <p class="mt-3 max-w-xl text-lg text-muted">{{ 'home.hero_text'|trans }}</p>
-            {% if categories is not empty %}
-                <a href="{{ category_url(categories|first.slug, locale) }}" class="btn-primary btn-lg mt-6 no-underline">{{ 'home.hero_cta'|trans }}</a>
-            {% endif %}
-        </div>
-    </section>
 
-    {% if categories is not empty %}
-        <section class="container-shop mt-10" aria-labelledby="home-categories">
-            <h2 id="home-categories" class="text-xl font-semibold">{{ 'home.categories'|trans }}</h2>
-            <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {% for category in categories %}
-                    <li><a href="{{ category_url(category.slug, locale) }}" class="card block px-4 py-6 text-center font-medium text-ink no-underline hover:border-accent-500">{{ category.name }}</a></li>
-                {% endfor %}
+    {% block home_hero %}
+        <section class="relative overflow-hidden bg-surface">
+            <div class="container-shop grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+                <div>
+                    <p class="eyebrow">{{ settings.shopName }}</p>
+                    <h1 class="heading-display mt-3 max-w-2xl">{{ 'home.hero_title'|trans }}</h1>
+                    <p class="mt-5 max-w-xl text-lg text-muted">{{ 'home.hero_text'|trans }}</p>
+                    {% if categories is not empty %}
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a href="{{ category_url(categories|first.slug, locale) }}" class="btn-primary btn-lg">{{ 'home.hero_cta'|trans }}</a>
+                            {% if newest is not empty %}<a href="#home-newest" class="btn-secondary btn-lg">{{ 'home.newest'|trans }}</a>{% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+                {# Decorative graphic from the accent tokens – re-brands with the theme. #}
+                <div class="relative hidden aspect-[5/4] lg:block" aria-hidden="true">
+                    <div class="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-accent-100 via-accent-50 to-white"></div>
+                    <div class="absolute left-[12%] top-[14%] h-[46%] w-[40%] rounded-[1.5rem] bg-white shadow-raised"></div>
+                    <div class="absolute bottom-[12%] right-[10%] h-[52%] w-[44%] rounded-[1.5rem] bg-accent-600 shadow-overlay"></div>
+                    <div class="absolute bottom-[22%] left-[26%] h-24 w-24 rounded-full bg-accent-300/70"></div>
+                    <div class="absolute right-[18%] top-[18%] h-14 w-14 rounded-full border-8 border-accent-200"></div>
+                </div>
+            </div>
+        </section>
+    {% endblock %}
+
+    {% block home_usps %}
+        {# Only facts the shop has configured: delivery time, statutory withdrawal, payment methods. #}
+        <section class="border-y border-line bg-white" aria-label="{{ 'home.usps'|trans }}">
+            <ul class="container-shop grid gap-x-8 gap-y-3 py-5 text-sm sm:grid-cols-3">
+                <li class="flex items-center gap-3">{{ m.icon('truck', 'h-6 w-6 shrink-0 text-accent-600') }}<span>{{ 'delivery.days'|trans({min: settings.deliveryDaysMin, max: settings.deliveryDaysMax}) }}</span></li>
+                <li class="flex items-center gap-3">{{ m.icon('return', 'h-6 w-6 shrink-0 text-accent-600') }}<a href="{{ path('legal_withdrawal') }}" class="text-ink no-underline hover:underline">{{ 'home.usp_withdrawal'|trans }}</a></li>
+                <li class="flex items-center gap-3">{{ m.icon('lock', 'h-6 w-6 shrink-0 text-accent-600') }}<a href="{{ path('legal_shipping_payment') }}" class="text-ink no-underline hover:underline">{{ 'home.usp_payment'|trans }}</a></li>
             </ul>
         </section>
-    {% endif %}
+    {% endblock %}
 
-    {% if featured is not empty %}
-        <section class="container-shop mt-12" aria-labelledby="home-featured">
-            <h2 id="home-featured" class="text-xl font-semibold">{{ 'home.featured'|trans }}</h2>
-            <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                {% for card in featured %}{{ include('storefront/_product_card.html.twig', {card: card, eager: loop.index <= 4}) }}{% endfor %}
-            </div>
-        </section>
-    {% endif %}
+    {% block home_categories %}
+        {% if categories is not empty %}
+            <section class="container-shop section-gap" aria-labelledby="home-categories">
+                <h2 id="home-categories" class="heading-2">{{ 'home.categories'|trans }}</h2>
+                <ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+                    {% for category in categories %}
+                        <li>
+                            <a href="{{ category_url(category.slug, locale) }}"
+                               class="group flex h-full min-h-24 flex-col justify-between gap-4 rounded-card border border-line bg-surface p-4 text-ink no-underline transition-colors duration-150 hover:border-accent-600 hover:bg-accent-50 sm:min-h-32 sm:p-5">
+                                <span class="text-base font-semibold sm:text-lg">{{ category.name }}</span>
+                                <span class="inline-flex items-center gap-1 text-sm text-muted group-hover:text-accent-700">{{ 'home.explore'|trans }}{{ m.icon('chevron-right', 'h-4 w-4') }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+    {% endblock %}
 
-    {% if newest is not empty %}
-        <section class="container-shop mt-12" aria-labelledby="home-newest">
-            <h2 id="home-newest" class="text-xl font-semibold">{{ 'home.newest'|trans }}</h2>
-            <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                {% for card in newest %}{{ include('storefront/_product_card.html.twig', {card: card}) }}{% endfor %}
-            </div>
-        </section>
-    {% endif %}
+    {% block home_featured %}
+        {% if featured is not empty %}
+            {{ include('storefront/_product_row.html.twig', {id: 'home-featured', title: 'home.featured'|trans, cards: featured, eager: 2}) }}
+        {% endif %}
+    {% endblock %}
+
+    {% block home_newest %}
+        {% if newest is not empty %}
+            {{ include('storefront/_product_row.html.twig', {id: 'home-newest', title: 'home.newest'|trans, cards: newest}) }}
+        {% endif %}
+    {% endblock %}
 {% endblock %}

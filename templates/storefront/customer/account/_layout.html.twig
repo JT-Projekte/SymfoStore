@@ -2,20 +2,27 @@
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 {% block body %}
     {% set route = app.request.attributes.get('_canonical_route') ?? app.request.attributes.get('_route') %}
-    <div class="container-shop py-8">
-        <h1 class="text-2xl font-bold">{% block heading %}{{ 'account.title'|trans }}{% endblock %}</h1>
-        <div class="mt-6 grid gap-8 md:grid-cols-[14rem_1fr]">
-            <nav aria-label="{{ 'account.navigation'|trans }}">
-                <ul class="space-y-1 text-sm">
+    <div class="container-shop py-6 sm:py-10">
+        <h1 class="heading-1">{% block heading %}{{ 'account.title'|trans }}{% endblock %}</h1>
+        <div class="mt-5 lg:mt-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-10">
+            {# Mobile: horizontally scrolling tabs; desktop: sticky side navigation. #}
+            <nav aria-label="{{ 'account.navigation'|trans }}" class="-mx-4 mb-6 border-b border-line sm:-mx-6 lg:sticky lg:top-36 lg:mx-0 lg:mb-0 lg:border-0">
+                <ul class="no-scrollbar relative flex gap-1 overflow-x-auto px-4 sm:px-6 lg:flex-col lg:overflow-visible lg:px-0" data-controller="scroll-active">
                     {% block account_nav %}
                         {% for item in account_navigation() %}
-                            <li><a href="{{ path(item.route) }}" class="block rounded-lg px-3 py-2 no-underline {{ route == item.route ? 'bg-accent-50 font-semibold text-accent-800' : 'text-ink hover:bg-surface' }}" {% if route == item.route %}aria-current="page"{% endif %}>{{ item.label|trans }}</a></li>
+                            {% set current = route == item.route %}
+                            <li class="shrink-0">
+                                <a href="{{ path(item.route) }}" {% if current %}aria-current="page"{% endif %}
+                                   class="flex min-h-11 items-center whitespace-nowrap border-b-2 px-3 text-sm font-medium no-underline transition-colors lg:rounded-control lg:border-b-0 {{ current ? 'border-accent-600 text-ink lg:bg-accent-50 lg:text-accent-800' : 'border-transparent text-muted hover:text-ink lg:hover:bg-surface-2' }}">{{ item.label|trans }}</a>
+                            </li>
                         {% endfor %}
                     {% endblock %}
-                    <li><a href="{{ path('customer_logout') }}" class="block rounded-lg px-3 py-2 text-ink no-underline hover:bg-surface">{{ 'nav.logout'|trans }}</a></li>
+                    <li class="shrink-0 lg:mt-2 lg:border-t lg:border-line lg:pt-2">
+                        <a href="{{ path('customer_logout') }}" class="flex min-h-11 items-center whitespace-nowrap border-b-2 border-transparent px-3 text-sm font-medium text-muted no-underline hover:text-ink lg:rounded-control lg:border-b-0 lg:hover:bg-surface-2">{{ 'nav.logout'|trans }}</a>
+                    </li>
                 </ul>
             </nav>
-            <div>{% block content %}{% endblock %}</div>
+            <div class="min-w-0">{% block content %}{% endblock %}</div>
         </div>
     </div>
 {% endblock %}

@@ -1,13 +1,13 @@
 {% extends 'storefront/customer/account/_layout.html.twig' %}
 {% block title %}{{ 'account.title'|trans }} | {{ shop_settings().shopName }}{% endblock %}
 {% block content %}
-    <div class="card p-6">
-        <p class="text-lg">{{ 'account.welcome'|trans({name: customer.firstName}) }}</p>
-        <dl class="mt-4 grid gap-2 text-sm sm:grid-cols-[10rem_1fr]">
-            <dt class="text-muted">{{ 'customer.field.name'|trans }}</dt><dd>{{ customer.fullName }}</dd>
-            <dt class="text-muted">{{ 'customer.field.email'|trans }}</dt><dd>{{ customer.email }}</dd>
+    <div class="card p-5 sm:p-6">
+        <p class="text-h3 font-semibold">{{ 'account.welcome'|trans({name: customer.firstName}) }}</p>
+        <dl class="mt-4 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[10rem_minmax(0,1fr)]">
+            <dt class="text-muted">{{ 'customer.field.name'|trans }}</dt><dd class="mb-2 sm:mb-0">{{ customer.fullName }}</dd>
+            <dt class="text-muted">{{ 'customer.field.email'|trans }}</dt><dd class="break-words">{{ customer.email }}</dd>
         </dl>
-        <div class="mt-4 flex gap-2">
+        <div class="mt-5 flex flex-col gap-2 sm:flex-row">
             <a href="{{ path('customer_profile') }}" class="btn-secondary no-underline">{{ 'account.edit_profile'|trans }}</a>
             <a href="{{ path('customer_password') }}" class="btn-secondary no-underline">{{ 'account.change_password'|trans }}</a>
         </div>

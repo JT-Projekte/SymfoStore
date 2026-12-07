@@ -1,45 +1,74 @@
+{#
+ # Footer. Blocks for overrides: footer_about, footer_service, footer_legal, footer_newsletter,
+ # footer_bottom (footer_legal_links inside footer_legal).
+ #}
 {% set settings = shop_settings() %}
-<footer class="mt-16 border-t border-line bg-surface text-sm">
-    <div class="container-shop grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-            <p class="font-semibold">{{ settings.shopName }}</p>
-            <address class="mt-2 not-italic text-muted">
-                {{ settings.companyName }}<br>
-                {{ settings.street }}<br>
-                {{ settings.postalCode }} {{ settings.city }}<br>
-                <a href="mailto:{{ settings.contactEmail }}" class="text-muted">{{ settings.contactEmail }}</a>
-            </address>
-        </div>
-        <nav aria-label="{{ 'footer.legal'|trans }}">
-            <p class="font-semibold">{{ 'footer.legal'|trans }}</p>
-            <ul class="mt-2 space-y-1 text-muted">
-                {% block footer_legal_links %}
-                    {{ include('storefront/_footer_legal_links.html.twig', ignore_missing = true) }}
-                {% endblock %}
-            </ul>
-        </nav>
-        <nav aria-label="{{ 'footer.service'|trans }}">
-            <p class="font-semibold">{{ 'footer.service'|trans }}</p>
-            <ul class="mt-2 space-y-1 text-muted">
-                <li><a href="{{ path('customer_account') }}" class="text-muted">{{ 'nav.account'|trans }}</a></li>
-                <li><a href="{{ path('search') }}" class="text-muted">{{ 'search.label'|trans }}</a></li>
-                <li><a href="{{ path('blog_index') }}" class="text-muted">{{ 'blog.title'|trans }}</a></li>
-            </ul>
-        </nav>
-        <div class="text-muted">
-            <form method="post" action="{{ path('newsletter_subscribe') }}" data-turbo="false" class="mb-6">
-                <label for="newsletter-email" class="font-semibold text-ink">{{ 'newsletter.title'|trans }}</label>
-                <input type="hidden" name="_token" value="{{ csrf_token('newsletter') }}" data-controller="csrf-protection">
-                <div class="mt-2 flex gap-2">
-                    <input id="newsletter-email" type="email" name="email" required autocomplete="email" class="form-input" aria-describedby="newsletter-consent">
-                    <button type="submit" class="btn-secondary">{{ 'newsletter.subscribe'|trans }}</button>
-                </div>
-                <p id="newsletter-consent" class="mt-1 text-xs">{{ 'newsletter.consent'|trans }} <a href="{{ path('legal_privacy') }}" class="text-muted underline">{{ 'newsletter.privacy'|trans }}</a></p>
-            </form>
-            <p class="font-semibold text-ink">{{ 'footer.prices'|trans }}</p>
-            <p class="mt-2">{{ (settings.smallBusiness ? 'price.small_business_note' : 'price.vat_note_footer')|trans }}</p>
-            {% if settings.lucidNumber %}<p class="mt-2">{{ 'footer.lucid'|trans({number: settings.lucidNumber}) }}</p>{% endif %}
-        </div>
+<footer class="section-gap border-t border-line bg-surface text-sm">
+    <div class="container-shop grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr] lg:gap-8">
+        {% block footer_about %}
+            <div class="col-span-2 lg:col-span-1">
+                <p class="text-base font-bold tracking-tight text-ink">{{ settings.shopName }}</p>
+                <address class="mt-3 not-italic leading-relaxed text-muted">
+                    {{ settings.companyName }}<br>
+                    {{ settings.street }}<br>
+                    {{ settings.postalCode }} {{ settings.city }}<br>
+                    <a href="mailto:{{ settings.contactEmail }}" class="inline-flex min-h-11 items-center text-muted hover:text-ink">{{ settings.contactEmail }}</a>
+                </address>
+            </div>
+        {% endblock %}
+        {% block footer_service %}
+            <nav aria-label="{{ 'footer.service'|trans }}">
+                <p class="font-semibold text-ink">{{ 'footer.service'|trans }}</p>
+                <ul class="mt-3 text-muted [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:text-muted [&_a]:no-underline [&_a:hover]:text-ink [&_a:hover]:underline">
+                    <li><a href="{{ path('customer_account') }}">{{ 'nav.account'|trans }}</a></li>
+                    <li><a href="{{ path('cart_show') }}">{{ 'nav.cart'|trans }}</a></li>
+                    <li><a href="{{ path('search') }}">{{ 'search.label'|trans }}</a></li>
+                    <li><a href="{{ path('blog_index') }}">{{ 'blog.title'|trans }}</a></li>
+                </ul>
+            </nav>
+        {% endblock %}
+        {% block footer_legal %}
+            <nav aria-label="{{ 'footer.legal'|trans }}">
+                <p class="font-semibold text-ink">{{ 'footer.legal'|trans }}</p>
+                <ul class="mt-3 text-muted [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:text-muted [&_a]:no-underline [&_a:hover]:text-ink [&_a:hover]:underline [&_button]:min-h-10">
+                    {% block footer_legal_links %}
+                        {{ include('storefront/_footer_legal_links.html.twig', ignore_missing = true) }}
+                    {% endblock %}
+                </ul>
+            </nav>
+        {% endblock %}
+        {% block footer_newsletter %}
+            <div class="col-span-2 lg:col-span-1">
+                <form method="post" action="{{ path('newsletter_subscribe') }}" data-turbo="false">
+                    <label for="newsletter-email" class="font-semibold text-ink">{{ 'newsletter.title'|trans }}</label>
+                    <p class="mt-1 text-muted">{{ 'footer.newsletter_teaser'|trans }}</p>
+                    <input type="hidden" name="_token" value="{{ csrf_token('newsletter') }}" data-controller="csrf-protection">
+                    <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+                        <input id="newsletter-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="{{ 'footer.newsletter_placeholder'|trans }}" class="form-input" aria-describedby="newsletter-consent">
+                        <button type="submit" class="btn-primary shrink-0">{{ 'newsletter.subscribe'|trans }}</button>
+                    </div>
+                    <p id="newsletter-consent" class="mt-2 text-caption text-muted">{{ 'newsletter.consent'|trans }} <a href="{{ path('legal_privacy') }}" class="text-muted underline">{{ 'newsletter.privacy'|trans }}</a></p>
+                </form>
+            </div>
+        {% endblock %}
     </div>
-    <div class="border-t border-line py-4 text-center text-xs text-muted">© {{ 'now'|date('Y') }} {{ settings.companyName }}</div>
+    {% block footer_bottom %}
+        <div class="border-t border-line">
+            <div class="container-shop flex flex-col gap-4 py-6 text-caption text-muted lg:flex-row lg:items-center lg:justify-between">
+                {% set methods = payment_methods() %}
+                {% if methods is not empty %}
+                    <ul class="flex flex-wrap gap-2" aria-label="{{ 'footer.payment_methods'|trans }}">
+                        {% for method in methods %}
+                            <li class="badge-neutral">{{ method.nameKey|trans }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <div class="space-y-1 lg:text-right">
+                    <p>{{ (settings.smallBusiness ? 'price.small_business_note' : 'price.vat_note_footer')|trans }} <a href="{{ path('legal_shipping_payment') }}" class="text-muted underline">{{ 'price.shipping_info_link'|trans }}</a></p>
+                    {% if settings.lucidNumber %}<p>{{ 'footer.lucid'|trans({number: settings.lucidNumber}) }}</p>{% endif %}
+                    <p>© {{ 'now'|date('Y') }} {{ settings.companyName }}</p>
+                </div>
+            </div>
+        </div>
+    {% endblock %}
 </footer>

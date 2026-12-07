@@ -3,15 +3,16 @@
 {% set settings = shop_settings() %}
 
 {% block title %}{{ text.title }} | {{ settings.shopName }}{% endblock %}
+{% block meta_description %}{{ content|sanitize_html('app.rich_text')|striptags|u.truncate(155, '…') }}{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ url(app.request.attributes.get('_canonical_route') ?? app.request.attributes.get('_route')) }}">{% endblock %}
 
 {% block body %}
     {{ include('storefront/_breadcrumbs.html.twig', {items: [{name: text.title}]}) }}
-    <article class="container-shop mt-6 max-w-3xl">
-        <h1 class="text-3xl font-bold">{{ text.title }}</h1>
+    <article class="container-shop max-w-3xl py-6 sm:py-10">
+        <h1 class="heading-1">{{ text.title }}</h1>
 
         {% if type == 'imprint' %}
-            <address class="mt-6 not-italic leading-relaxed">
+            <address class="card-muted mt-6 p-5 not-italic leading-relaxed">
                 <strong>{{ settings.companyName }}</strong><br>
                 {{ settings.street }}<br>{{ settings.postalCode }} {{ settings.city }}<br>
                 {{ 'legal.email'|trans }}: <a href="mailto:{{ settings.contactEmail }}">{{ settings.contactEmail }}</a><br>
@@ -25,9 +26,9 @@
         <div class="prose-shop mt-6">{{ content|sanitize_html('app.rich_text') }}</div>
 
         {% if shipping_methods is defined %}
-            <h2 class="mt-10 text-xl font-semibold">{{ 'legal.shipping_costs'|trans }}</h2>
-            <div class="mt-4 overflow-x-auto">
-                <table class="w-full text-left text-sm">
+            <h2 class="heading-2 mt-10">{{ 'legal.shipping_costs'|trans }}</h2>
+            <div class="mt-4">
+                <table class="table-stack w-full text-left text-sm">
                     <caption class="sr-only">{{ 'legal.shipping_costs'|trans }}</caption>
                     <thead class="border-b border-line text-muted">
                         <tr><th scope="col" class="py-2 pr-4">{{ 'legal.method'|trans }}</th><th scope="col" class="py-2 pr-4">{{ 'legal.zone'|trans }}</th><th scope="col" class="py-2 pr-4">{{ 'legal.up_to'|trans }}</th><th scope="col" class="py-2">{{ 'legal.price'|trans }}</th></tr>
@@ -36,16 +37,16 @@
                         {% for method in shipping_methods %}
                             {% for rate in method.rates %}
                                 <tr class="border-b border-line">
-                                    <td class="py-2 pr-4">{{ method.name(locale) }}{% if method.description(locale) %}<br><span class="text-muted">{{ method.description(locale) }}</span>{% endif %}</td>
-                                    <td class="py-2 pr-4">{{ rate.zone.name }}</td>
-                                    <td class="py-2 pr-4">
+                                    <td class="py-2 pr-4 max-sm:font-semibold">{{ method.name(locale) }}{% if method.description(locale) %}<br><span class="font-normal text-muted">{{ method.description(locale) }}</span>{% endif %}</td>
+                                    <td class="py-2 pr-4" data-label="{{ 'legal.zone'|trans }}">{{ rate.zone.name }}</td>
+                                    <td class="py-2 pr-4" data-label="{{ 'legal.up_to'|trans }}">
                                         {% if rate.upTo is null %}–{% elseif rate.basis.value == 'weight' %}{{ (rate.upTo / 1000)|format_number({max_fraction_digit: 1}) }} kg{% else %}{{ rate.priceMoney(settings.currency)|money }}{% endif %}
                                     </td>
-                                    <td class="py-2">{{ rate.priceMoney(settings.currency)|money }}</td>
+                                    <td class="py-2 font-semibold" data-label="{{ 'legal.price'|trans }}">{{ rate.priceMoney(settings.currency)|money }}</td>
                                 </tr>
                             {% endfor %}
                             {% if method.freeShippingThreshold %}
-                                <tr><td colspan="4" class="py-2 text-success">{{ 'legal.free_shipping_from'|trans({method: method.name(locale), amount: (method.freeShippingThreshold / 100)|format_currency(settings.currency, locale: locale)}) }}</td></tr>
+                                <tr><td colspan="4" class="py-2 font-medium text-success">{{ 'legal.free_shipping_from'|trans({method: method.name(locale), amount: (method.freeShippingThreshold / 100)|format_currency(settings.currency, locale: locale)}) }}</td></tr>
                             {% endif %}
                         {% endfor %}
                     </tbody>

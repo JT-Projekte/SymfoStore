@@ -3,6 +3,7 @@
 {% block heading %}{{ 'newsletter.title'|trans }}{% endblock %}
 {% block content %}
     {% set status = subscriber ? subscriber.status : null %}
+    <div class="card max-w-xl p-5 sm:p-6">
     <p>{{ ('newsletter.status.' ~ (status ?? 'none'))|trans }}</p>
     <form method="post" class="mt-4">
         <input type="hidden" name="_token" value="{{ csrf_token('newsletter_account') }}">
@@ -11,4 +12,5 @@
         {% endif %}
         <button type="submit" class="btn-primary">{{ (status == 'unsubscribed' or status is null) ? 'newsletter.subscribe'|trans : 'newsletter.unsubscribe'|trans }}</button>
     </form>
+    </div>
 {% endblock %}

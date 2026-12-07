@@ -525,6 +525,7 @@ cart:
     add: 'Add to cart'
     added: 'The item was added to your cart.'
     continue_shopping: 'Continue shopping'
+    decrease: 'Decrease quantity'
     discount: Discount
     empty: 'Your cart is empty.'
     error:
@@ -538,6 +539,7 @@ cart:
         unavailable: 'This item is not available.'
     go_to_cart: 'View cart'
     included_vat: 'incl. VAT {rate} %'
+    increase: 'Increase quantity'
     items: 'Items in your cart'
     mini_label: '{count, plural, =0 {Cart (empty)} one {Cart (# item)} other {Cart (# items)}}'
     quantity: Quantity
@@ -557,6 +559,7 @@ checkout:
     change_hint: 'Change items or quantities:'
     different_shipping_address: 'Different delivery address (also parcel locker)'
     digital_consent: 'I expressly agree that the supply of digital content begins before the withdrawal period expires, and I acknowledge that I thereby lose my right of withdrawal.'
+    edit_cart: 'Edit cart'
     email: 'Email address'
     email_help: 'We send the order confirmation to this address.'
     error:
@@ -578,6 +581,7 @@ checkout:
         review: 'Review and order'
         shipping: Shipping
     steps: 'Checkout steps'
+    summary_toggle: 'Show order summary'
     title: Checkout
     update: Update
 consent:
@@ -746,6 +750,9 @@ flash:
 footer:
     legal: Legal
     lucid: 'Packaging register LUCID: {number}'
+    newsletter_placeholder: 'Your e-mail address'
+    newsletter_teaser: 'New arrivals and offers – at most once a month.'
+    payment_methods: 'Payment methods'
     prices: Prices
     service: Service
 history:
@@ -771,6 +778,7 @@ history:
     withdrawal_declared: 'Withdrawal declared ({items} lines)'
 home:
     categories: Categories
+    explore: Explore
     featured: 'Our picks'
     hero_cta: 'Start browsing'
     hero_text: 'Clothing, accessories and digital products – straight from the merchant, paid securely and delivered fast.'
@@ -778,6 +786,9 @@ home:
     meta_description: 'Welcome to {shop} – discover our range.'
     newest: 'New arrivals'
     title: 'Online shop'
+    usp_payment: 'Secure, encrypted payment'
+    usp_withdrawal: '14-day right of withdrawal'
+    usps: 'Our service'
 install:
     admin: 'First administrator'
     admin_email: 'E-mail address (login)'
@@ -838,15 +849,22 @@ listing:
     count: '{count, plural, =0 {No products} one {# product} other {# products}}'
     empty: 'There are no products in this selection.'
     filter:
+        active: 'Active filters'
         all: All
         apply: Apply
+        button: '{count, plural, =0 {Filter} other {Filter (#)}}'
+        close: 'Close filters'
         manufacturer: Brand
         price: 'Price (€)'
         price_max: 'Maximum price'
         price_min: 'Minimum price'
+        remove: 'Remove filter'
         reset: Reset
+        reset_all: 'Reset all'
+        show_results: 'Show results'
         title: Filters
     sort:
+        apply: Sort
         default: Recommended
         label: 'Sort by'
         name: 'Name A–Z'
@@ -865,9 +883,16 @@ nav:
     categories: Categories
     home: Home
     language: Language
+    language_de: Deutsch
+    language_en: English
     login: 'Sign in'
     logout: 'Sign out'
+    menu: Menu
+    menu_close: 'Close menu'
+    menu_open: 'Open menu'
     service: 'Service navigation'
+    show_all: 'All in {name}'
+    submenu: 'Subcategories of {name}'
 newsletter:
     check_mail: 'Almost done: please confirm your subscription via the link in the e-mail sent to {email}.'
     check_mail_short: 'Please confirm your subscription via the link in the e-mail.'
@@ -928,6 +953,7 @@ pagination:
     label: Pagination
     next: Next
     page: 'Page {page}'
+    page_of: 'Page {page} of {pages}'
     previous: Previous
 payment:
     cancelled_by_customer: 'The payment was cancelled. You can try again.'
@@ -995,6 +1021,7 @@ price:
     excl_vat: 'excl. VAT'
     from: from
     incl_vat: 'incl. VAT'
+    instead: was
     lowest_30_days: 'Lowest price in the last 30 days: {price}'
     on_request: 'Price on request'
     plus_shipping: 'plus shipping'
@@ -1007,12 +1034,16 @@ price:
     tiers: 'Tier prices'
     vat_note_footer: 'All prices include VAT, plus shipping.'
 product:
+    badge_digital: Digital
+    badge_new: New
     combination_unavailable: 'This combination is not available.'
     description: Description
     gallery: 'Product images'
     image_n: 'Show image {n}'
     properties: Details
     related: 'Goes well with'
+    shipping_info: 'Shipping costs and delivery times'
+    shipping_returns: 'Shipping & returns'
     sku: SKU
     type:
         digital: Digital
@@ -1096,6 +1127,8 @@ stock:
     notify_title: 'Notify me when available'
     only_n_left: '{count, plural, one {Only # left} other {Only # left}}'
     unavailable: 'Currently unavailable'
+toast:
+    close: 'Close notification'
 wishlist:
     added: 'The item has been added to your wishlist.'
     empty: 'Your wishlist is empty.'
