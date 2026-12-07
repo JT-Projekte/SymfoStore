@@ -4,9 +4,10 @@
 @source "../../src";
 
 /*
- * SymfoStore default theme.
- * Re-brand by overriding these tokens in templates/overrides or a custom CSS file:
- * one accent colour scale + the font family.
+ * SymfoStore default theme – design tokens and components (docs/theming.md).
+ *
+ * Re-brand by overriding the accent scale (--color-accent-*) and --font-sans, e.g. in
+ * templates/overrides with a small stylesheet. Everything else derives from these tokens.
  */
 @font-face {
     font-family: "Inter";
@@ -17,72 +18,309 @@
 }
 
 @theme {
+    /* Typeface */
     --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
+    /* Brand accent (buttons, links, focus). 600 is the main tone; keep 600+ ≥ 4.5:1 on white. */
     --color-accent-50: oklch(0.97 0.02 255);
     --color-accent-100: oklch(0.93 0.04 255);
     --color-accent-200: oklch(0.87 0.08 255);
+    --color-accent-300: oklch(0.78 0.12 255);
+    --color-accent-400: oklch(0.68 0.15 255);
     --color-accent-500: oklch(0.58 0.17 255);
     --color-accent-600: oklch(0.50 0.18 255);
     --color-accent-700: oklch(0.43 0.16 255);
     --color-accent-800: oklch(0.37 0.13 255);
+    --color-accent-900: oklch(0.30 0.10 255);
 
-    --color-ink: oklch(0.21 0.01 260);
-    --color-muted: oklch(0.45 0.01 260);
-    --color-line: oklch(0.91 0.005 260);
-    --color-surface: oklch(0.985 0.002 260);
+    /* Neutrals */
+    --color-ink: oklch(0.21 0.01 260);          /* text, 15:1 on white */
+    --color-muted: oklch(0.45 0.01 260);        /* secondary text, ≈ 7:1 */
+    --color-line: oklch(0.91 0.005 260);        /* borders, dividers */
+    --color-line-strong: oklch(0.78 0.008 260); /* input borders (≥ 3:1 for UI components) */
+    --color-surface: oklch(0.985 0.002 260);    /* page sections */
+    --color-surface-2: oklch(0.96 0.004 260);   /* cards on surface, hover */
+
+    /* Semantic */
     --color-sale: oklch(0.53 0.2 27);
+    --color-sale-50: oklch(0.97 0.02 27);
     --color-success: oklch(0.52 0.13 150);
+    --color-success-50: oklch(0.97 0.03 150);
+    --color-warning: oklch(0.55 0.13 70);
+    --color-warning-50: oklch(0.97 0.04 85);
+    --color-info: oklch(0.50 0.13 235);
+    --color-info-50: oklch(0.97 0.02 235);
+
+    /* Radius */
+    --radius-control: 0.625rem;
+    --radius-card: 1rem;
+    --radius-pill: 9999px;
+
+    /* Shadows (soft, low contrast) */
+    --shadow-soft: 0 1px 2px oklch(0.2 0.02 260 / 0.06), 0 1px 3px oklch(0.2 0.02 260 / 0.04);
+    --shadow-raised: 0 4px 12px oklch(0.2 0.02 260 / 0.08), 0 2px 4px oklch(0.2 0.02 260 / 0.04);
+    --shadow-overlay: 0 16px 40px oklch(0.2 0.02 260 / 0.16), 0 4px 12px oklch(0.2 0.02 260 / 0.06);
+
+    /* Fluid type scale */
+    --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+    --text-display--line-height: 1.05;
+    --text-h1: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+    --text-h1--line-height: 1.15;
+    --text-h2: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+    --text-h2--line-height: 1.2;
+    --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+    --text-h3--line-height: 1.3;
+    --text-h4: 1.0625rem;
+    --text-h4--line-height: 1.4;
+    --text-caption: 0.75rem;
+    --text-caption--line-height: 1.4;
+
+    /* Vertical rhythm between page sections */
+    --spacing-section: clamp(2.5rem, 1.8rem + 3vw, 5rem);
+
+    /* Motion */
+    --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --animate-sheet-up: sheet-up 220ms var(--ease-out-soft);
+    --animate-slide-in-left: slide-in-left 220ms var(--ease-out-soft);
+    --animate-toast-in: toast-in 200ms var(--ease-out-soft);
+
+    @keyframes sheet-up {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+    }
+    @keyframes slide-in-left {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(0); }
+    }
+    @keyframes toast-in {
+        from { transform: translateY(1rem); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
 }
 
 @layer base {
     html {
         -webkit-text-size-adjust: 100%;
-}
+        scroll-padding-top: 8rem; /* anchors below the sticky header */
+    }
     body {
-    @apply bg-white font-sans text-ink antialiased;
-}
+        @apply bg-white font-sans text-ink antialiased;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+    }
+    h1, h2, h3, h4 {
+        @apply tracking-tight text-ink;
+        text-wrap: balance;
+    }
+    p, li, dd {
+        text-wrap: pretty;
+    }
     :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent-600;
-}
+        @apply outline-2 outline-offset-2 outline-accent-600;
+    }
     a {
-    @apply underline-offset-2;
-}
+        @apply text-accent-700 underline-offset-2;
+    }
+    input, select, textarea {
+        accent-color: var(--color-accent-600);
+    }
+    [hidden] {
+        display: none !important;
+    }
+    /* Body scroll lock while a drawer is open. */
+    html[data-scroll-locked] {
+        overflow: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 1ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 1ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
 }
 
+/* ---------- Layout ---------- */
 @utility container-shop {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
+@utility section-gap {
+    margin-top: var(--spacing-section);
+}
+@utility text-measure {
+    max-width: 70ch;
+}
+@utility no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ---------- Typography ---------- */
+@utility heading-display {
+    @apply text-display font-bold tracking-tight;
+}
+@utility heading-1 {
+    @apply text-h1 font-bold tracking-tight;
+}
+@utility heading-2 {
+    @apply text-h2 font-semibold tracking-tight;
+}
+@utility heading-3 {
+    @apply text-h3 font-semibold;
+}
+@utility eyebrow {
+    @apply text-caption font-semibold uppercase tracking-wider text-muted;
+}
+
+/* ---------- Buttons ---------- */
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 py-2.5 text-sm font-semibold no-underline transition-[background-color,border-color,color,box-shadow] duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50 aria-busy:cursor-progress aria-busy:opacity-70;
 }
 @utility btn-primary {
-    @apply btn bg-accent-600 text-white hover:bg-accent-700;
+    @apply btn bg-accent-600 text-white shadow-soft hover:bg-accent-700 active:bg-accent-800;
 }
 @utility btn-secondary {
-    @apply btn border border-line bg-white text-ink hover:bg-surface;
+    @apply btn border border-line-strong bg-white text-ink hover:border-ink hover:bg-surface;
+}
+@utility btn-ghost {
+    @apply btn text-ink hover:bg-surface-2;
+}
+@utility btn-icon {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink no-underline transition-colors duration-150 hover:bg-surface-2;
+}
+@utility btn-sm {
+    @apply min-h-9 px-3 py-1.5 text-sm;
 }
 @utility btn-lg {
-    @apply px-6 py-3 text-base;
+    @apply min-h-12 px-7 py-3 text-base;
 }
+@utility btn-block {
+    @apply w-full;
+}
+
+/* ---------- Forms ---------- */
 @utility form-input {
-    @apply block w-full rounded-lg border border-gray-400 bg-white px-3 py-2 text-ink placeholder:text-muted focus:border-accent-600 focus:ring-2 focus:ring-accent-200 focus:outline-none;
+    @apply block min-h-11 w-full rounded-control border border-line-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-150 focus:border-accent-600 focus:ring-3 focus:ring-accent-100 focus:outline-none aria-invalid:border-sale sm:text-sm;
+}
+@utility form-select {
+    @apply form-input appearance-none bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+}
+@utility form-check {
+    @apply h-5 w-5 shrink-0 cursor-pointer rounded border-line-strong;
 }
 @utility form-label {
-    @apply mb-1 block text-sm font-medium text-ink;
+    @apply mb-1.5 block text-sm font-medium text-ink;
 }
 @utility form-help {
-    @apply mt-1 text-xs text-muted;
+    @apply mt-1.5 text-xs text-muted;
 }
 @utility form-error {
-    @apply mt-1 text-sm text-sale;
+    @apply mt-1.5 text-sm font-medium text-sale;
 }
+/* Large selectable option (shipping/payment methods, variants). */
+@utility choice-card {
+    @apply flex min-h-14 cursor-pointer items-center gap-3 rounded-card border border-line-strong bg-white px-4 py-3 transition-colors duration-150 hover:border-ink has-checked:border-accent-600 has-checked:bg-accent-50 has-checked:ring-1 has-checked:ring-accent-600 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-600;
+}
+
+/* ---------- Surfaces ---------- */
 @utility card {
-    @apply rounded-xl border border-line bg-white;
+    @apply rounded-card border border-line bg-white;
 }
+@utility card-muted {
+    @apply rounded-card bg-surface;
+}
+@utility empty-state {
+    @apply flex flex-col items-center gap-3 rounded-card bg-surface px-6 py-12 text-center text-muted;
+}
+@utility skeleton {
+    @apply animate-pulse rounded-control bg-surface-2;
+}
+
+/* ---------- Badges ---------- */
+@utility badge {
+    @apply inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-caption font-semibold leading-5;
+}
+@utility badge-sale {
+    @apply badge bg-sale text-white;
+}
+@utility badge-new {
+    @apply badge bg-ink text-white;
+}
+@utility badge-neutral {
+    @apply badge border border-line bg-white text-ink;
+}
+@utility badge-low {
+    @apply badge bg-warning-50 text-warning;
+}
+
+/* ---------- Alerts ---------- */
+@utility alert {
+    @apply flex items-start gap-3 rounded-control border px-4 py-3 text-sm;
+}
+@utility alert-success {
+    @apply alert border-success/30 bg-success-50 text-ink;
+}
+@utility alert-error {
+    @apply alert border-sale/30 bg-sale-50 text-ink;
+}
+@utility alert-warning {
+    @apply alert border-warning/30 bg-warning-50 text-ink;
+}
+@utility alert-info {
+    @apply alert border-info/30 bg-info-50 text-ink;
+}
+
+/* ---------- Chips (sub-categories, active filters) ---------- */
+@utility chip {
+    @apply inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-pill border border-line-strong bg-white px-4 text-sm font-medium whitespace-nowrap text-ink no-underline transition-colors duration-150 hover:border-ink;
+}
+
+/* ---------- Drawers / sheets (with or without JS: :target fallback) ---------- */
+@utility drawer {
+    @apply fixed inset-0 z-50 hidden;
+    &:target, &[data-open] {
+        @apply block;
+    }
+}
+@utility drawer-backdrop {
+    @apply absolute inset-0 bg-ink/40;
+}
+@utility drawer-panel-left {
+    @apply absolute inset-y-0 left-0 flex w-[min(22rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-white shadow-overlay motion-safe:animate-slide-in-left;
+}
+@utility drawer-panel-bottom {
+    @apply absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col overflow-hidden rounded-t-card bg-white shadow-overlay motion-safe:animate-sheet-up;
+}
+
+/* ---------- Accordion (native details) ---------- */
+@utility accordion {
+    @apply border-b border-line;
+    & > summary {
+        @apply flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-ink;
+    }
+    & > summary::-webkit-details-marker {
+        display: none;
+    }
+    & > summary::after {
+        content: "";
+        @apply h-5 w-5 shrink-0 bg-current transition-transform duration-200;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    &[open] > summary::after {
+        @apply rotate-180;
+    }
+}
+
+/* ---------- Rich text ---------- */
 @utility prose-shop {
-    @apply max-w-none text-ink [&_a]:text-accent-700 [&_a]:underline [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:font-semibold [&_li]:ml-5 [&_ol]:list-decimal [&_p]:my-3 [&_ul]:list-disc;
+    @apply max-w-none text-ink [&_a]:text-accent-700 [&_a]:underline [&_h2]:mt-8 [&_h2]:text-h3 [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:font-semibold [&_li]:ml-5 [&_li]:mt-1 [&_ol]:list-decimal [&_p]:my-3 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_ul]:list-disc;
 }
+
+/* ---------- Accessibility helpers ---------- */
 @utility sr-only-focusable {
     &:not(:focus) {
         @apply sr-only;
