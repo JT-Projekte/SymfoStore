@@ -776,6 +776,7 @@ history:
     withdrawal_declared: 'Widerruf erklärt ({items} Positionen)'
 home:
     categories: Kategorien
+    explore: Entdecken
     featured: 'Unsere Empfehlungen'
     hero_cta: 'Jetzt stöbern'
     hero_text: 'Kleidung, Zubehör und digitale Produkte – direkt vom Händler, sicher bezahlt und schnell geliefert.'
@@ -783,6 +784,9 @@ home:
     meta_description: 'Willkommen bei {shop} – entdecken Sie unser Sortiment.'
     newest: 'Neu im Shop'
     title: Online-Shop
+    usp_payment: 'Sichere, verschlüsselte Zahlung'
+    usp_withdrawal: '14 Tage Widerrufsrecht'
+    usps: 'Unsere Leistungen'
 install:
     admin: 'Erster Administrator'
     admin_email: 'E-Mail-Adresse (Login)'

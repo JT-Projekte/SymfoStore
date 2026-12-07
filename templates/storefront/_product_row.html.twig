@@ -1,0 +1,17 @@
+{#
+ # Product row: horizontal scroll-snap carousel on small screens, grid from 1024 px.
+ # Expects: id, title, cards; optional eager (number of eagerly loaded images).
+ #}
+<section class="container-shop section-gap" aria-labelledby="{{ id }}">
+    <div class="flex items-end justify-between gap-4">
+        <h2 id="{{ id }}" class="heading-2">{{ title }}</h2>
+    </div>
+    <div class="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
+         role="region" aria-labelledby="{{ id }}" tabindex="0">
+        {% for card in cards %}
+            <div class="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-auto">
+                {{ include('storefront/_product_card.html.twig', {card: card, eager: loop.index <= (eager|default(0))}) }}
+            </div>
+        {% endfor %}
+    </div>
+</section>

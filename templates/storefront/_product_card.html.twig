@@ -11,7 +11,7 @@
             {% block card_badges %}
                 <div class="absolute left-2 top-2 flex flex-col items-start gap-1">
                     {% if card.compareAtPrice %}{{ m.badge('price.sale_badge'|trans, 'sale') }}{% endif %}
-                    {% if card.isNew %}{{ m.badge('product.badge_new'|trans, 'new') }}{% endif %}
+                    {% if card.isNew and not card.compareAtPrice %}{{ m.badge('product.badge_new'|trans, 'new') }}{% endif %}
                     {% if card.type == 'digital' %}{{ m.badge('product.badge_digital'|trans, 'neutral') }}{% endif %}
                 </div>
             {% endblock %}

@@ -35,9 +35,9 @@
     {% endif %}
 {% endmacro %}
 
-{# Badge: sale | new | neutral | low #}
+{# Badge: sale | new | neutral | low (full class names so Tailwind finds them). #}
 {% macro badge(label, variant = 'neutral') %}
-    <span class="badge-{{ variant }}">{{ label }}</span>
+    <span class="{{ {sale: 'badge-sale', new: 'badge-new', low: 'badge-low'}[variant] ?? 'badge-neutral' }}">{{ label }}</span>
 {% endmacro %}
 
 {# Quantity stepper (− / input / +). The buttons need JavaScript; the input works alone. #}

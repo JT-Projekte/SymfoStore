@@ -776,6 +776,7 @@ history:
     withdrawal_declared: 'Withdrawal declared ({items} lines)'
 home:
     categories: Categories
+    explore: Explore
     featured: 'Our picks'
     hero_cta: 'Start browsing'
     hero_text: 'Clothing, accessories and digital products – straight from the merchant, paid securely and delivered fast.'
@@ -783,6 +784,9 @@ home:
     meta_description: 'Welcome to {shop} – discover our range.'
     newest: 'New arrivals'
     title: 'Online shop'
+    usp_payment: 'Secure, encrypted payment'
+    usp_withdrawal: '14-day right of withdrawal'
+    usps: 'Our service'
 install:
     admin: 'First administrator'
     admin_email: 'E-mail address (login)'

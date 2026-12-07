@@ -4,9 +4,9 @@
  #}
 {% set settings = shop_settings() %}
 <footer class="section-gap border-t border-line bg-surface text-sm">
-    <div class="container-shop grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr] lg:gap-8">
+    <div class="container-shop grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr] lg:gap-8">
         {% block footer_about %}
-            <div>
+            <div class="col-span-2 lg:col-span-1">
                 <p class="text-base font-bold tracking-tight text-ink">{{ settings.shopName }}</p>
                 <address class="mt-3 not-italic leading-relaxed text-muted">
                     {{ settings.companyName }}<br>
@@ -38,7 +38,7 @@
             </nav>
         {% endblock %}
         {% block footer_newsletter %}
-            <div>
+            <div class="col-span-2 lg:col-span-1">
                 <form method="post" action="{{ path('newsletter_subscribe') }}" data-turbo="false">
                     <label for="newsletter-email" class="font-semibold text-ink">{{ 'newsletter.title'|trans }}</label>
                     <p class="mt-1 text-muted">{{ 'footer.newsletter_teaser'|trans }}</p>
