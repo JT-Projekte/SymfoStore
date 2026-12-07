@@ -5,6 +5,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed – Storefront redesign
+- New design system: Tailwind v4 tokens (accent scale, neutrals, semantic colours, radius, shadow,
+  fluid type), component classes and Inter as Latin subset; re-branding via accent scale and font
+  (`docs/theming.md`).
+- Fully responsive storefront from 320 px: sticky header with mobile drawer and search, desktop
+  category menus by hover, click and keyboard; filter bottom sheet with active-filter chips;
+  swipeable product gallery, sticky buy box and mobile add-to-cart bar; cart cards with quantity
+  stepper; checkout with steps, choice cards and mobile summary; account tabs and order cards;
+  cookie consent as bottom sheet with equal-weight choices.
+- Add-to-cart toast instead of a page change; sale badges and the 30-day lowest price on every
+  product card with a compare-at price; „Neu im Shop“ no longer repeats recommended products.
+- Twig blocks around all major storefront regions (`templates/overrides/README.md`).
+- Responsive Panther test (`tests/E2E/ResponsiveTest.php`).
+
+### Fixed – Storefront redesign
+- hreflang alternates are absolute URLs; legal pages have a meta description.
+- The lowest-price note on the product page is shown net in net-price mode.
+- Links in running text are underlined (not distinguished by colour alone).
+
 ### Added – Phase 4 (Growth)
 - Customer-group and tier prices, net display for B2B groups, automatic promotions.
 - Signed expiring download links, download limits, license-key pools.

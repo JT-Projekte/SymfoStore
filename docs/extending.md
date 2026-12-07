@@ -15,7 +15,8 @@ override usually only extends the original and replaces one block:
 ```
 
 Re-branding: override the Tailwind tokens (`--color-accent-*`, `--font-sans`) from
-`assets/styles/app.css` in your own CSS.
+`assets/styles/app.css` in your own CSS – see `docs/theming.md`. The blocks of every storefront
+template are listed in `templates/overrides/README.md`.
 
 ## Custom bundles and services – `custom/`
 
