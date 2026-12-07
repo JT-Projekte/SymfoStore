@@ -178,3 +178,24 @@ buy-X-get-Y promotions, credit notes as e-invoice (reasons in ADR 0013).
   and covered with mocked HTTP responses; they could not be run against the live services.
 - On the development machine VS Code forwards 127.0.0.1:3306 (Ports view), which hides the local
   MariaDB for anything connecting to 127.0.0.1 – tests ran with `DATABASE_URL` pointing to `[::1]`.
+
+## Storefront redesign
+
+Branch `feat/storefront-redesign`. Frontend only (templates, CSS, Stimulus, translations);
+admin, e-mails, PDFs and installer unchanged. Decisions: ADR 0014, tokens: docs/theming.md.
+
+### Plan
+- [ ] Design tokens (accent 50–900, neutrals, semantic colours, radius, shadow, fluid type) and base styles
+- [ ] Components: buttons, inputs, badges, price block, quantity stepper, breadcrumb, pagination, alerts, empty state, drawer, accordion/tabs, skeleton; Stimulus: drawer, quantity, tabs, sticky header, sticky CTA, toast
+- [ ] Header: sticky with shadow, mobile row layout + search, off-canvas drawer with category accordion and language switch, desktop category bar with click/keyboard sub-menus (no clipping), cache-safe
+- [ ] Footer: columns / stacked on mobile, legal links, price notice, payment methods, newsletter
+- [ ] Home: hero, category tiles, recommendations and „Neu im Shop“ without duplicates, USP bar from configured data, mobile carousels
+- [ ] Product card: badges (sale/new/digital/low stock), clamp, price block with „statt“ and lowest-price note, stock dot, hover
+- [ ] Category & search: sticky sidebar, toolbar (count, sort, active chips, reset), mobile filter bottom sheet, grid 2/3/4, responsive pagination, scrollable sub-category chips
+- [ ] Product page: scroll-snap gallery with dots + thumbnails, sticky buy box, variant pills/swatches, quantity stepper, mobile sticky add-to-cart bar, tabs (desktop) / accordions (mobile)
+- [ ] Cart: card line items, sticky summary / mobile bottom bar, add-to-cart toast
+- [ ] Checkout: step indicator, autocomplete/inputmode, method cards, collapsible mobile summary; full summary directly above „Zahlungspflichtig bestellen“
+- [ ] Customer area: auth cards, account navigation tabs on mobile, tables → cards
+- [ ] Remaining pages (content, legal, blog, confirmation, withdrawal, stock, newsletter, test gateway, breadcrumbs, flashes), cookie consent sheet
+- [ ] Responsive Panther test (375/768/1280, overflow, drawers via keyboard, screenshots), Lighthouse
+- [ ] ADR 0014, docs/theming.md, overrides README, changelog, final report
