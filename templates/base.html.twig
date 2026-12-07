@@ -34,14 +34,18 @@
     {% endblock %}
     {% block head_extra %}{% endblock %}
 </head>
-<body class="flex min-h-full flex-col" data-controller="cookie-consent">
-    <a href="#main" class="sr-only-focusable absolute left-2 top-2 z-50 rounded bg-white px-3 py-2 text-sm font-semibold text-accent-700 shadow">{{ 'a11y.skip_to_content'|trans }}</a>
+<body class="flex min-h-full flex-col" data-controller="cookie-consent sticky-header">
+    <a href="#main" class="sr-only-focusable fixed left-2 top-2 z-[60] rounded-control bg-white px-4 py-3 text-sm font-semibold text-accent-700 shadow-overlay">{{ 'a11y.skip_to_content'|trans }}</a>
+    {# 1px sentinel: once it leaves the viewport the sticky header gets its shadow. #}
+    <div class="h-px" data-sticky-header-target="sentinel" aria-hidden="true"></div>
     {% block header %}{{ include('storefront/_header.html.twig') }}{% endblock %}
-    <main id="main" class="flex-1" tabindex="-1">
+    <main id="main" class="flex-1 focus:outline-none" tabindex="-1">
         {{ include('storefront/_flashes.html.twig') }}
         {% block body %}{% endblock %}
     </main>
     {% block footer %}{{ include('storefront/_footer.html.twig') }}{% endblock %}
+    {# Toasts (e.g. "added to cart") are appended here by Turbo streams. #}
+    <div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-2 p-4 sm:items-end" aria-live="polite"></div>
     {% block cookie_consent %}{{ include('storefront/_cookie_consent.html.twig') }}{% endblock %}
 </body>
 </html>
