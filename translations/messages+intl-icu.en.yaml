@@ -559,6 +559,7 @@ checkout:
     change_hint: 'Change items or quantities:'
     different_shipping_address: 'Different delivery address (also parcel locker)'
     digital_consent: 'I expressly agree that the supply of digital content begins before the withdrawal period expires, and I acknowledge that I thereby lose my right of withdrawal.'
+    edit_cart: 'Edit cart'
     email: 'Email address'
     email_help: 'We send the order confirmation to this address.'
     error:
@@ -580,6 +581,7 @@ checkout:
         review: 'Review and order'
         shipping: Shipping
     steps: 'Checkout steps'
+    summary_toggle: 'Show order summary'
     title: Checkout
     update: Update
 consent:
