@@ -19,7 +19,7 @@
 {% block body %}
     {{ include('storefront/_breadcrumbs.html.twig', {items: breadcrumbs|map(c => {name: c.name(locale), url: category_url(c, locale)})|merge([{name: translation.name}])}) }}
 
-    <div class="container-shop mt-4 grid gap-6 sm:mt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12" data-controller="sticky-cta">
+    <div class="container-shop mt-4 grid gap-6 sm:mt-6 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12" data-controller="sticky-cta">
         {% block product_gallery %}
             <section aria-label="{{ 'product.gallery'|trans }}" data-controller="gallery" class="min-w-0">
                 {% set media = product.media %}
@@ -66,7 +66,7 @@
         {% endblock %}
 
         {% block product_buybox %}
-            <section aria-labelledby="product-title" class="min-w-0 lg:sticky lg:top-36 lg:self-start">
+            <section aria-labelledby="product-title" class="min-w-0 md:sticky md:top-24 md:self-start lg:top-36">
                 {% if product.manufacturer %}<p class="eyebrow">{{ product.manufacturer.name }}</p>{% endif %}
                 <h1 id="product-title" class="heading-1 mt-1">{{ translation.name }}</h1>
                 {% set summary = review_summary(product) %}
