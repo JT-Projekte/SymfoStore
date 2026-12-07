@@ -1,7 +1,8 @@
-<li><a href="{{ path('legal_imprint') }}" class="text-muted">{{ 'legal.type.imprint'|trans }}</a></li>
-<li><a href="{{ path('legal_terms') }}" class="text-muted">{{ 'legal.type.terms'|trans }}</a></li>
-<li><a href="{{ path('legal_privacy') }}" class="text-muted">{{ 'legal.type.privacy'|trans }}</a></li>
-<li><a href="{{ path('legal_withdrawal') }}" class="text-muted">{{ 'legal.type.withdrawal'|trans }}</a></li>
-<li><a href="{{ path('legal_shipping_payment') }}" class="text-muted">{{ 'legal.type.shipping_payment'|trans }}</a></li>
-<li><a href="{{ path('withdrawal_start') }}" class="font-semibold text-ink">{{ 'withdrawal.footer_link'|trans }}</a></li>
-<li><button type="button" class="text-muted underline" data-action="cookie-consent#open">{{ 'consent.settings_link'|trans }}</button></li>
+<li><a href="{{ path('legal_imprint') }}">{{ 'legal.type.imprint'|trans }}</a></li>
+<li><a href="{{ path('legal_terms') }}">{{ 'legal.type.terms'|trans }}</a></li>
+<li><a href="{{ path('legal_privacy') }}">{{ 'legal.type.privacy'|trans }}</a></li>
+<li><a href="{{ path('legal_withdrawal') }}">{{ 'legal.type.withdrawal'|trans }}</a></li>
+<li><a href="{{ path('legal_shipping_payment') }}">{{ 'legal.type.shipping_payment'|trans }}</a></li>
+{# Withdrawal button (§ 356a BGB): clearly visible on every page. #}
+<li><a href="{{ path('withdrawal_start') }}" class="font-semibold !text-ink">{{ 'withdrawal.footer_link'|trans }}</a></li>
+<li><button type="button" class="inline-flex items-center text-muted underline hover:text-ink" data-action="cookie-consent#open">{{ 'consent.settings_link'|trans }}</button></li>
