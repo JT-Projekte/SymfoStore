@@ -45,7 +45,7 @@
     </main>
     {% block footer %}{{ include('storefront/_footer.html.twig') }}{% endblock %}
     {# Toasts (e.g. "added to cart") are appended here by Turbo streams. #}
-    <div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-2 p-4 sm:items-end" aria-live="polite"></div>
+    <div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center gap-2 p-4 sm:items-end"></div>
     {% block cookie_consent %}{{ include('storefront/_cookie_consent.html.twig') }}{% endblock %}
 </body>
 </html>

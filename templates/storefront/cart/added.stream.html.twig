@@ -1,9 +1,30 @@
+{% import 'storefront/_macros.html.twig' as m %}
 <turbo-stream action="replace" target="mini-cart">
     <template>{{ include('storefront/cart/_mini.html.twig') }}</template>
 </turbo-stream>
 <turbo-stream action="update" target="add-to-cart-status">
     <template>
-        <span class="text-success">{{ message }}</span>
+        <span class="inline-flex items-center gap-1.5 text-success">{{ m.icon('check', 'h-4 w-4') }}{{ message }}</span>
         <a href="{{ path('cart_show') }}" class="ml-2 font-semibold">{{ 'cart.go_to_cart'|trans }}</a>
+    </template>
+</turbo-stream>
+{# Visual confirmation; screen readers get the status line above (no second announcement). #}
+<turbo-stream action="update" target="toasts">
+    <template>
+        <div class="pointer-events-auto w-full max-w-sm animate-toast-in rounded-card border border-line bg-white p-4 shadow-overlay"
+             data-controller="toast" data-action="mouseenter->toast#stop mouseleave->toast#start focusin->toast#stop focusout->toast#start">
+            <div class="flex items-start gap-3">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-success-50 text-success">{{ m.icon('check', 'h-5 w-5') }}</span>
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold">{{ message }}</p>
+                    <p class="text-sm text-muted">{{ 'cart.mini_label'|trans({count: count}) }} · {{ totals.total|money }}</p>
+                </div>
+                <button type="button" class="btn-icon -mr-2 -mt-2 h-10 w-10" data-action="toast#dismiss">{{ m.icon('close', 'h-5 w-5') }}<span class="sr-only">{{ 'toast.close'|trans }}</span></button>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" class="btn-secondary" data-action="toast#dismiss">{{ 'cart.continue_shopping'|trans }}</button>
+                <a href="{{ path('cart_show') }}" class="btn-primary no-underline">{{ 'cart.go_to_cart'|trans }}</a>
+            </div>
+        </div>
     </template>
 </turbo-stream>

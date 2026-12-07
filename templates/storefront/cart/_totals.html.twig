@@ -1,21 +1,21 @@
 <dl class="mt-4 space-y-2 text-sm">
-    <div class="flex justify-between"><dt>{{ 'cart.subtotal'|trans }}</dt><dd>{{ totals.subtotal|money }}</dd></div>
+    <div class="flex justify-between gap-4"><dt>{{ 'cart.subtotal'|trans }}</dt><dd>{{ totals.subtotal|money }}</dd></div>
     {% for promotion in totals.promotions %}
-        <div class="flex justify-between text-success"><dt>{{ promotion.label }}</dt><dd>−{{ promotion.amount|money }}</dd></div>
+        <div class="flex justify-between gap-4 text-success"><dt>{{ promotion.label }}</dt><dd>−{{ promotion.amount|money }}</dd></div>
     {% endfor %}
     {% if totals.couponDiscount and totals.couponDiscount.positive %}
-        <div class="flex justify-between text-success"><dt>{{ 'cart.discount'|trans }} ({{ totals.couponCode }})</dt><dd>−{{ totals.couponDiscount|money }}</dd></div>
+        <div class="flex justify-between gap-4 text-success"><dt>{{ 'cart.discount'|trans }} ({{ totals.couponCode }})</dt><dd>−{{ totals.couponDiscount|money }}</dd></div>
     {% endif %}
-    <div class="flex justify-between">
+    <div class="flex justify-between gap-4">
         <dt>{{ 'cart.shipping'|trans }}{% if totals.shipping and totals.shipping.code != 'digital' %} <span class="text-muted">({{ totals.shipping.name }})</span>{% endif %}</dt>
-        <dd>{{ totals.shipping is null ? '–' : (totals.shipping.free ? 'shipping.free'|trans : totals.shipping.price|money) }}</dd>
+        <dd class="{{ totals.shipping and totals.shipping.free ? 'font-semibold text-success' : '' }}">{{ totals.shipping is null ? '–' : (totals.shipping.free ? 'shipping.free'|trans : totals.shipping.price|money) }}</dd>
     </div>
-    <div class="flex justify-between border-t border-line pt-2 text-base font-bold"><dt>{{ 'cart.total'|trans }}</dt><dd>{{ totals.total|money }}</dd></div>
+    <div class="flex items-baseline justify-between gap-4 border-t border-line pt-3 text-lg font-bold"><dt>{{ 'cart.total'|trans }}</dt><dd>{{ totals.total|money }}</dd></div>
     {% if shop_settings().smallBusiness %}
-        <p class="text-xs text-muted">{{ 'price.small_business_note'|trans }}</p>
+        <p class="text-caption text-muted">{{ 'price.small_business_note'|trans }}</p>
     {% else %}
         {% for rate, tax in totals.taxes %}
-            <div class="flex justify-between text-xs text-muted"><dt>{{ 'cart.included_vat'|trans({rate: (rate / 100)|format_number({max_fraction_digit: 2})}) }}</dt><dd>{{ tax|money }}</dd></div>
+            <div class="flex justify-between gap-4 text-caption text-muted"><dt>{{ 'cart.included_vat'|trans({rate: (rate / 100)|format_number({max_fraction_digit: 2})}) }}</dt><dd>{{ tax|money }}</dd></div>
         {% endfor %}
     {% endif %}
 </dl>

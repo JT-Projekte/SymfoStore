@@ -1125,6 +1125,8 @@ stock:
     notify_title: 'Benachrichtigen, wenn verfügbar'
     only_n_left: '{count, plural, one {Nur noch # Stück verfügbar} other {Nur noch # Stück verfügbar}}'
     unavailable: 'Derzeit nicht verfügbar'
+toast:
+    close: 'Hinweis schließen'
 wishlist:
     added: 'Der Artikel wurde auf Ihren Merkzettel gesetzt.'
     empty: 'Ihr Merkzettel ist leer.'

@@ -5,70 +5,103 @@
 {% block meta %}{{ parent() }}<meta name="robots" content="noindex,nofollow">{% endblock %}
 
 {% block body %}
-<div class="container-shop py-8">
-    <h1 class="text-2xl font-bold">{{ 'cart.title'|trans }}</h1>
+<div class="container-shop py-6 sm:py-10">
+    <h1 class="heading-1">{{ 'cart.title'|trans }}{% if totals and not totals.empty %} <span class="text-h3 font-normal text-muted">({{ totals.lines|reduce((sum, l) => sum + l.quantity, 0) }})</span>{% endif %}</h1>
 
     {% if totals is null or totals.empty %}
-        <div class="mt-6 rounded-xl bg-surface p-8 text-center">
-            <p class="text-muted">{{ 'cart.empty'|trans }}</p>
-            <a href="{{ path('home') }}" class="btn-primary mt-4 no-underline">{{ 'cart.continue_shopping'|trans }}</a>
-        </div>
+        {% block cart_empty %}
+            <div class="empty-state mt-6">
+                <span class="grid h-16 w-16 place-items-center rounded-full bg-white text-accent-600 shadow-soft">{{ m.icon('cart', 'h-8 w-8') }}</span>
+                <p class="text-lg text-ink">{{ 'cart.empty'|trans }}</p>
+                <a href="{{ path('home') }}" class="btn-primary no-underline">{{ 'cart.continue_shopping'|trans }}</a>
+            </div>
+        {% endblock %}
     {% else %}
-        <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]">
-            <section aria-labelledby="cart-items-heading">
+        <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start xl:gap-12">
+            <section aria-labelledby="cart-items-heading" class="min-w-0">
                 <h2 id="cart-items-heading" class="sr-only">{{ 'cart.items'|trans }}</h2>
-                <ul class="divide-y divide-line rounded-xl border border-line">
-                    {% for line in totals.lines %}
-                        {% set image = line.variant.displayImage %}
-                        <li class="flex gap-4 p-4">
-                            <div class="h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-line bg-white">
-                                {% if image %}<img src="{{ image.path|imagine_filter('thumb') }}" width="160" height="160" alt="" class="h-full w-full object-contain">{% endif %}
-                            </div>
-                            <div class="flex min-w-0 flex-1 flex-col gap-1">
-                                <a href="{{ product_url(line.variant.product, locale) }}" class="font-medium text-ink no-underline hover:underline">{{ line.name }}</a>
-                                {% if line.variantLabel %}<p class="text-sm text-muted">{{ line.variantLabel }}</p>{% endif %}
-                                <p class="text-sm text-muted">{{ 'cart.unit_price'|trans }}: {{ display_price(line.unitPrice, line.taxRate)|money }}{% if line.basePrice %} · {{ 'price.base_price'|trans({price: line.basePrice.price|money, unit: line.basePrice.unit.symbol}) }}{% endif %}</p>
-                                {% if not line.available %}<p class="text-sm text-sale" role="alert">{{ 'cart.error.only_n_available'|trans({count: line.available ?? 0}) }}</p>{% endif %}
-                                <form action="{{ path('cart_update', {itemId: line.itemId}) }}" method="post" class="mt-auto flex flex-wrap items-center gap-2" data-controller="auto-submit" data-action="change->auto-submit#submit">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('cart') }}" data-controller="csrf-protection">
-                                    <label for="qty-{{ line.itemId }}" class="text-sm">{{ 'cart.quantity'|trans }}</label>
-                                    <input id="qty-{{ line.itemId }}" type="number" name="quantity" value="{{ line.quantity }}" min="0" max="99" class="form-input w-20 py-1">
-                                    <button type="submit" class="btn-secondary px-3 py-1">{{ 'cart.update'|trans }}</button>
-                                    <button type="submit" name="remove" value="1" class="text-sm text-muted underline hover:text-sale">{{ 'cart.remove'|trans }}<span class="sr-only">: {{ line.name }}</span></button>
-                                </form>
-                            </div>
-                            <p class="shrink-0 font-semibold">{{ display_price(line.total, line.taxRate)|money }}</p>
-                        </li>
-                    {% endfor %}
-                </ul>
+                {% block cart_items %}
+                    <ul class="space-y-3">
+                        {% for line in totals.lines %}
+                            {% set image = line.variant.displayImage %}
+                            {% set url = product_url(line.variant.product, locale) %}
+                            <li class="card grid grid-cols-[5rem_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-5 sm:p-4">
+                                <a href="{{ url }}" tabindex="-1" aria-hidden="true" class="block aspect-square overflow-hidden rounded-control border border-line bg-white">
+                                    {% if image %}<img src="{{ image.path|imagine_filter('thumb') }}" width="160" height="160" alt="" loading="lazy" class="h-full w-full object-contain">{% endif %}
+                                </a>
+                                <div class="flex min-w-0 flex-col gap-1">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <a href="{{ url }}" class="font-semibold leading-snug text-ink no-underline hover:underline">{{ line.name }}</a>
+                                        <p class="shrink-0 font-bold">{{ display_price(line.total, line.taxRate)|money }}</p>
+                                    </div>
+                                    {% if line.variantLabel %}<p class="text-sm text-muted">{{ line.variantLabel }}</p>{% endif %}
+                                    <p class="text-caption text-muted">{{ 'cart.unit_price'|trans }}: {{ display_price(line.unitPrice, line.taxRate)|money }}{% if line.basePrice %} · {{ 'price.base_price'|trans({price: line.basePrice.price|money, unit: line.basePrice.unit.symbol}) }}{% endif %}</p>
+                                    {% if not line.available %}<p class="alert-error mt-1" role="alert">{{ 'cart.error.only_n_available'|trans({count: line.available ?? 0}) }}</p>{% endif %}
+                                    <form action="{{ path('cart_update', {itemId: line.itemId}) }}" method="post" class="mt-2 flex flex-wrap items-center gap-2"
+                                          data-controller="auto-submit" data-auto-submit-delay-value="600" data-action="change->auto-submit#submit">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('cart') }}" data-controller="csrf-protection">
+                                        {{ m.quantity('qty-' ~ line.itemId, 'quantity', line.quantity, 0, 99, 'cart.quantity'|trans ~ ': ' ~ line.name) }}
+                                        <button type="submit" class="btn-secondary [.js_&]:sr-only">{{ 'cart.update'|trans }}</button>
+                                        <button type="submit" name="remove" value="1" class="btn-ghost ml-auto text-muted hover:text-sale">
+                                            {{ m.icon('trash', 'h-5 w-5') }}<span class="max-sm:sr-only">{{ 'cart.remove'|trans }}</span><span class="sr-only">: {{ line.name }}</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endblock %}
 
-                <form action="{{ path('cart_coupon') }}" method="post" class="mt-6 flex max-w-md items-end gap-2">
-                    <input type="hidden" name="_token" value="{{ csrf_token('cart') }}" data-controller="csrf-protection">
-                    {% if totals.couponCode and totals.couponError is null %}
-                        <p class="text-sm">{{ 'coupon.active'|trans({code: totals.couponCode}) }}</p>
-                        <button type="submit" name="remove" value="1" class="btn-secondary">{{ 'cart.remove'|trans }}</button>
-                    {% else %}
-                        <div class="flex-1">
+                {% block cart_coupon %}
+                    <form action="{{ path('cart_coupon') }}" method="post" class="card-muted mt-4 p-4">
+                        <input type="hidden" name="_token" value="{{ csrf_token('cart') }}" data-controller="csrf-protection">
+                        {% if totals.couponCode and totals.couponError is null %}
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="text-sm">{{ 'coupon.active'|trans({code: totals.couponCode}) }}</p>
+                                <button type="submit" name="remove" value="1" class="btn-ghost">{{ m.icon('close', 'h-4 w-4') }}{{ 'cart.remove'|trans }}</button>
+                            </div>
+                        {% else %}
                             <label for="coupon" class="form-label">{{ 'coupon.label'|trans }}</label>
-                            <input id="coupon" name="code" class="form-input uppercase" autocomplete="off" maxlength="40">
-                        </div>
-                        <button type="submit" class="btn-secondary">{{ 'coupon.apply'|trans }}</button>
-                    {% endif %}
-                </form>
+                            <div class="flex gap-2">
+                                <input id="coupon" name="code" class="form-input min-w-0 flex-1 uppercase" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+                                <button type="submit" class="btn-secondary shrink-0">{{ 'coupon.apply'|trans }}</button>
+                            </div>
+                        {% endif %}
+                    </form>
+                {% endblock %}
+
+                <a href="{{ path('home') }}" class="btn-ghost -ml-3 mt-4">{{ m.icon('chevron-left', 'h-4 w-4') }}{{ 'cart.continue_shopping'|trans }}</a>
             </section>
 
-            <aside aria-labelledby="cart-summary-heading" class="h-fit rounded-xl border border-line bg-surface p-5">
-                <h2 id="cart-summary-heading" class="text-lg font-semibold">{{ 'cart.summary'|trans }}</h2>
-                {{ include('storefront/cart/_totals.html.twig') }}
-                {% for error in totals.errors %}
-                    <p class="mt-3 text-sm text-sale" role="alert">{{ error|trans({amount: totals.minimumOrderValue ? totals.minimumOrderValue|money : ''}) }}</p>
-                {% endfor %}
-                {% if totals.orderable %}
-                    <a href="{{ path('checkout') }}" class="btn-primary btn-lg mt-5 w-full no-underline">{{ 'cart.to_checkout'|trans }}</a>
-                {% endif %}
-                <p class="mt-3 text-center text-xs text-muted"><a href="{{ path('legal_shipping_payment') }}" class="text-muted">{{ 'price.shipping_info_link'|trans }}</a></p>
-            </aside>
+            {% block cart_summary %}
+                <aside id="cart-summary" aria-labelledby="cart-summary-heading" class="card p-5 lg:sticky lg:top-36">
+                    <h2 id="cart-summary-heading" class="heading-3">{{ 'cart.summary'|trans }}</h2>
+                    {{ include('storefront/cart/_totals.html.twig') }}
+                    {% for error in totals.errors %}
+                        <p class="alert-error mt-3" role="alert">{{ error|trans({amount: totals.minimumOrderValue ? totals.minimumOrderValue|money : ''}) }}</p>
+                    {% endfor %}
+                    {% if totals.orderable %}
+                        <a href="{{ path('checkout') }}" class="btn-primary btn-lg btn-block mt-5 no-underline">{{ m.icon('lock', 'h-5 w-5') }}{{ 'cart.to_checkout'|trans }}</a>
+                    {% endif %}
+                    <ul class="mt-4 flex flex-wrap justify-center gap-1.5" aria-label="{{ 'footer.payment_methods'|trans }}">
+                        {% for method in payment_methods() %}<li class="badge-neutral">{{ method.nameKey|trans }}</li>{% endfor %}
+                    </ul>
+                    <p class="mt-3 text-center text-caption"><a href="{{ path('legal_shipping_payment') }}" class="text-muted">{{ 'price.shipping_info_link'|trans }}</a></p>
+                </aside>
+            {% endblock %}
         </div>
+
+        {% if totals.orderable %}
+            {# Mobile: total and checkout always within reach. #}
+            <div class="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white px-4 py-3 shadow-overlay lg:hidden">
+                <p class="min-w-0 flex-1 leading-tight">
+                    <span class="block text-caption text-muted">{{ 'cart.total'|trans }}</span>
+                    <span class="block text-lg font-bold">{{ totals.total|money }}</span>
+                </p>
+                <a href="{{ path('checkout') }}" class="btn-primary no-underline">{{ 'cart.to_checkout'|trans }}</a>
+            </div>
+            <div class="h-20 lg:hidden" aria-hidden="true"></div>
+        {% endif %}
     {% endif %}
 </div>
 {% endblock %}

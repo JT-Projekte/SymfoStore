@@ -1125,6 +1125,8 @@ stock:
     notify_title: 'Notify me when available'
     only_n_left: '{count, plural, one {Only # left} other {Only # left}}'
     unavailable: 'Currently unavailable'
+toast:
+    close: 'Close notification'
 wishlist:
     added: 'The item has been added to your wishlist.'
     empty: 'Your wishlist is empty.'
