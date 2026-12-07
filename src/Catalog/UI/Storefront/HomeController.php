@@ -29,7 +29,7 @@ final class HomeController extends AbstractController
         // "Neu im Shop" never repeats products already shown as recommendations.
         $featuredCards = $listing->find($featured)->items;
         $featuredIds = array_map(static fn (ProductCard $c): string => $c->id, $featuredCards);
-        $newestCards = array_slice(array_values(array_filter($listing->find($newest)->items, static fn (ProductCard $c): bool => !\in_array($c->id, $featuredIds, true))), 0, 8);
+        $newestCards = \array_slice(array_values(array_filter($listing->find($newest)->items, static fn (ProductCard $c): bool => !\in_array($c->id, $featuredIds, true))), 0, 8);
 
         $response = $this->render('storefront/home.html.twig', [
             'featured' => $featuredCards,
