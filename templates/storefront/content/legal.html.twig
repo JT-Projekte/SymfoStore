@@ -3,6 +3,7 @@
 {% set settings = shop_settings() %}
 
 {% block title %}{{ text.title }} | {{ settings.shopName }}{% endblock %}
+{% block meta_description %}{{ content|sanitize_html('app.rich_text')|striptags|u.truncate(155, '…') }}{% endblock %}
 {% block canonical %}<link rel="canonical" href="{{ url(app.request.attributes.get('_canonical_route') ?? app.request.attributes.get('_route')) }}">{% endblock %}
 
 {% block body %}
