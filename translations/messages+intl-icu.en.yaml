@@ -525,6 +525,7 @@ cart:
     add: 'Add to cart'
     added: 'The item was added to your cart.'
     continue_shopping: 'Continue shopping'
+    decrease: 'Decrease quantity'
     discount: Discount
     empty: 'Your cart is empty.'
     error:
@@ -538,6 +539,7 @@ cart:
         unavailable: 'This item is not available.'
     go_to_cart: 'View cart'
     included_vat: 'incl. VAT {rate} %'
+    increase: 'Increase quantity'
     items: 'Items in your cart'
     mini_label: '{count, plural, =0 {Cart (empty)} one {Cart (# item)} other {Cart (# items)}}'
     quantity: Quantity
@@ -746,6 +748,9 @@ flash:
 footer:
     legal: Legal
     lucid: 'Packaging register LUCID: {number}'
+    newsletter_placeholder: 'Your e-mail address'
+    newsletter_teaser: 'New arrivals and offers – at most once a month.'
+    payment_methods: 'Payment methods'
     prices: Prices
     service: Service
 history:
@@ -865,9 +870,16 @@ nav:
     categories: Categories
     home: Home
     language: Language
+    language_de: Deutsch
+    language_en: English
     login: 'Sign in'
     logout: 'Sign out'
+    menu: Menu
+    menu_close: 'Close menu'
+    menu_open: 'Open menu'
     service: 'Service navigation'
+    show_all: 'All in {name}'
+    submenu: 'Subcategories of {name}'
 newsletter:
     check_mail: 'Almost done: please confirm your subscription via the link in the e-mail sent to {email}.'
     check_mail_short: 'Please confirm your subscription via the link in the e-mail.'
@@ -995,6 +1007,7 @@ price:
     excl_vat: 'excl. VAT'
     from: from
     incl_vat: 'incl. VAT'
+    instead: was
     lowest_30_days: 'Lowest price in the last 30 days: {price}'
     on_request: 'Price on request'
     plus_shipping: 'plus shipping'
@@ -1007,6 +1020,8 @@ price:
     tiers: 'Tier prices'
     vat_note_footer: 'All prices include VAT, plus shipping.'
 product:
+    badge_digital: Digital
+    badge_new: New
     combination_unavailable: 'This combination is not available.'
     description: Description
     gallery: 'Product images'

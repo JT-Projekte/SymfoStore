@@ -27,6 +27,10 @@ final readonly class ProductCard
         public string $type,
         /** Tax rate in basis points (for net price display). */
         public int $taxRate = 0,
+        /** Lowest price of the last 30 days (only when a compare-at price is shown). */
+        public ?Money $lowestPrice = null,
+        /** Created within the last 30 days ("Neu" badge). */
+        public bool $isNew = false,
     ) {
     }
 }
