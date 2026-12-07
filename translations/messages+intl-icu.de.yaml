@@ -1040,6 +1040,8 @@ product:
     image_n: 'Bild {n} anzeigen'
     properties: Eigenschaften
     related: 'Passend dazu'
+    shipping_info: 'Versandkosten und Lieferzeiten'
+    shipping_returns: 'Versand & Rückgabe'
     sku: Artikelnummer
     type:
         digital: Digital

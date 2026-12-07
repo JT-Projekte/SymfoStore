@@ -43,14 +43,14 @@
 {# Quantity stepper (− / input / +). The buttons need JavaScript; the input works alone. #}
 {% macro quantity(id, name, value = 1, min = 1, max = 99, label = null, attrs = '') %}
     <div class="inline-flex items-stretch rounded-control border border-line-strong bg-white" data-controller="quantity">
-        <button type="button" class="btn-icon rounded-r-none" data-quantity-target="button" data-action="quantity#decrement" hidden>
+        <button type="button" class="btn-icon invisible rounded-r-none [.js_&]:visible" data-action="quantity#decrement">
             {{ _self.icon('minus', 'h-4 w-4') }}<span class="sr-only">{{ 'cart.decrease'|trans }}</span>
         </button>
         <label for="{{ id }}" class="sr-only">{{ label ?? 'cart.quantity'|trans }}</label>
         <input id="{{ id }}" type="number" name="{{ name }}" value="{{ value }}" min="{{ min }}" max="{{ max }}" inputmode="numeric"
                class="h-11 w-14 border-0 bg-transparent text-center text-base font-semibold text-ink [appearance:textfield] focus:ring-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                data-quantity-target="input" {{ attrs|raw }}>
-        <button type="button" class="btn-icon rounded-l-none" data-quantity-target="button" data-action="quantity#increment" hidden>
+        <button type="button" class="btn-icon invisible rounded-l-none [.js_&]:visible" data-action="quantity#increment">
             {{ _self.icon('plus', 'h-4 w-4') }}<span class="sr-only">{{ 'cart.increase'|trans }}</span>
         </button>
     </div>

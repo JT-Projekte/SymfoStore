@@ -1,15 +1,11 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * Quantity stepper: − / number input / +. The buttons are hidden without JavaScript,
- * the number input alone keeps working.
+ * Quantity stepper: − / number input / +. The buttons are only shown with JavaScript
+ * (`.js` class on <html>), the number input alone keeps working.
  */
 export default class extends Controller {
-    static targets = ['input', 'button'];
-
-    connect() {
-        this.buttonTargets.forEach((b) => b.removeAttribute('hidden'));
-    }
+    static targets = ['input'];
 
     decrement() {
         this.step(-1);

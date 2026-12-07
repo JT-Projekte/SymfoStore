@@ -1040,6 +1040,8 @@ product:
     image_n: 'Show image {n}'
     properties: Details
     related: 'Goes well with'
+    shipping_info: 'Shipping costs and delivery times'
+    shipping_returns: 'Shipping & returns'
     sku: SKU
     type:
         digital: Digital
