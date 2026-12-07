@@ -847,15 +847,22 @@ listing:
     count: '{count, plural, =0 {No products} one {# product} other {# products}}'
     empty: 'There are no products in this selection.'
     filter:
+        active: 'Active filters'
         all: All
         apply: Apply
+        button: '{count, plural, =0 {Filter} other {Filter (#)}}'
+        close: 'Close filters'
         manufacturer: Brand
         price: 'Price (€)'
         price_max: 'Maximum price'
         price_min: 'Minimum price'
+        remove: 'Remove filter'
         reset: Reset
+        reset_all: 'Reset all'
+        show_results: 'Show results'
         title: Filters
     sort:
+        apply: Sort
         default: Recommended
         label: 'Sort by'
         name: 'Name A–Z'
@@ -944,6 +951,7 @@ pagination:
     label: Pagination
     next: Next
     page: 'Page {page}'
+    page_of: 'Page {page} of {pages}'
     previous: Previous
 payment:
     cancelled_by_customer: 'The payment was cancelled. You can try again.'

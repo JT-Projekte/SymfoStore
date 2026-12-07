@@ -26,6 +26,12 @@ export default class extends Controller {
         event?.preventDefault();
         this.lastTrigger = event?.currentTarget ?? document.activeElement;
         this.panelTarget.setAttribute('data-open', '');
+        // Dialog semantics only while open (the filter panel is a plain sidebar on desktop).
+        if (!this.panelTarget.hasAttribute('role')) {
+            this.panelTarget.setAttribute('role', 'dialog');
+            this.panelTarget.setAttribute('aria-modal', 'true');
+            this.panelTarget.dataset.drawerDynamicRole = '';
+        }
         this.triggerTargets.forEach((t) => t.setAttribute('aria-expanded', 'true'));
         document.documentElement.setAttribute('data-scroll-locked', '');
         document.addEventListener('keydown', this.onKeydown);
@@ -39,6 +45,11 @@ export default class extends Controller {
             return;
         }
         this.panelTarget.removeAttribute('data-open');
+        if ('drawerDynamicRole' in this.panelTarget.dataset) {
+            this.panelTarget.removeAttribute('role');
+            this.panelTarget.removeAttribute('aria-modal');
+            delete this.panelTarget.dataset.drawerDynamicRole;
+        }
         this.triggerTargets.forEach((t) => t.setAttribute('aria-expanded', 'false'));
         document.documentElement.removeAttribute('data-scroll-locked');
         document.removeEventListener('keydown', this.onKeydown);

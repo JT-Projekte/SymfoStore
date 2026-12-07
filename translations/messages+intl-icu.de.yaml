@@ -847,15 +847,22 @@ listing:
     count: '{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}'
     empty: 'In dieser Auswahl gibt es leider keine Produkte.'
     filter:
+        active: 'Aktive Filter'
         all: Alle
         apply: Anwenden
+        button: '{count, plural, =0 {Filter} other {Filter (#)}}'
+        close: 'Filter schließen'
         manufacturer: Hersteller
         price: 'Preis (€)'
         price_max: Höchstpreis
         price_min: Mindestpreis
+        remove: 'Filter entfernen'
         reset: Zurücksetzen
+        reset_all: 'Alle zurücksetzen'
+        show_results: 'Ergebnisse anzeigen'
         title: Filter
     sort:
+        apply: Sortieren
         default: Empfehlung
         label: 'Sortieren nach'
         name: 'Name A–Z'
@@ -944,6 +951,7 @@ pagination:
     label: Seitennavigation
     next: Weiter
     page: 'Seite {page}'
+    page_of: 'Seite {page} von {pages}'
     previous: Zurück
 payment:
     cancelled_by_customer: 'Die Zahlung wurde abgebrochen. Sie können es erneut versuchen.'

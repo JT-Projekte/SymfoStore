@@ -1,19 +1,34 @@
+{# Pagination: "Seite x von y" with prev/next on small screens, page numbers from 640 px. #}
+{% import 'storefront/_macros.html.twig' as m %}
 {% if listing.pageCount > 1 %}
     {% set route = app.request.attributes.get('_route') %}
     {% set params = app.request.attributes.get('_route_params')|merge(app.request.query.all) %}
-    <nav class="mt-8 flex items-center justify-center gap-1" aria-label="{{ 'pagination.label'|trans }}">
+    <nav class="mt-10 flex items-center justify-between gap-2 sm:justify-center" aria-label="{{ 'pagination.label'|trans }}">
         {% if listing.hasPrevious %}
-            <a href="{{ path(route, params|merge({page: listing.page - 1 > 1 ? listing.page - 1 : null})) }}" rel="prev" class="btn-secondary">{{ 'pagination.previous'|trans }}</a>
+            <a href="{{ path(route, params|merge({page: listing.page - 1 > 1 ? listing.page - 1 : null})) }}" rel="prev" class="btn-secondary px-3">
+                {{ m.icon('chevron-left', 'h-4 w-4') }}<span>{{ 'pagination.previous'|trans }}</span>
+            </a>
+        {% else %}
+            <span class="w-24 sm:hidden" aria-hidden="true"></span>
         {% endif %}
-        {% for p in max(1, listing.page - 2)..min(listing.pageCount, listing.page + 2) %}
-            {% if p == listing.page %}
-                <span class="btn bg-ink text-white" aria-current="page">{{ p }}</span>
-            {% else %}
-                <a href="{{ path(route, params|merge({page: p > 1 ? p : null})) }}" class="btn-secondary" aria-label="{{ 'pagination.page'|trans({page: p}) }}">{{ p }}</a>
-            {% endif %}
-        {% endfor %}
+        <p class="text-sm text-muted sm:hidden">{{ 'pagination.page_of'|trans({page: listing.page, pages: listing.pageCount}) }}</p>
+        <ul class="hidden items-center gap-1 sm:flex">
+            {% for p in max(1, listing.page - 2)..min(listing.pageCount, listing.page + 2) %}
+                <li>
+                    {% if p == listing.page %}
+                        <span class="btn min-w-11 bg-ink px-3 text-white" aria-current="page">{{ p }}</span>
+                    {% else %}
+                        <a href="{{ path(route, params|merge({page: p > 1 ? p : null})) }}" class="btn-ghost min-w-11 px-3" aria-label="{{ 'pagination.page'|trans({page: p}) }}">{{ p }}</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
         {% if listing.hasNext %}
-            <a href="{{ path(route, params|merge({page: listing.page + 1})) }}" rel="next" class="btn-secondary">{{ 'pagination.next'|trans }}</a>
+            <a href="{{ path(route, params|merge({page: listing.page + 1})) }}" rel="next" class="btn-secondary px-3">
+                <span>{{ 'pagination.next'|trans }}</span>{{ m.icon('chevron-right', 'h-4 w-4') }}
+            </a>
+        {% else %}
+            <span class="w-24 sm:hidden" aria-hidden="true"></span>
         {% endif %}
     </nav>
 {% endif %}
