@@ -44,7 +44,7 @@ jobs:
                   cd .. && cp -r "$GITHUB_WORKSPACE" symfostore \
                       && zip -qr "symfostore-${VERSION}.zip" symfostore -x 'symfostore/.env.local' \
                       && mv "symfostore-${VERSION}.zip" "$GITHUB_WORKSPACE/"
-            - uses: softprops/action-gh-release@v2
+            - uses: softprops/action-gh-release@v3
               with:
                   files: symfostore-*.zip
                   generate_release_notes: true
